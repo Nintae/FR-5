@@ -1,31 +1,33 @@
-let a = parseFloat(prompt('Введите первое число:'));
-let x = prompt('Введите оператор (+,-,*,/):');
-let b = parseFloat(prompt('Введите 2 число:'));
-const ERROR_M1 = 'Вам стоит подробнее узнать про числа.';
-const ERROR_M2 = 'Вы не ввели достаточно параметров или...\nВам стоит подробнее узнать про числа и операторы.';
+function checkTypeOf(input) {
+	let typeOf = {
+		undefined: "— не определено.",
+		number: Number.isFinite(input) ? "— числовой тип Number." :
+			Number.isNaN(input) ? "— специальное числовое значение, как правило в результате ошибки." :
+				input !== Infinity ? "— специальный числовой тип -Infinity." : "— специальный числовой тип +Infinity.",
+		string: input === "" ? "— пустая строка, значение не определено Undefined." : "— строковое значение String.",
+		boolean: "— булевый (логический - true/false) тип Boolean.",
+		bigint: "Bigint — специальный числовой тип.",
+		object: input === null  ? "— object - который не совсем object.":
+			Array.isArray(input) ? "— массив" : "— object – особенный объект.",
+		function: "— функция.",
+		symbol: "— символ."
+	};
 
-switch (x) {
-	case '+':
-	case 'add':
-		Number.isNaN(a) || Number.isNaN(b) ? confirm(`${ERROR_M1}\nВы пытались: ` + (a + x + b)) :
-			confirm(`${a} ${x} ${b}`+` = `+`${a + b}`);
-		break;
-	case '-':
-	case 'subtract':
-		Number.isNaN(a) || Number.isNaN(b) ? confirm(`${ERROR_M1}\nВы пытались: ` + (a + x + b)) :
-			confirm(`${a} ${x} ${b}`+` = `+`${a - b}`);
-		break;
-	case '*':
-	case 'multi':
-		Number.isNaN(a) || Number.isNaN(b) ? confirm(`${ERROR_M1}\nВы пытались: ` + (a + x + b)) :
-			confirm(`${a} ${x} ${b}`+` = `+`${a * b}`);
-		break;
-	case '/':
-	case 'division':
-		Number.isNaN(a) || Number.isNaN(b) ? confirm(`${ERROR_M1}\nВы пытались: ` + (a + x + b)) :
-			b === 0 ? confirm(`На ноль делить нельзя!!`) : confirm(`${a}${x}${b}`+`=`+`${a / b}`);
-		break;
-	default:
-		confirm(x === '' ? 'Вы не ввели оператор.' : ERROR_M2);
-		break;
+	let type = typeof input;
+	let message = typeOf[type];
+	console.log(input, message);
 }
+
+checkTypeOf(6464);
+checkTypeOf(5/0);
+checkTypeOf(5/-0);
+checkTypeOf(5464n);
+checkTypeOf('text');
+checkTypeOf('');
+checkTypeOf(null);
+checkTypeOf(undefined);
+checkTypeOf(Math);
+checkTypeOf(Symbol());
+checkTypeOf(alert);
+checkTypeOf(5>4);
+checkTypeOf(5<4);
