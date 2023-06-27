@@ -4,11 +4,11 @@ function checkTypeOf(input) {
 		number: Number.isFinite(input) ? "— числовой тип Number." :
 			Number.isNaN(input) ? "— специальное числовое значение, как правило в результате ошибки." :
 				input !== Infinity ? "— специальный числовой тип -Infinity." : "— специальный числовой тип +Infinity.",
-		string: input === "" ? "— пустая строка, значение не определено Undefined." : "— строковое значение String.",
-		boolean: "— булевый (логический - true/false) тип Boolean.",
-		bigint: "Bigint — специальный числовой тип.",
-		object: input === null  ? "— object - который не совсем object.":
-			Array.isArray(input) ? "— массив" : "— object – особенный объект.",
+		string: input === "" ? "— пустая строка, значение не определено (Undefined)." : "— строковое значение String.",
+		boolean: "— логический тип Boolean (true/false).",
+		bigint: "— специальный числовой тип Bigint .",
+		object: input === null  ? "— object - который не совсем Object.":
+			Array.isArray(input) ? "— массив" : "— Object – особенный объект.",
 		function: "— функция.",
 		symbol: "— символ."
 	};
@@ -22,13 +22,14 @@ checkTypeOf(6464);
 checkTypeOf(5/0);
 checkTypeOf(5/-0);
 checkTypeOf(5464n);
+checkTypeOf(464/"error");
 checkTypeOf('text');
 checkTypeOf('');
 checkTypeOf(null);
 checkTypeOf(undefined);
-checkTypeOf(Math);
-checkTypeOf(Symbol());
-checkTypeOf(alert);
 checkTypeOf(5>4);
 checkTypeOf(5<4);
 checkTypeOf(Array());
+checkTypeOf(Math);
+checkTypeOf(alert);
+checkTypeOf(Symbol());
