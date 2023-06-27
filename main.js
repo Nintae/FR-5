@@ -31,3 +31,4 @@ checkTypeOf(Symbol());
 checkTypeOf(alert);
 checkTypeOf(5>4);
 checkTypeOf(5<4);
+checkTypeOf(Array());
