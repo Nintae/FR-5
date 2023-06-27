@@ -6,7 +6,7 @@ function checkTypeOf(input) {
 				input !== Infinity ? "— специальный числовой тип -Infinity." : "— специальный числовой тип +Infinity.",
 		string: input === "" ? "— пустая строка, значение не определено (Undefined)." : "— строковое значение String.",
 		boolean: "— логический тип Boolean (true/false).",
-		bigint: "— специальный числовой тип Bigint .",
+		bigint: "— специальный числовой тип Bigint.",
 		object: input === null  ? "— object - который не совсем Object.":
 			Array.isArray(input) ? "— массив" : "— Object – особенный объект.",
 		function: "— функция.",
@@ -23,10 +23,10 @@ checkTypeOf(5/0);
 checkTypeOf(5/-0);
 checkTypeOf(5464n);
 checkTypeOf(464/"error");
-checkTypeOf('text');
-checkTypeOf('');
 checkTypeOf(null);
 checkTypeOf(undefined);
+checkTypeOf('text');
+checkTypeOf('');
 checkTypeOf(5>4);
 checkTypeOf(5<4);
 checkTypeOf(Array());
