@@ -18,7 +18,7 @@ function checkTypeOf(input) {
 	console.log(input, message);
 }
 
-checkTypeOf(6464);
+checkTypeOf(6464+6464);
 checkTypeOf(5/0);
 checkTypeOf(5/-0);
 checkTypeOf(5464n);
