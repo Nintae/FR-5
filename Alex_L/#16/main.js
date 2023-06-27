@@ -27,3 +27,4 @@ myPhoneBook.list["Andrey Petrov"] = 121212121;
 
 myPhoneBook.log();
 myPhoneBook.log();
+myPhoneBook.log();
