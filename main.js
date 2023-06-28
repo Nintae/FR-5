@@ -34,6 +34,7 @@ const phoneBook = {
 		"hfjyhfjuy": "648468uguyftyd"
 	},
 };
+
 phoneBook.delWork("Demid");
 phoneBook.addHome("Demid", 646497898);
 phoneBook.addWork("Pete");
@@ -46,6 +47,7 @@ phoneBook.listHome["byka"] = 646446541;
 phoneBook.listHome['version'] = 1;
 phoneBook.listHome.model = 313;
 phoneBook.listHome['support'] = "";
+
 function contacts() {
 	const nameOut = "Нет данных";
 	const message = "нет номера";
