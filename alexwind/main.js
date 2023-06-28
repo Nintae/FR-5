@@ -6,11 +6,18 @@ const phonebook = {
     },    
 
     logMessage() { // метод вывода списка
-        console.log(this.list)
+        for (const name in phonebook.list) { 
+            console.log(`${name} - ${phonebook.list[name]}`);
+        }
     },
 
     addNewPerson(name, number) { // метод добавления пользователя в список
-        this.list[name] = number; 
+        if((name in phonebook.list)) {
+            console.log('Данный пользователь уже существует.')
+        } else {
+            
+        }
+    this.list[name] = number;         
     },
 
     deletePerson(name) { // метод удаления польвателя из списка
@@ -19,24 +26,10 @@ const phonebook = {
         } else {
             delete this.list[name];
         }
-        
     },
-
-    checkPerson(name) { // метод проверки наличия пользователя
-        if(!(name in phonebook.list)) {
-            console.log('Данные отсутствуют.')
-        } else {
-            console.log('Проверка наличия пройдена.')
-        }
-    },  
 };
-
-for (const name in phonebook.list) { // вывод списка 
-    console.log(`${name} - ${phonebook.list[name]}`);
-}
 
 phonebook.deletePerson("Ben");
 phonebook.addNewPerson("Arisha", 8911113456);
+phonebook.addNewPerson("Arisha", 8911113456);
 phonebook.logMessage();
-phonebook.checkPerson("Ale");
-phonebook.checkPerson("Alex");
