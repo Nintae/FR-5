@@ -1,0 +1,27 @@
+const phoneBook = {
+	list: {
+		"Jane Doe": 213232313,
+        "John": undefined,
+		"Jim Smith": 111111111
+	},
+    add (name, number) { //метод добавления контактов
+        this.list[name] = number;
+    },
+    remove (name) {
+        delete this.list[name];
+    }
+};
+
+phoneBook.add("Andrew Gr", 34523231);
+phoneBook.remove("Jane Doe");
+console.log(phoneBook.list);
+if (phoneBook.list["Jane Doe"]) {
+    console.log(1);
+} else {
+    console.log(0);
+}
+console.log("John" in phoneBook.list);
+
+for (const name in phoneBook.list) {
+    console.log(name, '-', phoneBook.list[name] );
+  }
