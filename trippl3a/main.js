@@ -12,8 +12,12 @@ const phoneBook = {
     },
 
     createContact(name, number) {
-        this.contactsList[name] = number
-        console.log(this.contactsList[name])
+        if (name in this.contactsList) {
+            console.log('this name is already taken')
+        } else {
+            this.contactsList[name] = number
+            console.log(this.contactsList[name])
+        }
         return;
     },
 
@@ -30,6 +34,7 @@ phoneBook.contactsList["name1"] = '+7-121-121-1212'
 
 phoneBook.logContacts()
 phoneBook.createContact('name5', '+7-567-567-5656')
+phoneBook.createContact('name1', 'test')
 phoneBook.logContacts()
 phoneBook.deleteContact('name3')
 for (const contactName in phoneBook.contactsList) {
