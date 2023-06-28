@@ -13,6 +13,9 @@ const phoneBook = {
 		if(name in phoneBook.list){
 			this.list[name] = number;
 		}
+		else{
+			console.log(`The key with this name: '${name}' is not exist`)
+		}
 	},
 
 	checkExist(name){
@@ -38,7 +41,7 @@ const phoneBook = {
 
 
 phoneBook.add("Dwayne Jonson", 5555555);
-phoneBook.changeObj("Jim Smith", 99999999);
+phoneBook.changeObj("Jim Smit", 99999999);
 phoneBook.deleteObj("John")
 phoneBook.showList();
 phoneBook.checkExist("John");
