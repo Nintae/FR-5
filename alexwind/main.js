@@ -14,7 +14,12 @@ const phonebook = {
     },
 
     deletePerson(name) { // метод удаления польвателя из списка
-        delete this.list[name];
+        if(!(name in phonebook.list)) {
+            console.log('Данные отсутствуют.')
+        } else {
+            delete this.list[name];
+        }
+        
     },
 
     checkPerson(name) { // метод проверки наличия пользователя
