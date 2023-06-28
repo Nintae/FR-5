@@ -1,7 +1,7 @@
 const FAVORITE_ARTISTS_MESSAGE = "List of favorite artists: \n";
 const TOTAL_ARTISTS_MESSAGE = "\nTotal:";
-const FOUND_BAND_MESSAGE = " - Founded!"
-const NOT_FOUND_BAND_MESSAGE = " - Not found :("
+const FOUND_ARTIST_MESSAGE = " - Founded!"
+const NOT_FOUND_ARTIST_MESSAGE = " - Not found :("
 const PLAYS_MESSAGE = " - Number of plays: ";
 let artistsTotal = 0;
 
@@ -36,9 +36,9 @@ let musicLibrary = {
 
     check(artistName) {
         if (musicLibrary.favoriteArtist[artistName]) {
-            return artistName + FOUND_BAND_MESSAGE;
+            return artistName + FOUND_ARTIST_MESSAGE;
         } else {
-            return artistName + NOT_FOUND_BAND_MESSAGE;
+            return artistName + NOT_FOUND_ARTIST_MESSAGE;
         }
     }
 };
