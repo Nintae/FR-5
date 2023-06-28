@@ -8,7 +8,10 @@ const phoneBook = {
     contactsList,
 
     logContacts() {
-        console.log(this.contactsList)
+        for (const contactName in this.contactsList) {
+            console.log(`${contactName} - ${phoneBook.contactsList[contactName]}`)
+        }
+        console.log('\n')
     },
 
     createContact(name, number) {
@@ -37,6 +40,4 @@ phoneBook.createContact('name5', '+7-567-567-5656')
 phoneBook.createContact('name1', 'test')
 phoneBook.logContacts()
 phoneBook.deleteContact('name3')
-for (const contactName in phoneBook.contactsList) {
-    console.log(`${contactName} - ${phoneBook.contactsList[contactName]}`)
-}
+phoneBook.logContacts()
