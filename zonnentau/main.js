@@ -1,5 +1,3 @@
-// Task 17. PhoneBook: obj 
-
 const phoneBook = {
 	list:{
 		"John": 123456789,
@@ -14,10 +12,7 @@ const phoneBook = {
 	},
 	
 	deleteObj(name){
-        if (this.checkExist(name)) {
-            delete this.list[name];
-        }
-		
+		delete this.list[name];
 	},
 
 	change(name, number){
@@ -27,10 +22,7 @@ const phoneBook = {
 	},
 
 	checkExist(name){
-		if(name in this.list){
-			return true;
-		}
-		return false;
+	    return name in this.list;
 	},
 
 	showList(){
