@@ -16,7 +16,7 @@ const phoneBook = {
             console.log('this name is already taken')
         } else {
             this.contactsList[name] = number
-            console.log(this.contactsList[name])
+            console.log('new contact created')
         }
         return;
     },
