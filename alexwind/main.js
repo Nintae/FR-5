@@ -27,8 +27,7 @@ const phonebook = {
 };
 
 for (const name in phonebook.list) { // вывод списка 
-    console.log(name);
-    console.log(phonebook.list[name]);
+    console.log(`${name} - ${phonebook.list[name]}`);
 }
 
 phonebook.deletePerson("Ben");
@@ -36,5 +35,3 @@ phonebook.addNewPerson("Arisha", 8911113456);
 phonebook.logMessage();
 phonebook.checkPerson("Ale");
 phonebook.checkPerson("Alex");
-
-
