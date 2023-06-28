@@ -1,24 +1,19 @@
 const contactList = {
   mom: "+79111111111",
   dad: "+79222222222",
-
-  add(key, value) {
-    return (this[key] = value);
-  },
-
-  delete(key) {
-    if (this[key]) {
-      delete this[key];
-      console.log("Delete success!");
-    } else {
-      console.error("Delete failed!");
-    }
-  },
 };
 
-contactList.add("brother", "+79333333333");
+// add
+contactList.brother = "+79333333333";
+contactList["my sister"] = "+79444444444";
 
-contactList.delete("brother");
-contactList.delete("sister");
+// update
+contactList.mom = "89111111111";
+contactList.dad = {
+  name: "Alex",
+  phone: "+79222222222",
+};
 
-contactList.mom = "+79123456789";
+// delete
+delete contactList.brother;
+delete contactList["my sister"];
