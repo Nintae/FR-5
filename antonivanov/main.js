@@ -11,9 +11,10 @@ while (i <= 20) {
 let k = 1;
 
 do {
-  console.log(i);
-  i = k + 1;
+  console.log(k);
+  k = k + 1;
 } while (k < 20);
+
 
 // Цикл for от 1 до 19
 
