@@ -1,3 +1,18 @@
+checkTypeOf(6464+6464);
+checkTypeOf(5/0);
+checkTypeOf(5/-0);
+checkTypeOf(5464n);
+checkTypeOf(464/"error");
+checkTypeOf(null);
+checkTypeOf(undefined);
+checkTypeOf('text');
+checkTypeOf('');
+checkTypeOf(5>4);
+checkTypeOf(5<4);
+checkTypeOf(Array());
+checkTypeOf(Math);
+checkTypeOf(atob);
+checkTypeOf(Symbol());
 function checkTypeOf(input) {
 	const checkNum = Number.isFinite(input);
 	const checkNan = Number.isNaN(input);
@@ -19,7 +34,6 @@ function checkTypeOf(input) {
 	const mgObj = "— Object – особенный объект.";
 	const mgFun = "— функция.";
 	const mgSym = "— символ.";
-	const mgDef = "— тип данных не распознан.";
 
 	let typeOf = {
 		undefined: mgUnd,
@@ -29,26 +43,10 @@ function checkTypeOf(input) {
 		bigint: mgBig,
 		object: checkNul ? mgNul : checkArr ? mgArr : mgObj,
 		function: mgFun,
-		symbol: mgSym,
-		default: mgDef,
+		symbol: mgSym
 	};
 	let type = typeof input;
 	let message = typeOf[type];
 	console.log(input, message);
 }
 
-checkTypeOf(6464+6464);
-checkTypeOf(5/0);
-checkTypeOf(5/-0);
-checkTypeOf(5464n);
-checkTypeOf(464/"error");
-checkTypeOf(null);
-checkTypeOf(undefined);
-checkTypeOf('text');
-checkTypeOf('');
-checkTypeOf(5>4);
-checkTypeOf(5<4);
-checkTypeOf(Array());
-checkTypeOf(Math);
-checkTypeOf(atob);
-checkTypeOf(Symbol());
