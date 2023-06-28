@@ -34,11 +34,11 @@ let musicLibrary = {
         delete this.favoriteArtist[name];
     },
 
-    check(artistName) {
-        if (musicLibrary.favoriteArtist[artistName]) {
-            return artistName + FOUND_ARTIST_MESSAGE;
+    check(name) {
+        if (musicLibrary.favoriteArtist[name]) {
+            return name + FOUND_ARTIST_MESSAGE;
         } else {
-            return artistName + NOT_FOUND_ARTIST_MESSAGE;
+            return name + NOT_FOUND_ARTIST_MESSAGE;
         }
     }
 };
