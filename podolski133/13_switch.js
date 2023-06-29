@@ -1,18 +1,20 @@
+const ADD = 'add';
+const MULTI = 'multi';
+const SUBTRACT = 'subtract';
+
 function calc(operation, a, b) {
   switch (operation) {
-    case 'add':
+    case ADD:
       return a + b;
-      break;
-    case 'multi':
+    case MULTI:
       return a * b;
-      break;
-    case 'subtract':
+    case SUBTRACT:
       return a - b;
-      break;
-    default: return 'enter the correct value';
+    default:
+      return 'Something is wrong';
   }
 }
 
-console.log(calc('add', 1, 2)); // сложение
-console.log(calc('multi', 1, 2)); // умножение
-console.log(calc('subtract', 3, 2)); // вычитание
+console.log(calc(ADD, 1, 2));
+console.log(calc(MULTI, 1, 2));
+console.log(calc(SUBTRACT, 3, 2));
