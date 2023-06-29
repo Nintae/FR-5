@@ -48,24 +48,30 @@ phoneBook.listHome['version'] = 1;
 phoneBook.listHome.model = 313;
 phoneBook.listHome['support'] = "";
 
-function contacts() {
+function contacts(input,fullName) {
 	const nameOut = "Нет данных";
 	const message = "нет номера";
-	console.log("listWork:");
-	for (const name in phoneBook.listWork) {
-		const lWorkCheck = phoneBook.listWork[name];
-		console.log(!name ? nameOut : name, "-", !lWorkCheck ? message : lWorkCheck);
-	}
-	console.log("listHome:");
-	for (const name in phoneBook.listHome) {
-		const lHomeCheck = phoneBook.listHome[name];
-		console.log(!name ? nameOut : name, "-", !lHomeCheck ? message : lHomeCheck);
+	const listCheckW = phoneBook.listWork;
+	const listCheckH = phoneBook.listHome;
+	const emptyName = fullName === undefined;
+	if (input === 'Work' && emptyName) {
+		console.log("list", (input), ":");
+		for (const name in listCheckW) {
+			console.log(!name ? nameOut : name, "-", !listCheckW[name] ? message : listCheckW[name]);
+		}
+		return;
+	} if (input === 'Home' && emptyName) {
+		console.log("list", (input), ":");
+		for (const name in listCheckH) {
+			console.log(!name ? nameOut : name, "-", !listCheckH[name] ? message : listCheckH[name]);
+		}
+	} else {
+		console.log("Поиск записи", fullName, "в", (input));
+		console.log(fullName,"-",phoneBook.listWork[fullName]);
+		// console.log(fullName,"-",phoneBook.listHome[fullName]);
 	}
 }
-contacts()
-
-// todo сделать fn() поиска
-const fullName = 'Demid'
-const fullName1 = 'Demid'
-console.log(phoneBook.listWork[fullName]);
-console.log(phoneBook.listHome[fullName1]);
+contacts("Work");
+contacts("Home");
+contacts("Work","Demid");
+contacts("Home","Demid");
