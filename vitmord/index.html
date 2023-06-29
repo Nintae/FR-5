@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <script>
+      const user1 = {
+        role: 'admin',
+        sizes: {
+          height: 182,
+          width: 50
+        }
+      }
+
+      const user2 = {
+        country: 'ru'
+      }
+
+      let user3 = {
+        country: 'en'
+      }
+
+      user3 = _.cloneDeep(user1, user2)
+
+      user3.sizes.height = 190
+
+      console.log(1, user1)
+      console.log(2, user3)
+    </script>
+    <!-- <script src="./main.js"></script> -->
+  </body>
+</html>
