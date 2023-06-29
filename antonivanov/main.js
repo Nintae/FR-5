@@ -15,7 +15,6 @@ do {
   k = k + 1;
 } while (k < 20);
 
-
 // Цикл for от 1 до 19
 
 for (let j = 1; j < 20; j++) {
@@ -31,7 +30,6 @@ for (var l = 0; i < 5; i++) {
   console.log(i);
 }
 
-
 // Цикл до 13 и на каждой итерации получаем лог количества четных и нечетных чисел
 
 let evenCount = 0;
@@ -42,7 +40,7 @@ for (let num = 1; num <= 13; num++) {
     evenCount++;
     continue;
   }
-  
+
   oddCount++;
   console.log(`Четные: ${evenCount}, Нечетные: ${oddCount}`);
 }
