@@ -6,7 +6,10 @@ let phoneBook = {
     "Cat 2": 44444,
     },
     showPhoneNumber (name) {
-        console.log(`${name}'s phone number is ${this.usersList[name]}`);
+        if (name in this.usersList) {
+            console.log(`${name}'s phone number is ${this.usersList[name]}`);
+        }
+        else console.log(`There is no person named ${name} in phone book`);
     },
     add (name, number) {
         this.usersList[name] = number;
