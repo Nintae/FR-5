@@ -1,46 +1,31 @@
-// Цикл while от 1 до 19
+const phoneBook = {
+  list: {
+    "Roman": "Shrek",
+    "Sergei": "Master Jedi",
+    "Ramiz": "King",
+  },
+};
 
-let i = 1;
-while (i <= 20) {
-  console.log(i);
-  i = i + 1;
-}
-
-// Цикл do while от 1 до 19
-
-let k = 1;
-
-do {
-  console.log(k);
-  k = k + 1;
-} while (k < 20);
-
-// Цикл for от 1 до 19
-
-for (let j = 1; j < 20; j++) {
-  console.log(j);
-}
-
-// Пропускаем итерацию, когда i равно 2 c помощью continue
-
-for (var l = 0; i < 5; i++) {
-  if (l === 2) {
-    continue;
+let users = {
+  name: "Sasha",
+  sizes: {
+    height: 182,
+    width: 50
   }
-  console.log(i);
-}
+};
 
-// Цикл до 13 и на каждой итерации получаем лог количества четных и нечетных чисел
 
-let evenCount = 0;
-let oddCount = 0;
+const phoneBookCopy = phoneBook; // копируется только ссылка 
+const phoneBookCopy1 = Object.assign({}, phoneBook); // только если свойства состоят из примитивных типов данных
+const usersCopy = structuredClone(users); // работает только в новых браузерах (глубокое копирование)
 
-for (let num = 1; num <= 13; num++) {
-  if (num % 2 === 0) {
-    evenCount++;
-    continue;
-  }
 
-  oddCount++;
-  console.log(`Четные: ${evenCount}, Нечетные: ${oddCount}`);
-}
+// Есть ещё вариант .cloneDeep(obj) из Lodash, пока не делал из-за необходимости подключения (глубокое клонирование)
+
+usersCopy["Denis"] = "Kiborg";
+phoneBookCopy1["Yuri"] = "Monster";
+
+
+console.log(phoneBook);
+console.log(phoneBookCopy);
+console.log(usersCopy);
