@@ -10,17 +10,28 @@ const myBook = {
 	},
     deleteContact(name) {
         delete this.list[name];
-    }
+    },
+	showContact(name) {
+		if(name in this.list) {
+			console.log('Проверка успешно пройдена')
+		}
+		else {
+			console.log('Данного контакта нет в списке')
+		}
+	},
+	showAllContact() {
+		for (const name in this.list) {
+			console.log(`${name} - ${this.list[name]}`)
+		}
+	}
 };
 
 myBook.addNew("Jon Jonson", 999999999);
 console.log(myBook.list["Jon Jonson"]);
-console.log(myBook)
+// console.log(myBook)
 myBook.deleteContact("Jon Jonson");
 console.log(myBook)
 console.log("Kristaps" in myBook.list)
 
-for (const name in myBook.list) {
-    console.log(`${name} - ${myBook.list[name]}`)
-}
-
+myBook.showAllContact()
+myBook.showContact('Kristaps')
