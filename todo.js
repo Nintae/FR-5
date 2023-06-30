@@ -5,8 +5,25 @@ const tasks = {
 	"write a post": "To Do",
 }
 
-  function showList() {
-    console.log(tasks)
+
+function showList() {
+
+    const findKeys = (obj, expectedValue) => {
+        const result = [];
+      
+        const entries = Object.entries(obj);
+        for (const [key, value] of entries) {
+          if (value === expectedValue) {
+            result.push(key);
+          }
+        }
+      
+        return result;
+      };
+
+    console.log(`To Do: \n ${findKeys(tasks, "To Do")}`)
+    console.log(`In Progress: \n ${findKeys(tasks, "In Progress")}`)
+    console.log(`Done: \n ${findKeys(tasks, "Done")}`)
   }
 
   function changeStatus(name, status) {
