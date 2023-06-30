@@ -1,6 +1,6 @@
-const done = 'done';
-const progress = 'in progress'
-const todo = 'to do'
+const DONE = 'done';
+const PROGRESS = 'in progress';
+const TODO = 'to do';
 
 const list = {
 	'create a new practice task': 'in progress', 
@@ -9,51 +9,48 @@ const list = {
 };
 
 function addTask(task, status) {
-    if ((task == undefined || '' ) && (status == undefined || '')) {
-        console.log('Укажите название задачи и ее статус')
-    } else if (status == undefined || '' ) {
-      console.log(task + ' - укажите статус для новой задачи')
+    if (!task) {
+        console.log('Укажите название задачи');
+        return;
     }
-    else if 
-        (!(task in list )) {
-            list[task] = status;
-            return list;
+    if (!status) {
+        console.log(task + ' - укажите статус');
+        return;
     }
+        list[task] = status;
 }
 
 
 function deleteTask(task) {
     if (task in list) {
         delete list[task];
-        return list;
     } else console.log(task + ' - Такой задачи нет в списке, проверьте имя')
 };
 
 function changeTask(task, status) {
     if (task in list) {
         list[task] = status;
-        return list;
     } else console.log(task + ' - Такой задачи нет в списке, проверьте имя');
 }
 
 function showList() {
     let doneEmpty = false;
-    console.log( '\n' + todo + ':')
-    
+    console.log( '\n' + TODO + ':')
+
     for(let key in list) {
-        if (list[key] == todo) {
+        if (list[key] == TODO) {
             console.log('    "'+ key + '"')  
         }
     } 
-    console.log('\n' + progress + ':')
+    console.log('\n' + PROGRESS + ':')
     for(let key in list) {
-        if (list[key] == progress) {
+        if (list[key] == PROGRESS) {
             console.log('    "'+ key + '"')  
         }
     }
-    console.log('\n' + done + ':')
+    console.log('\n' + DONE + ':')
     for(let key in list) {
-        if (list[key] == done) {
+        if (list[key] == DONE) {
             console.log('    "'+ key + '"')
             doneEmpty = true; 
         } 
@@ -64,13 +61,12 @@ function showList() {
 }
     
 
-addTask('to wash', progress);
+addTask('to wash', PROGRESS);
 addTask('to run');
 addTask('Posidet za komputerom');
 
 deleteTask('make a bed');
-changeTask('write a postfr', done);
-changeTask('write a post', done);
+changeTask('write a post', TODO);
 addTask('asdf');;
 addTask();
 
