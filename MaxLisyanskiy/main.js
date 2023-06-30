@@ -65,88 +65,62 @@ const list = {
   },
 
   showList() {
-    const toDoArr = [];
-    const progressArr = [];
-    const doneArr = [];
+    let isTodoNotEmpty, isProgressNotEmpty, isDoneNotEmpty;
 
     for (const key in this) {
       if (typeof this[key] === "string") {
-        const resultText = `"${key}": ${this[key]}`;
+        console.log(`"${key}": ${this[key]}`);
 
         switch (this[key]) {
           case TODO:
-            toDoArr.push(resultText);
+            isTodoNotEmpty = true;
             break;
           case PROGRESS:
-            progressArr.push(resultText);
+            isProgressNotEmpty = true;
             break;
           case DONE:
-            doneArr.push(resultText);
+            isDoneNotEmpty = true;
             break;
         }
       }
     }
 
-    toDoArr.length === 0
-      ? console.log(`Nothing is ${TODO}`)
-      : toDoArr.forEach((item) => console.log(item));
-
-    progressArr.length === 0
-      ? console.log(`Nothing is ${PROGRESS}`)
-      : progressArr.forEach((item) => console.log(item));
-
-    doneArr.length === 0
-      ? console.log(`Nothing is ${DONE}`)
-      : doneArr.forEach((item) => console.log(item));
+    isTodoNotEmpty ?? console.log(`Nothing is ${TODO}`);
+    isProgressNotEmpty ?? console.log(`Nothing is ${PROGRESS}`);
+    isDoneNotEmpty ?? console.log(`Nothing is ${DONE}`);
   },
 
   showListAdvanced() {
-    const toDoArr = [];
-    const progressArr = [];
-    const doneArr = [];
+    let todoResult = "",
+      progressResult = "",
+      doneResult = "";
 
     for (const key in this) {
       if (typeof this[key] === "string") {
+        const keyText = `\t"${key}"\n`;
+
         switch (this[key]) {
           case TODO:
-            toDoArr.push(key);
+            todoResult += keyText;
             break;
           case PROGRESS:
-            progressArr.push(key);
+            progressResult += keyText;
             break;
           case DONE:
-            doneArr.push(key);
+            doneResult += keyText;
             break;
         }
       }
     }
 
-    console.log(
-      `To do:
-      ${
-        toDoArr.length > 0
-          ? toDoArr.map((item) => `\t"${item}"\n`).join("")
-          : "-"
-      }`
-    );
-
-    console.log(
-      `In Progress:
-      ${
-        progressArr.length > 0
-          ? progressArr.map((item) => `\t"${item}"\n`).join("")
-          : "-"
-      }`
-    );
-
-    console.log(
-      `Done:
-      ${
-        doneArr.length > 0
-          ? doneArr.map((item) => `\t"${item}"\n`).join("")
-          : "-"
-      }`
-    );
+    console.log(`
+      Todo: 
+      ${todoResult.length !== 0 ? todoResult : "\t-"}
+      In Progress:
+      ${progressResult.length !== 0 ? progressResult : "\t-"}
+      Done:
+      ${doneResult.length !== 0 ? doneResult : "\t-"}
+    `);
   },
 };
 
