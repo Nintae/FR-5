@@ -1,7 +1,10 @@
-const STATUS_DONE = "Done";
-const STATUS_TO_DO = "To do";
-const STATUS_IN_PROGRESS = "In progress";
+const STATUS_DONE = 'Done';
+const STATUS_TO_DO = 'To do';
+const STATUS_IN_PROGRESS = 'In progress';
 let isDone = false;
+let toDoTasks = '';
+let inProgressTasks = '';
+let doneTasks = '';
 
 const list = {
     tasks: {
@@ -20,7 +23,7 @@ const list = {
             }
         }
         else {
-            console.log(`There is no "${task}" task in the to-do list. Can't change it status.`)
+            console.log(`There is no "${task}" task in the to-do list. Can't change it status.`);
         }
     },
     addTask (task) {
@@ -38,20 +41,38 @@ const list = {
             console.log(`Deleted "${task}" task from the to-do list`);
         }
         else {
-            console.log(`There is no "${task}" task in the to-do list. Nothing to delete.`)
+            console.log(`There is no "${task}" task in the to-do list. Nothing to delete.`);
         }
     },
     showList () {
         for (task in this.tasks) {
-            console.log(`"${task}": ${this.tasks[task]}`);
-            
-            if (this.tasks[task] === STATUS_DONE) {
-                isDone = true;
+            switch (this.tasks[task]) {
+                case STATUS_TO_DO: {
+                    toDoTasks += `"${task}"\n`;
+                    break;
+                }
+                case STATUS_IN_PROGRESS: {
+                    inProgressTasks += `"${task}"\n`;
+                    break;
+                }
+                case STATUS_DONE: {
+                    doneTasks += `"${task}"\n`;
+                    break;
+                }
             }
+        }  
+        if (toDoTasks.length === 0) {
+            toDoTasks = '-';
+        }      
+        console.log(`To do:\n${toDoTasks}`);
+        if (inProgressTasks.length === 0) {
+            inProgressTasks = '-';
         }
-        if (isDone === false) {
-            console.log(`Nothing is done`);
-        }   
+        console.log(`In progress:\n${inProgressTasks}`);
+        if (doneTasks.length === 0) {
+            doneTasks = '-';
+        }
+        console.log(`Done:\n${doneTasks}`);
     },
 }
 
