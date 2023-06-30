@@ -1,0 +1,70 @@
+const done = 'done';
+const progress = 'in progress'
+const todo = 'to do'
+
+const list = {
+	'create a new practice task': 'in progress', 
+	'make a bed': 'done', // задача 'заправить кровать' в статусе 'Готово'
+	'write a post': 'to do'
+};
+
+function addTask(task, status) {
+    if (status == undefined || '' ) { // так как если мы укажем только 1 аргумент, он пойдет в значение task, поэтому проверяю статус
+      console.log(task + ' - укажите статус для новой задачи')
+    }
+    else if 
+        (!(task in list )) {
+            list[task] = status;
+            return list;
+    }
+}
+
+
+function deleteTask(task) {
+    if (task in list) {
+        delete list[task];
+        return list;
+    } else console.log(task + ' Такой задачи нет в списке')
+};
+
+function changeTask(task, status) {
+    list[task] = status;
+    return list;
+};
+
+function showList() {
+    let doneEmpty = 0;
+    console.log(todo + ':')
+    
+    for(let key in list) {
+        if (list[key] == todo) {
+            console.log('    "'+ key + '"')  
+        }
+    } 
+    console.log(progress + ':')
+    for(let key in list) {
+        if (list[key] == progress) {
+            console.log('    "'+ key + '"')  
+        }
+    }
+    console.log(done + ':')
+    for(let key in list) {
+        if (list[key] == done) {
+            console.log('    "'+ key + '"')
+            doneEmpty++; 
+        } 
+    }
+    if (!doneEmpty) {
+        console.log('\n Ничего не сделано');
+    } 
+}
+    
+
+addTask('to wash', progress)
+addTask('to run')
+addTask('Posidet za komputerom')
+
+deleteTask('make a bed')
+changeTask('write a post', done)
+
+showList();
