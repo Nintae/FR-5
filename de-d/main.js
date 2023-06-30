@@ -14,6 +14,7 @@ const todoList = {
         this.list[name] = status;
     },
     log(name, status) {
+        console.log(`--------------------------`);
         console.log('To Do: ');
         for (name in this.list) {
             if (this.list[name] === 'To Do') {
@@ -47,13 +48,10 @@ const todoList = {
         } else {
             return console.log('Ничего не выполнено');
         };
-        console.log(`\n`);
+        console.log(`--------------------------`);
     }
 };
 todoList.changeStatus('Заправить кровать', 'Done');
 todoList.addTask('Прочесть статью об объектах', 'To Do');
 todoList.addTask('Посмотреть подскаст', 'Done');
-todoList.log();
-todoList.deleteTask('Заправить кровать');
-todoList.deleteTask('Умыться');
 todoList.log();
