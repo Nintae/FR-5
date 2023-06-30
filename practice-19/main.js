@@ -36,7 +36,6 @@ function deleteTask(name) {
 // 		console.log(`"${name}": ${list[name]}`);
 // 	}
 // }
-
 function showList() {
     let statusOneCount = '';
     let statusTwoCount = '';
@@ -64,19 +63,9 @@ function showList() {
     ${STATUS_THREE}: ${statusThreeCount}`)
 }
 
-// To do:
-// 	"create a new practice task"
-// 	"make a bed"
-// In Progress:
-// 	"write a post"
-// Done:
-// 	-
-
 console.log(list);
 changeStatus("go to bed", STATUS_THREE);
 addTask("make new product");
 deleteTask("write a new post");
 console.log(list);
 showList();
-
-// console.log(checkStatus("create new programm"))
