@@ -18,14 +18,14 @@ const todoList = {
         console.log('To Do: ');
         for (name in this.list) {
             if (this.list[name] === 'To Do') {
-                console.log(`"${name}": ${this.list[name]}`);
+                console.log(`"${name}"`);
             }
         };
         console.log(`\t `);
         console.log('In progress: ');
         for (name in this.list) {
             if (this.list[name] === 'In Progress') {
-                console.log(`"${name}": ${this.list[name]}`);
+                console.log(`"${name}"`);
             }
         };
         console.log(`\t `);
@@ -42,11 +42,11 @@ const todoList = {
         if (valueFoundDone) {
             for (name in this.list) {
                     if (this.list[name] === 'Done') {
-                        console.log(`"${name}": ${this.list[name]}`);
+                        console.log(`"${name}"`);
                     } 
                 };
         } else {
-            return console.log('Ничего не выполнено');
+            return console.log('-');
         };
         console.log(`--------------------------`);
     }
