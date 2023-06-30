@@ -37,7 +37,7 @@ function changeTask(task, status) {
 }
 
 function showList() {
-    let doneEmpty = 0;
+    let doneEmpty = false;
     console.log( '\n' + todo + ':')
     
     for(let key in list) {
@@ -55,7 +55,7 @@ function showList() {
     for(let key in list) {
         if (list[key] == done) {
             console.log('    "'+ key + '"')
-            doneEmpty++; 
+            doneEmpty = true; 
         } 
     }
     if (!doneEmpty) {
