@@ -7,8 +7,8 @@ const toDo = {
     changeStatus(taskName, taskStatus) {
         this.list[taskName] = taskStatus
     },
-    addTask(taskName) {
-        this.list[taskName] = 'To do'
+    addTask(taskName, taskStatus = 'To do') {
+        this.list[taskName] = taskStatus
     },
     deleteTask(taskName) {
         delete this.list[taskName]
