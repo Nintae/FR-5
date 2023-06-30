@@ -27,28 +27,29 @@ function deleteTask(task) {
     delete todo[task];
 };
 
-function showList() {
-    console.log(TODO + ':')
+function showKey(state) {
+    let count = 0;
     for (const key in todo) {
-        if (todo[key] === TODO) {
+        if (todo[key] === state) {
             console.log(`\t"${key}"`);
+            count+=1;
         }
+    };
+    if (count === 0 ) {
+        console.log(`Nothing is ${state}`);
     }
-    console.log(IN_PROGRESS + ':')
-    for (const key in todo) {
-        if (todo[key] === IN_PROGRESS) {
-            console.log(`\t"${key}"`);
-        }
-    }
-    console.log(DONE + ':')
-    for (const key in todo) {
-        if (todo[key] === DONE) {
-            console.log(`\t"${key}"`);
-        }
-    }
-    console.log('\n')
-};
+}
 
+function showList() {
+    console.log(TODO + ':');
+    showKey(TODO);
+    console.log(IN_PROGRESS + ':');
+    showKey(IN_PROGRESS);
+    console.log(DONE + ':');
+    showKey(DONE);
+    showKey('New');
+    console.log('\n');
+};
 
 showList();
 addTask('погулять с собакой', TODO);
