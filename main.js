@@ -46,7 +46,7 @@ function changeStatus(name, status) {
 	const outTask = `Задача "${name}" не найдена.`;
 	const TODO = "to do";
 	const DONE = "done";
-	const INPRo = "in progress";
+	const INPR = "in progress";
 	const valStat = "Для задач допустимы статусы - to do, in progress и done";
 	if (!emptyName && !undefName && !outTaskUndef && !undefStat) {
 		const statOk = status.toLowerCase();
@@ -55,7 +55,7 @@ function changeStatus(name, status) {
 				list[name] = statOk;
 				console.log(taskOk);
 				break
-			case INPRo:
+			case INPR:
 				list[name] = statOk;
 				console.log(taskOk);
 				break
