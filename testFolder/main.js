@@ -1,7 +1,6 @@
 const STATUS_DONE = 'Done';
 const STATUS_TO_DO = 'To do';
 const STATUS_IN_PROGRESS = 'In progress';
-let isDone = false;
 let toDoTasks = '';
 let inProgressTasks = '';
 let doneTasks = '';
