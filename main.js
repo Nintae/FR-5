@@ -24,30 +24,32 @@ function deleteTask(task) {
     if (task in list) {
         delete list[task];
         return list;
-    } else console.log(task + ' Такой задачи нет в списке')
+    } else console.log(task + ' - Такой задачи нет в списке, проверьте имя')
 };
 
 function changeTask(task, status) {
-    list[task] = status;
-    return list;
-};
+    if (task in list) {
+        list[task] = status;
+        return list;
+    } else console.log(task + ' - Такой задачи нет в списке, проверьте имя');
+}
 
 function showList() {
     let doneEmpty = 0;
-    console.log(todo + ':')
+    console.log( '\n' + todo + ':')
     
     for(let key in list) {
         if (list[key] == todo) {
             console.log('    "'+ key + '"')  
         }
     } 
-    console.log(progress + ':')
+    console.log('\n' + progress + ':')
     for(let key in list) {
         if (list[key] == progress) {
             console.log('    "'+ key + '"')  
         }
     }
-    console.log(done + ':')
+    console.log('\n' + done + ':')
     for(let key in list) {
         if (list[key] == done) {
             console.log('    "'+ key + '"')
@@ -65,6 +67,7 @@ addTask('to run')
 addTask('Posidet za komputerom')
 
 deleteTask('make a bed')
+changeTask('write a postfr', done)
 changeTask('write a post', done)
 
 showList();
