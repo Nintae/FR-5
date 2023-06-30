@@ -35,5 +35,5 @@ function showMessage () {
 addTask('run','to do');
 addTask('swim','done');
 addTask('sleep','in progress');
-changeStatus('sleep','done')
+changeStatus('sleep','done');
 showMessage();
