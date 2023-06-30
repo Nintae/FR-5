@@ -9,7 +9,9 @@ const list = {
 };
 
 function addTask(task, status) {
-    if (status == undefined || '' ) { // так как если мы укажем только 1 аргумент, он пойдет в значение task, поэтому проверяю статус
+    if ((task == undefined || '' ) && (status == undefined || '')) {
+        console.log('Укажите название задачи и ее статус')
+    } else if (status == undefined || '' ) {
       console.log(task + ' - укажите статус для новой задачи')
     }
     else if 
@@ -62,12 +64,14 @@ function showList() {
 }
     
 
-addTask('to wash', progress)
-addTask('to run')
-addTask('Posidet za komputerom')
+addTask('to wash', progress);
+addTask('to run');
+addTask('Posidet za komputerom');
 
-deleteTask('make a bed')
-changeTask('write a postfr', done)
-changeTask('write a post', done)
+deleteTask('make a bed');
+changeTask('write a postfr', done);
+changeTask('write a post', done);
+addTask('asdf');;
+addTask();
 
 showList();
