@@ -1,13 +1,22 @@
+const TODO = 'To do';
+const IN_PROGRESS = 'In Progress';
+const DONE = 'Done';
+
 const todo = {
-    'почитать статью': 'To do',
-    'сделать задание todo Strada': 'In Progress',
-    'сделать рефакторинг после code review': 'Done',
-    'обучение в Strada': 'In Progress',
-    'ерунда всякая': 'In Progress',
+    'почитать статью': TODO,
+    'сделать задание todo Strada': IN_PROGRESS,
+    'сделать рефакторинг после code review': DONE,
+    'обучение в Strada': IN_PROGRESS,
+    'ерунда всякая': IN_PROGRESS,
 };
 
 function addTask(task, state) {
-    todo[task] = state;
+    if (!(task in todo)) {
+        todo[task] = state;
+        console.log('Добавлена новая задача, теперь вы можете поменять ее статус');
+    } else {
+        console.log('Такая задача уже существует!');
+    }
 };
 
 function changeStatus(task, state) {
@@ -19,9 +28,6 @@ function deleteTask(task) {
 };
 
 function showList() {
-    const TODO = 'To do';
-    const IN_PROGRESS = 'In Progress';
-    const DONE = 'Done';
     console.log(TODO + ':')
     for (const key in todo) {
         if (todo[key] === TODO) {
@@ -45,8 +51,10 @@ function showList() {
 
 
 showList();
-addTask('погулять с собакой', 'To do');
-addTask('спланировать выходные', 'To do');
-changeStatus('сделать задание todo Strada', 'Done');
-deleteTask('ерунда всякая', 'In Progress');
-showList()
+addTask('погулять с собакой', TODO);
+addTask('спланировать выходные', TODO);
+changeStatus('сделать задание todo Strada', DONE);
+changeStatus('спланировать выходные', DONE);
+deleteTask('ерунда всякая', IN_PROGRESS);
+addTask('погулять с собакой', DONE);
+showList();
