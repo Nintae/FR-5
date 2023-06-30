@@ -1,7 +1,7 @@
 const list = {
-		"create a new practice task": "In Progress",
-		"make a bed": "In progress",
-		"write a post": "done",
+	"create a new practice task": "In Progress",
+	"make a bed": "In progress",
+	"write a post": "done",
 };
 
 function addTask(name) {
@@ -12,8 +12,8 @@ function addTask(name) {
 	const outName = "Напишите задачу для добавления."
 	const dubName = "Такая задача уже существует."
 	if (!emptyName && !undefName && !list[name]) {
-	list[name.toLowerCase()] = TODO;
-	console.log(taskOk);
+		list[name.toLowerCase()] = TODO;
+		console.log(taskOk);
 	} else {
 		console.log(list[name] ? dubName : outName);
 	}
@@ -77,7 +77,7 @@ function changeStatus(name, status) {
 
 function showList() {
 	const TODO = "to do";
-	const INPRo = "in progress";
+	const INPR = "in progress";
 	const DONE = "done";
 	let doDone;
 	console.log(`${TODO.toUpperCase()}:`);
@@ -87,18 +87,18 @@ function showList() {
 			doDone = TODO;
 		}
 	}
-		if (doDone !== TODO) {
-			console.log("    -");
+	if (doDone !== TODO) {
+		console.log("    -");
 	}
-	console.log(`${INPRo.toUpperCase()}:`);
+	console.log(`${INPR.toUpperCase()}:`);
 	for (const name in list) {
-		if (list[name].toLowerCase() === INPRo) {
+		if (list[name].toLowerCase() === INPR) {
 			console.log(`    "${name}"`)
-			doDone = INPRo;
+			doDone = INPR;
 		}
 	}
-		if (doDone !== INPRo) {
-			console.log("    -");
+	if (doDone !== INPR) {
+		console.log("    -");
 	}
 	console.log(`${DONE.toUpperCase()}:`);
 	for (const name in list) {
@@ -107,8 +107,8 @@ function showList() {
 			doDone = DONE;
 		}
 	}
-		if (doDone !== DONE) {
-			console.log("    -");
+	if (doDone !== DONE) {
+		console.log("    -");
 	}
 }
 addTask('shop');
@@ -119,12 +119,12 @@ addTask('shopping in');
 deleteTask()
 deleteTask('shoppin');
 deleteTask('shopping in');
-changeStatus("make a bed", "done")
-changeStatus("write a post", "in progress")
-changeStatus("create a new practice task", "done")
-changeStatus("have a walk", "to do")
-changeStatus("write", "in progress")
-changeStatus("write a article")
-changeStatus()
-console.log(list)
+changeStatus("make a bed", "done");
+changeStatus("write a post", "in progress");
+changeStatus("create a new practice task", "done");
+changeStatus("have a walk", "to do");
+changeStatus("write", "in progress");
+changeStatus("write a article");
+changeStatus();
+console.log(list);
 showList();
