@@ -31,11 +31,6 @@ function deleteTask(name) {
 	} else console.error("Удалению не подлежит, такой задачи нет в списке дел");
 }
 
-// function showList() {
-// 	for (const name in list) {
-// 		console.log(`"${name}": ${list[name]}`);
-// 	}
-// }
 function showList() {
     let statusOneCount = '';
     let statusTwoCount = '';
