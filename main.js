@@ -49,29 +49,41 @@ phoneBook.listHome.model = 313;
 phoneBook.listHome['support'] = "";
 
 function contacts(input,fullName) {
-	const nameOut = "Нет данных";
+	const nameOut = "без имени";
 	const message = "нет номера";
+	const searchOut = `Контакт или номер отсутствует.`;
 	const listCheckW = phoneBook.listWork;
 	const listCheckH = phoneBook.listHome;
+	const nameCheckW = phoneBook.listWork[fullName] === undefined;
+	const nameCheckH = phoneBook.listHome[fullName] === undefined;
 	const emptyName = fullName === undefined;
+	const undefName = fullName === "";
 	if (input === 'Work' && emptyName) {
-		console.log("list", (input), ":");
+		console.log(`list${input}:`);
 		for (const name in listCheckW) {
 			console.log(!name ? nameOut : name, "-", !listCheckW[name] ? message : listCheckW[name]);
 		}
 		return;
 	} if (input === 'Home' && emptyName) {
-		console.log("list", (input), ":");
+		console.log(`list${input}:`);
 		for (const name in listCheckH) {
 			console.log(!name ? nameOut : name, "-", !listCheckH[name] ? message : listCheckH[name]);
 		}
-	} else {
-		console.log("Поиск записи", fullName, "в", (input));
-		console.log(fullName,"-",phoneBook.listWork[fullName]);
-		// console.log(fullName,"-",phoneBook.listHome[fullName]);
-	}
+	} if (input === 'Work' && !emptyName) {
+		console.log("Поиск записи", emptyName || undefName ? nameOut : fullName, "в", (input));
+		console.log(nameCheckW ? searchOut : fullName + " -", !listCheckW[fullName] ? " " : listCheckW[fullName]);
+	} else if (input === 'Home' && !emptyName) {
+		console.log("Поиск записи", emptyName || undefName ? nameOut : fullName, "в", (input));
+		console.log(nameCheckH ? searchOut : fullName + " -", !listCheckH[fullName] ? " " : listCheckH[fullName]);
+}
 }
 contacts("Work");
 contacts("Home");
+contacts("Work","");
 contacts("Work","Demid");
+contacts("Work","Pete");
+contacts("Work","Krist");
+contacts("Home","");
 contacts("Home","Demid");
+contacts("Home","Pete");
+contacts("Home","Krist");
