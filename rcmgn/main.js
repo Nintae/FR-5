@@ -2,6 +2,7 @@ DONE = "Done"
 IN_PROGRESS = "In Progress"
 TO_DO = "To Do"
 IDENT = "    "
+ADVANCED = true
 
 
 function changeStatus(task, status) {
@@ -29,46 +30,25 @@ function deleteTask(task) {
 }
 
 
-function showStatus(status) {
+function showStatus(status, isAdvanced) {
+  let isEmpty = true
+  if (isAdvanced) console.log(`${status}:`)
   for (task in toDoList)  {
     if (toDoList[task] === status) {
-      if (status === DONE) {
-        console.log(`"${task}" is ${DONE}`)
-      } else {
-        console.log(`${task}: ${toDoList[task]}`)
-      }
-    }
-  }
-}
-
-
-function showList() {
-  showStatus(TO_DO)
-  console.log()
-  showStatus(IN_PROGRESS)
-  console.log()
-  showStatus(DONE)
-}
-
-
-function showAdvancedStatus(status) {
-  let isEmpty = true  
-  console.log(`${status}:`)  
-  for (task in toDoList)  {
-    if (toDoList[task] === status) {
-      console.log(`${IDENT}"${task}"`)
+      console.log(isAdvanced ? `${IDENT}"${task}"` : `${task}: ${toDoList[task]}`)
       isEmpty = false
     }
   }
   if (isEmpty) {
-    console.log(`${IDENT}-`)
+    console.log(isAdvanced ? `${IDENT}-` : `Nothing is ${status}`)
   }
+  if (!isAdvanced) console.log()
 }
 
-function showAdvancedList() {
-  showAdvancedStatus(TO_DO)
-  showAdvancedStatus(IN_PROGRESS)
-  showAdvancedStatus(DONE)
+function showList(isAdvanced=false) {
+  showStatus(TO_DO, isAdvanced)
+  showStatus(IN_PROGRESS, isAdvanced)
+  showStatus(DONE, isAdvanced)
 }
 
 
@@ -86,5 +66,5 @@ changeStatus("Be HAPPY", IN_PROGRESS)
 deleteTask('Go to work')
 showList()
 console.log()
-showAdvancedList()
+showList(ADVANCED)
 
