@@ -14,12 +14,14 @@ const todoList = {
         this.list[name] = status;
     },
     log(name, status) {
+        console.log('To Do: ');
         for (name in this.list) {
             if (this.list[name] === 'To Do') {
                 console.log(`"${name}": ${this.list[name]}`);
             }
         };
         console.log(`\t `);
+        console.log('In progress: ');
         for (name in this.list) {
             if (this.list[name] === 'In Progress') {
                 console.log(`"${name}": ${this.list[name]}`);
@@ -29,6 +31,7 @@ const todoList = {
         //проверка на начилие выполненых задач
         const done = 'Done';
         let valueFoundDone = false;
+        console.log('Done: ');
         for (let key in this.list) {
             if (this.list[key] === done) {
                 valueFoundDone = true;
@@ -44,12 +47,12 @@ const todoList = {
         } else {
             return console.log('Ничего не выполнено');
         };
-        console.log(`==========================`);//для показа наличия/отсутствия Done
+        console.log(`\n`);
     }
 };
 todoList.changeStatus('Заправить кровать', 'Done');
 todoList.addTask('Прочесть статью об объектах', 'To Do');
-todoList.addTask('Посмотреть подскаст', 'To Do');
+todoList.addTask('Посмотреть подскаст', 'Done');
 todoList.log();
 todoList.deleteTask('Заправить кровать');
 todoList.deleteTask('Умыться');
