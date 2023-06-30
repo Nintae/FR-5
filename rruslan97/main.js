@@ -49,6 +49,10 @@ showList() {
    console.log(done);
 
 }
-}
+};
+
+toDo.addTask ("newTask", "In Progress");
+toDo.deleteTask('create a new practice task');
+toDo.changeStatus("wash up", "In Progress");
 toDo.showList();
 
