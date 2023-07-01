@@ -3,8 +3,8 @@ const DONE = 'Done';
 const IN_PROGRESS = 'In Progress';
 
 const list = {
-	'create a new task': IN_PROGRESS, 
-	'make a bed': DONE, 
+  'create a new task': IN_PROGRESS, 
+  'make a bed': DONE, 
   'write a post': TODO,
 }
 const addTask = (task) => {
