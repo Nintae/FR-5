@@ -20,7 +20,7 @@ function simpleShowList() {
     let todoCounter = 0
     let inProgressCounter = 0
     let doneCounter = 0
-    for (task in tasksList) {
+    for (const task in tasksList) {
         console.log(`${task}: ${tasksList[task]}`)
         if (tasksList[task] === 'To Do') {
             todoCounter++
@@ -41,7 +41,7 @@ function showList() {
     let todoOutput = 'To do:'
     let inProgressOutput = 'In Progress:'
     let doneOutput = 'Done:'
-    for (task in tasksList) {
+    for (const task in tasksList) {
         if (tasksList[task] === 'To Do') {
             todoOutput += `\n\t${task}`
         }
