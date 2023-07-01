@@ -5,12 +5,12 @@ const list = {
 };
 
 function addTask(name) {
-	const undefName = name === undefined
+	const undefName = name === undefined;
 	const emptyName = name === "";
 	const TODO = "to do";
-	const taskOk = `Задача "${name}" со статусом "to do" добавлена.`
-	const outName = "Напишите задачу для добавления."
-	const dubName = "Такая задача уже существует."
+	const taskOk = `Задача "${name}" со статусом "to do" добавлена.`;
+	const outName = "Напишите задачу для добавления.";
+	const dubName = `Задача "${name}" уже существует.`;
 	if (!emptyName && !undefName && !list[name]) {
 		list[name.toLowerCase()] = TODO;
 		console.log(taskOk);
@@ -20,7 +20,7 @@ function addTask(name) {
 }
 
 function deleteTask(name) {
-	const undefName = name === undefined
+	const undefName = name === undefined;
 	const emptyName = name === "";
 	const outTaskUndef = list[name] === undefined;
 	const delOk = `Задача "${name}" удалена.`;
@@ -54,18 +54,18 @@ function changeStatus(name, status) {
 			case TODO:
 				list[name] = statOk;
 				console.log(taskOk);
-				break
+				break;
 			case INPR:
 				list[name] = statOk;
 				console.log(taskOk);
-				break
+				break;
 			case DONE:
 				list[name] = statOk;
 				console.log(taskOk);
-				break
+				break;
 			default:
 				console.log(valStat);
-				break
+				break;
 		}
 		return;
 	} if (!emptyName && !undefName && (emptyStat || undefStat)) {
@@ -83,7 +83,7 @@ function showList() {
 	console.log(`${TODO.toUpperCase()}:`);
 	for (const name in list) {
 		if (list[name].toLowerCase() === TODO) {
-			console.log(`    "${name}"`)
+			console.log(`    "${name}"`);
 			doDone = TODO;
 		}
 	}
@@ -93,7 +93,7 @@ function showList() {
 	console.log(`${INPR.toUpperCase()}:`);
 	for (const name in list) {
 		if (list[name].toLowerCase() === INPR) {
-			console.log(`    "${name}"`)
+			console.log(`    "${name}"`);
 			doDone = INPR;
 		}
 	}
@@ -103,7 +103,7 @@ function showList() {
 	console.log(`${DONE.toUpperCase()}:`);
 	for (const name in list) {
 		if (list[name].toLowerCase() === DONE) {
-			console.log(`    "${name}"`)
+			console.log(`    "${name}"`);
 			doDone = DONE;
 		}
 	}
