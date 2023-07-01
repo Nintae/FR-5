@@ -30,7 +30,6 @@ const todo = {
 };
 
 function showList() {
-    // let counter = 0
     let a = false;
     for (const task in todo.list) {
         if (todo.list[task] === "To Do") {
