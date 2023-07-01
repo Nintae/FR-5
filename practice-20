@@ -1,0 +1,52 @@
+// 1
+
+const phoneBook = {
+  list: {
+    John: 123456789,
+    "Jane Doe": 987654321,
+    "Jim Smith": 111111111,
+  },
+  add: (name, number) => {
+    phoneBook.list[name] = number;
+  },
+  getNames: () => Object.keys(phoneBook.list),
+  getNumbers: () => Object.values(phoneBook.list),
+  removeEntry: (name) => {
+    delete phoneBook.list[name];
+  },
+};
+
+phoneBook.add("Sarah Johnson", 123123123);
+console.log(phoneBook.list["Sarah Johnson"]);
+
+console.log(phoneBook.getNames());
+console.log(phoneBook.getNumbers());
+
+phoneBook.removeEntry("Jim Smith");
+console.log(phoneBook.getNames());
+
+// 2
+
+const switchFunction = (value) => {
+  switch (value) {
+    case 1:
+      console.log("Value is 1");
+      break;
+    case 2:
+      console.log("Value is 2");
+      break;
+    default:
+      console.log("Value is neither 1 nor 2");
+  }
+};
+
+const sayHi = (name) => {
+  const greeting = `Hello, ${name}!`;
+  return greeting;
+};
+switchFunction(1);
+switchFunction(2);
+switchFunction(3);
+
+const result = sayHi("John");
+console.log(result);
