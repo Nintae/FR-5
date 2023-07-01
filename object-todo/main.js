@@ -1,93 +1,99 @@
-const PROGRESS = {
-  TO_DO: 'To Do',
-  IN_PROGRESS: 'In Progress',
-  DONE: 'Done',
+const STATUS = {
+	TO_DO: 'To DO',
+	IN_PROGRESS: 'In Progress',
+	DONE: 'Done',
+}
+
+const todo = {
+	list: {
+		"have a launch": STATUS.TO_DO,
+		"learn js": STATUS.IN_PROGRESS,
+		"take a rest": STATUS.TO_DO,
+	}
 };
 
-const mainObject = {
-  "create a new practice task": PROGRESS.IN_PROGRESS,
-  "make a bed": PROGRESS.DONE,
-  "write a post": PROGRESS.TO_DO,
+function showList() {
+
+	let toDoList = '';
+	let inProgressList = '';
+	let doneList = '';
+
+	let emptyToDoList = true;
+	let emptyInProgressList = true;
+	let emptyDoneList = true;
+
+	for(const status in todo.list){
+		if(todo.list[status] === STATUS.TO_DO){
+			toDoList += `${status}` + '\n';	
+			emptyToDoList = false;
+		}
+	}
+
+	if(emptyToDoList){
+		toDoList = `Nothing in ${STATUS.TO_DO}` + "\n";
+	}
+
+	for(const status in todo.list){
+		if(todo.list[status] === STATUS.IN_PROGRESS){
+			inProgressList += `${status}` + '\n';
+			emptyInProgressList = false;
+		}
+	}
+
+	if(emptyInProgressList){
+		inProgressList = `Nothing in ${STATUS.IN_PROGRESS}` + "\n";
+	}
+
+	for(const status in todo.list){
+		if(todo.list[status] === STATUS.DONE){
+			doneList += `${status}` + '\n';
+			emptyDoneList = false;
+		}
+	}
+	
+	if(emptyDoneList){
+		doneList = `Nothing in ${STATUS.DONE}` + "\n";
+	}
+	
+	console.log(`\nTo Do: \n${toDoList}`)
+	console.log(`In Progress: \n${inProgressList}`)
+	console.log(`Done: \n${doneList}`)
 };
 
-function showTasks() {
-  let toDoList = '';
-  let inProgressList = '';
-  let doneList = '';
+function addTask(task, status) {
+	todo.list[task] = status;
+};
 
-  let toDoIsEmpty = true;
-  let inProgressIsEmpty = true;
-  let doneIsEmpty = true;
+function changeTaskStatus(task, status) {
+	if(task in todo.list){
+		todo.list[task] = status;
+	}
+	else{
+		console.log(`The task: ${task} is not exist`)
+	}
+};
 
-  for (const key in mainObject) {
-    if (mainObject[key] === PROGRESS.TO_DO) {
-      toDoList += key + '\n';
-      toDoIsEmpty = false;
-    }
-  };
-
-  if (toDoIsEmpty) {
-    toDoList = `Nothing in ${PROGRESS.TO_DO}\n`;
-  }
-
-  for (const key in mainObject) {
-    if (mainObject[key] === PROGRESS.IN_PROGRESS) {
-      inProgressList += key + '\n';
-      inProgressIsEmpty = false;
-    }
-  }
-
-  if (inProgressIsEmpty) {
-    inProgressList = `Nothing in ${PROGRESS.IN_PROGRESS}\n`;
-  }
-
-  for (const key in mainObject) {
-    if (mainObject[key] === PROGRESS.DONE) {
-      doneList += key + '\n';
-      doneIsEmpty = false;
-    }
-  }
-
-  if (doneIsEmpty) {
-    doneList = `Nothing in ${PROGRESS.DONE}\n`;
-  }
-
-  console.log(`TO DO:\n${toDoList}`);
-  console.log(`In Progress:\n${inProgressList}`);
-  console.log(`Done:\n${doneList}`);
+function checkTaskExist(task){
+	if(task in todo.list){
+		console.log(`The task is exist! Here is the value: ${task}`)
+	}
+	else{
+		console.log(`Task with name: "${task}" is not exist in list.\rMaybe task is deleted!`)
+	}
 }
 
-function addTask(key, value = 'To Do') {
-  mainObject[key] = value;
+function deleteTask(task) {
+	if(task in todo.list){
+		delete todo.list[task];
+	}
+	else{
+		console.log(`The task: ${task} is not deleted! because it's not exist in list`)
+	}
 }
-
-function changeStatus(key, value) {
-  if (key in mainObject) {
-    mainObject[key] = value;
-  } else {
-    console.log(`The task ${key} does not exist.`);
-  }
-}
-
-function checkTaskExist(key) {
-  if (key in mainObject) {
-    console.log(`The task exists! Here is the status: ${mainObject[key]}`);
-  } else {
-    console.log(`The task with key "${key}" does not exist.`);
-  }
-}
-
-function deleteTask(key) {
-  if (key in mainObject) {
-    delete mainObject[key];
-  } else {
-    console.log(`The task "${key}" cannot be deleted because it does not exist.`);
-  }
-}
-
-addTask("jake", PROGRESS.TO_DO);
-changeStatus("create a new practice task", PROGRESS.DONE);
-deleteTask('make a bed');
-deleteTask('create a new practice task');
-showTasks();
-checkTaskExist('jake');
+changeTaskStatus('have a launch', STATUS.IN_PROGRESS)
+changeTaskStatus('learn js', STATUS.DONE)
+changeTaskStatus('take a rest', STATUS.IN_PROGRESS)
+addTask('help to strada students', STATUS.TO_DO)
+deleteTask('learn js')
+showList()
+checkTaskExist("learn js")
