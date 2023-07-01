@@ -1,4 +1,4 @@
-function calc() {
+const calc = () => {
 	let number1 = prompt('Введите первое число:');
 	let number2 = prompt('Введите 2 число:');
 	let operation = prompt('Введите оператор (+ , - , * , / ):');
