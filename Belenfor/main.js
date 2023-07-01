@@ -1,39 +1,45 @@
-function calc(a, b, operation) {
-  switch (operation) {
-    case "add":
-      return a + b;
-      break;
-    case "subtract":
-      return a - b;
-      break;
-    case "multi":
-      return a * b;
-      break;
+let todoList = [
+  { task: "create a new practice task", status: "To do" },
+  { task: "write a song", status: "To do" },
+  { task: "play a game", status: "To do" },
+];
+
+function showList() {
+  todoList.forEach((item) => {
+    console.log(`${item.task}: ${item.status}`);
+  });
+
+  const doneTasks = todoList.filter((item) => item.status === "Done");
+  if (doneTasks.length === 0) {
+    console.log("Nothing is Done");
   }
 }
-console.log(calc(4, 2, "multi")) ; // Я, к сожалению, не смог разобраться как сделать вывод результата красивее.
 
-//calc(1, 2, "add");
-//calc("subtract", 3, 2);
+todoList[0].status = "In Progress";
+todoList[2].status = "Done";
 
-
-
+showList();
 
 
+function showList() {
+  const statusMap = {
+    "To do": [],
+    "In Progress": [],
+    Done: [],
+  };
 
+  todoList.forEach((item) => {
+    statusMap[item.status].push(item.task);
+  });
 
-/* function sayHi(name = 'User') {
-  name = prompt ("What is your name?", "User");
-  const greeting = 'Hi, ' + name + '!';
-	alert(greeting);
+  for (const status in statusMap) {
+    if (statusMap[status].length > 0) {
+      console.log(`${status}:`);
+      statusMap[status].forEach((task) => {
+        console.log(`\t"${task}"`);
+      });
+    } else {
+      console.log(`${status}: -`);
+    }
+  }
 }
-
-sayHi();
-function checkage(age = "Age") {
-  age = prompt ("How old are you?", 20); 
-  if(age >= 18) {
-    alert("you are welcome!")
-  } else{
-    alert("you are not allowed")
-}}
-checkage(); */
