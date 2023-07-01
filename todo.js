@@ -2,7 +2,7 @@ const todo = {
     list: {
 	"create a new practice task": "In Progress", 
 	"make a bed": "Done",
-    "bake a pie": "In Progress", // задача "заправить кровать" в статусе "Готово"
+    "bake a pie": "In Progress", 
 	"write a post": "Done",
     "сходить в качалку": "To Do",
     },
