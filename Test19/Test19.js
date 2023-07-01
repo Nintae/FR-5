@@ -1,35 +1,44 @@
-const list = {
-    "create a new practice task": "In progress",
-    "make a bed": "Done",
+const user = {
+  list: {
+    "create a new practice task": "In Progress", 
+    "make a bed": "Done", 
     "write a post": "To Do",
-
-}
-
-
-function addTask(task, taskStatus = "To Do") {
-    list[task] = taskStatus;
+  },
 
 
 
-}
-  function changeStatus(task, taskStatus) {
-    list[task] = taskStatus;
-  }
+  addTask(key , value) {
+   this.list[key] = value;
+  },
 
-
-
-  function showList() {
-    console.log(list);
+  showList() {
+    for(let key in this.list) {
+      console.log(`${key} `  + `${this.list[key]}`)
     }
 
-  function deleteTask(task) {
-    delete list[task];
-  }
 
 
+  },
 
-  addTask('Go to ');
-  deleteTask('make a bed');
-  changeStatus("write a post", "In progress");
-  showList();
+  deleteTask(task) {
+  delete this.list[task];
+},
+
+ changeStatus(key, value){
+  this.list[key] = value
+ 
+},
+//deleteAllTask (){
+  //this.list= {}
+
+//}
+ 
+ 
+ };
+  user.addTask("have a walk :",'good' )
+  user.deleteTask('have a walk : ')
+  user.changeStatus("create a new practice task","complite")
+
+  //user.deleteAllTask()
+  user.showList()
 
