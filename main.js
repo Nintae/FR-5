@@ -1,19 +1,4 @@
-checkTypeOf(6464+6464);
-checkTypeOf(5/0);
-checkTypeOf(5/-0);
-checkTypeOf(5464n);
-checkTypeOf(464/"error");
-checkTypeOf(null);
-checkTypeOf(undefined);
-checkTypeOf('text');
-checkTypeOf('');
-checkTypeOf(5>4);
-checkTypeOf(5<4);
-checkTypeOf(Array());
-checkTypeOf(Math);
-checkTypeOf(atob);
-checkTypeOf(Symbol());
-function checkTypeOf(input) {
+const checkTypeOf = (input) => {
 	const checkNum = Number.isFinite(input);
 	const checkNan = Number.isNaN(input);
 	const checkFin = input !== Infinity;
@@ -50,3 +35,18 @@ function checkTypeOf(input) {
 	console.log(input, message);
 }
 
+checkTypeOf(6464+6464);
+checkTypeOf(5/0);
+checkTypeOf(5/-0);
+checkTypeOf(5464n);
+checkTypeOf(464/"error");
+checkTypeOf(null);
+checkTypeOf(undefined);
+checkTypeOf('text');
+checkTypeOf('');
+checkTypeOf(5>4);
+checkTypeOf(5<4);
+checkTypeOf(Array());
+checkTypeOf(Math);
+checkTypeOf(atob);
+checkTypeOf(Symbol());
