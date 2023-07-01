@@ -8,7 +8,7 @@ const list = {
 	'write a post': 'to do'
 };
 
-const addTask = (task, status) =>{
+const addTask = (task, status) => {
     if (!task) {
         console.log('Укажите название задачи');
         return;
