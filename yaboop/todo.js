@@ -82,8 +82,8 @@ addTask("have a breakfast");
 addTask("make a tea", STATUS.TODO);
 addTask("have a bath",STATUS.TODO);
 
-changeStatus("make a tea", STATUS.DONE);
-changeStatus("have a bath", STATUS.DONE);
+// changeStatus("make a tea", STATUS.DONE);
+// changeStatus("have a bath", STATUS.DONE);
 
 deleteTask("play a game");
 deleteTask("watch a movie");
