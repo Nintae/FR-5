@@ -47,7 +47,7 @@ function changeStatus(name, status) {
 	const TODO = "to do";
 	const DONE = "done";
 	const INPR = "in progress";
-	const valStat = "Для задач допустимы статусы - to do, in progress и done";
+	const valStat = "Допустимы статусы - to do, in progress и done";
 	if (!emptyName && !undefName && !outTaskUndef && !undefStat) {
 		const statOk = status.toLowerCase();
 		switch (status.toLowerCase()) {
@@ -111,20 +111,24 @@ function showList() {
 		console.log("    -");
 	}
 }
-addTask('shop');
-addTask('shop');
+
 addTask();
+addTask('shop');
+addTask('shop');
 addTask('haVE a waLk');
 addTask('shopping in');
 deleteTask()
 deleteTask('shoppin');
 deleteTask('shopping in');
+changeStatus();
 changeStatus("make a bed", "done");
 changeStatus("write a post", "in progress");
 changeStatus("create a new practice task", "done");
 changeStatus("have a walk", "to do");
 changeStatus("write", "in progress");
 changeStatus("write a article");
-changeStatus();
-console.log(list);
+changeStatus("write a article", "in progress");
+changeStatus("create a new practice task", "to do");
+changeStatus("make a bed", "in progress");
 showList();
+console.log(list);
