@@ -28,8 +28,14 @@ const OUTPUT_ORDER = {
 
 const todoList = {
     "create a new practice task": STATUSES.IN_PROGRESS,
-    "make a bed": STATUSES.DONE,
-    "write a post": STATUSES.DONE,
+    "make a bed": STATUSES.TODO,
+    "write a post": STATUSES.IN_PROGRESS,
+}
+
+const isStatusNameCorrect = (status, checklist = STATUSES) => {
+    for (const name in checklist) {
+        if (checklist[name] === status) return true;
+    }
 }
 
 function addTask(task, status = STATUSES.TODO) {
@@ -66,36 +72,21 @@ function changeStatus(task, newStatus) {
     }
 }
 
-function isStatusNameCorrect(status, checklist = STATUSES) {
-    for (const name in checklist) {
-        if (checklist[name] === status) return true;
-    }
-}
+function printByStatus(status, list) {
+    let isEmpty = true;
 
-function getFilteredList(status, list = todoList) {
-    const currentList = {};
-
-    for (let task in list) {
+    console.log(status + ':');
+    for (const task in list) {
         if (list[task] === status) {
-            currentList[task] = list[task];
+            console.log(`${INDENT}"${task}"`);
+            isEmpty = false;
         }
     }
-    return currentList;
+    if (isEmpty) console.log(`${INDENT}-`);
 }
 
-function printFilteredList(list, status) {
-    let isEmpty = true;
-    console.log(`${status}:`)
-    for (const task in list) {
-        console.log(`${INDENT}"${task}"`);
-        isEmpty = false;
-    }
-    if(isEmpty) console.log(`${INDENT}-`);
-}
-
-function showList() {
-    for (const status in OUTPUT_ORDER) {
-        const currentListByStatus = getFilteredList(OUTPUT_ORDER[status]);
-        printFilteredList(currentListByStatus,  OUTPUT_ORDER[status]);
+const showList = () => {
+    for (const statusName in OUTPUT_ORDER) {
+        printByStatus(OUTPUT_ORDER[statusName], todoList);
     }
 }
