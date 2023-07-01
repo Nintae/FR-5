@@ -6,29 +6,40 @@ function addTask(task, status) {
   list[task] = status;
 }
 function changeStatus(task, status) {
-  list[task] = status;
+  if (list[task] !== undefined) {
+    list[task] = status;
+  } else {
+    console.log('задача не существует');
+  }
 }
 function deleteTask(task) {
   delete list[task];
 }
-function showList(name, status) {
+function showList(task) {
   // let myString = JSON.stringify(list);
   // console.log(myString);
-  list[name] = status;
-  for (name in list) {
-    if (list[name] === statusOne) {
-      console.log(`${statusOne}: ${name}`);
+  for (task in list) {
+    if (list[task] === statusOne) {
+      console.log(`${statusOne}: ${task}`);
     }
-    if (list[name] === statusTwo) {
-      console.log(`${statusTwo}: ${name}`);
+  }
+  for (task in list) {
+    if (list[task] === statusTwo) {
+      console.log(`${statusTwo}: ${task}`);
     }
-    if (list[name] === statusThree) {
-      console.log(`${statusThree}: ${name}`);
+  }
+
+  for (task in list) {
+    if (list[task] === statusThree) {
+      console.log(`${statusThree}: ${task}`);
     }
   }
 }
-addTask('купить хлеб', 'done');
-addTask('разбудить ребенка', 'done');
-changeStatus('create todo', 'inProgress');
+addTask('купить хлеб', statusOne);
+addTask('разбудить ребенка', statusOne);
+addTask('write post', statusThree);
+addTask('wtf', statusOne);
+
+changeStatus('write post', statusTwo);
 deleteTask('купить наушники');
 showList();
