@@ -4,7 +4,7 @@ const list = {
 	"write a post": "done",
 };
 
-function addTask(name) {
+const addTask = (name) => {
 	const undefName = name === undefined;
 	const emptyName = name === "";
 	const TODO = "to do";
@@ -17,9 +17,9 @@ function addTask(name) {
 	} else {
 		console.log(list[name] ? dubName : outName);
 	}
-}
+};
 
-function deleteTask(name) {
+const deleteTask = (name) => {
 	const undefName = name === undefined;
 	const emptyName = name === "";
 	const outTaskUndef = list[name] === undefined;
@@ -34,7 +34,7 @@ function deleteTask(name) {
 	}
 }
 
-function changeStatus(name, status) {
+const changeStatus = (name, status) => {
 	const undefName = name === undefined;
 	const emptyName = name === "";
 	const undefStat = status === undefined;
@@ -75,7 +75,7 @@ function changeStatus(name, status) {
 	}
 }
 
-function showList() {
+const showList = () => {
 	const TODO = "to do";
 	const INPR = "in progress";
 	const DONE = "done";
