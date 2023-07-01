@@ -23,7 +23,6 @@ const toDoList = {
     },
 
     showList() {
-        let list = ''; // ?
         let inProgress = '';
         let done = '';
         let toDo = '';
@@ -51,5 +50,3 @@ toDoList.deleteTask("убраться");
 toDoList.changeStatus("погреться на солнышке", DONE);
 toDoList.changeStatus("встретить гостей", DONE);
 console.log(toDoList.showList());
-
-
