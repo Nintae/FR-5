@@ -33,12 +33,14 @@ function chacgeStatus(task,status){
 }
 
 function addTask(task){
+  let checkTask = false;
   for(let key in list){
     if (key === task){
       console.log("такая задача уже существует")
-    } else {
-      list[task] = LIST_PROGRES.TO_DO;
     }
+  }
+  if(!checkTask){
+    list[task] = LIST_PROGRES.TO_DO
   }
 }
 
@@ -66,7 +68,7 @@ function showList(){
   for ( let key in list){
     if(list[key] === LIST_PROGRES.TO_DO){
       checkToDo = true;
-      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}" ${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
+      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}"${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
     } 
   }
   if (!checkToDo) console.log(`    ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`)
@@ -76,7 +78,7 @@ function showList(){
   for ( let key in list){
     if(list[key] === LIST_PROGRES.IN_PROGRESS){
       checkInProgres = true;
-      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}" ${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
+      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}"${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
     } 
   }
   if (!checkInProgres) console.log(`    ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`)
@@ -86,7 +88,7 @@ function showList(){
   for ( let key in list){
     if(list[key] === LIST_PROGRES.DONE){
       checkDone = true;
-      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}" ${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
+      console.log(`      `+ `${CONSOLE_COLORS.ANSI_GREEN}"${key}" ${CONSOLE_COLORS.ANSI_RESET}`)
     } 
   }
   if (!checkDone) console.log(`    ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`)
@@ -94,7 +96,8 @@ function showList(){
 }
 console.log("\b")
 
-chacgeStatus("create a new practice task", LIST_PROGRES.TO_DO);
-chacgeStatus("make a bed", LIST_PROGRES.TO_DO);
-chacgeStatus("write a post", LIST_PROGRES.IN_PROGRESS)
+// chacgeStatus("create a new practice task", LIST_PROGRES.TO_DO);
+// chacgeStatus("make a bed", LIST_PROGRES.TO_DO);
+// chacgeStatus("write a post", LIST_PROGRES.IN_PROGRESS)
+addTask("Strada")
 showList();
