@@ -8,7 +8,7 @@ const list = {
 	'write a post': 'to do'
 };
 
-function addTask(task, status) {
+const addTask = (task, status) =>{
     if (!task) {
         console.log('Укажите название задачи');
         return;
@@ -21,19 +21,19 @@ function addTask(task, status) {
 }
 
 
-function deleteTask(task) {
+const deleteTask = (task) => {
     if (task in list) {
         delete list[task];
     } else console.log(task + ' - Такой задачи нет в списке, проверьте имя')
 };
 
-function changeTask(task, status) {
+const changeTask = (task, status) => {
     if (task in list) {
         list[task] = status;
     } else console.log(task + ' - Такой задачи нет в списке, проверьте имя');
 }
 
-function showList() {
+const showList = () => {
     let doneEmpty = false;
     console.log( '\n' + TODO + ':')
 
