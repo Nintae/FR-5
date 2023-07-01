@@ -21,16 +21,22 @@ function simpleShowList() {
     let inProgressCounter = 0
     let doneCounter = 0
     for (const task in tasksList) {
-        console.log(`${task}: ${tasksList[task]}`)
         if (tasksList[task] === 'To Do') {
+            console.log(`${task}: ${tasksList[task]}`)
             todoCounter++
         }
+    }
+    for (const task in tasksList) {
         if (tasksList[task] === 'In Progress') {
+            console.log(`${task}: ${tasksList[task]}`)
             inProgressCounter++
         }
+    }
+    for (const task in tasksList) {
         if (tasksList[task] === 'Done') {
+            console.log(`${task}: ${tasksList[task]}`)
             doneCounter++
-        } 
+        }
     }
     todoCounter === 0 ? console.log('Nothing To Do') : ''
     inProgressCounter === 0 ? console.log('Nothing In Progress') : ''
