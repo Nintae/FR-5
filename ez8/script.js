@@ -62,3 +62,5 @@ addTasks('read book');
 
 changeStatus('read book', 'In Progress');
 console.log(checkList());
+
+console.log('Проверка на коммит и изменения');
