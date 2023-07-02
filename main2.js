@@ -47,7 +47,7 @@ const deleteTaskV1 = (status,name) => {
 		console.log(!undefName || !undefStat || !statUndef? outTask : outName);
 	}
 };
-deleteTaskV1("todo","hi gh");
+deleteTaskV1("to do","hi gh");
 deleteTaskV1("todo","hi");
 
 const changeStatusV1 = (status,name,newStatus) => {
@@ -67,11 +67,12 @@ const changeStatusV1 = (status,name,newStatus) => {
 	}
 };
 changeStatusV1("todo","hi gh", "done");
+console.log(list)
 
 // TODO написать showList
-function showList() {
-		for (let name in list.todo) {
-			console.log(name, "-", list.todo[name]);
-		}
-}
-showList();
+// function showList() {
+// 		for (let name in list.todo) {
+// 			console.log(name, "-", list.todo[name]);
+// 		}
+// }
+// showList();
