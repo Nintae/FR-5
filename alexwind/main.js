@@ -63,27 +63,49 @@ function showListHard() {
     for (const keyStatus in Status) {
         console.log(Status[keyStatus] + ':');
 
+        for (const keyTask in toDo.todoList) {
+            if(toDo.todoList[keyTask] === Status.TODO && Status.TODO === Status[keyStatus]) {
+                console.log('   ' + keyTask);
+                emptyList = false;
+            };
+        };
+        for (const keyTask in toDo.todoList) {
+            if(toDo.todoList[keyTask] === Status.INPROGRESS && Status.INPROGRESS === Status[keyStatus]) {
+                console.log('   ' + keyTask);
+                emptyList = false;
+            };
+        };
+        for (const keyTask in toDo.todoList) {
+            if(toDo.todoList[keyTask] === Status.DONE && Status.DONE === Status[keyStatus]) {
+                console.log('   ' + keyTask);
+                emptyList = false;
+            };
+        };
      
-        for ( const keyTask in toDo.todoList) {
-            if(toDo.todoList[keyTask] === Status[keyStatus]) {
-                console.log(`    "${keyTask}"`);      
-            };
+        if(emptyList) {
+            console.log('-');
+        }
 
-            if(Status.DONE === toDo.todoList[keyTask]) {
-                console.log('-')
-            };
-        };  
+        // for ( const keyTask in toDo.todoList) {
+        //     if(toDo.todoList[keyTask] === Status[keyStatus]) {
+        //         console.log(`    "${keyTask}"`);      
+        //     };          
+        //     if(Status.DONE !== toDo.todoList[keyTask]) {
+        //         console.log('-');
+        //     };
+        //     console.log('');
+        // };  
     };
 };
 
-
-addTask("Clearing", 'to Do');
-addTask("Coding", 'to Do');
+addTask("Clearing", 'Done');
+addTask("Coding", 'Done');
 changeStatus("vacuumCleaning", 'Done');
 changeStatus("TakeOutTrash", 'in Progress');
 deleteTask("vacuumCleaning");
-// showList();
+showList();
 showListHard();
+
 
 
 
