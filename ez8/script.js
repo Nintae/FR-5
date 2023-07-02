@@ -17,12 +17,6 @@ function deleteTasks(name) {
 }
 
 function checkList() {
-	for(const name in list) {
-		console.log(`${name} : ${list[name]}`);
-	}
-}
-
-function checkList() {
 	let a = false;
 	let b = false;
 	let c = false;
@@ -62,5 +56,3 @@ addTasks('read book');
 
 changeStatus('read book', 'In Progress');
 console.log(checkList());
-
-console.log('Проверка на коммит и изменения');
