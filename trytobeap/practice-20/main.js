@@ -1,27 +1,10 @@
-// function sum(a, b) {
-//     return a + b;
-// }
-// console.log(sum(1, 2));
-
-// const sum_arrow = (a, b) => a + b;
-// console.log(sum_arrow(1, 2));
-
-// let sum_ = (a, b) => {
-//     if (!a || !b) {
-//         return undefined;
-//     }
-//     return a + b;
-// }
-
-// console.log( sum_(1) );
-
+// practice-19 (yesterday) using arrow functions
 
 const list = {
     "create a new practice task": "in progress",
     "make a bed": "done",
     "write a post": "to do",
 };
-
 
 const changeStatus = (task, status) => list[task] = status;
 
