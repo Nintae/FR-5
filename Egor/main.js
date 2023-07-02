@@ -1,25 +1,25 @@
 let a = 1
 let b = 2
-let c = 3
-function calc(a, b, operation) {
+
+const calc = (a, b, operation) => {
         switch (operation) {
 
                 case  'add' :
-                        console.log(a + b);
+                        return a + b;
 
-                        break;
+                        
                 case 'multi' :
-                        console.log(a * b);
-                        break;
+                        return  a * b;
+                        
                 case 'subtract':
-                        console.log(c % b);
-
-                        break;
+                        return b - a;
+         
+                        
 
 
 
         }
 }
-calc(1,2,'add')
-calc(1,2,'multi')
-calc(3,2,'subtract')  
+console.log(calc(1,2,'add'))
+console.log(calc(1,2,'multi'))
+console.log(calc(1,2,'subtract'))  
