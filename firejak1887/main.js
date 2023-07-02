@@ -1,19 +1,22 @@
-let a=1
-let b=2
-const calc =  (a, b) => {
-switch (operation){
+let input = +prompt('введите цифру', '')
+let input2 = +prompt('введите цифру', '')
+let operation = +prompt('введите значение', '')
+
+const calc =  (input, input2, operation) => {
+   switch (operation) {
         case 'add':
-         return a + b;
+
+         return input + input2;
                         
          case 'multi':
-         return a * b;
+         return input * input2;
          
          case 'subtruct':
-         return a % b;
+         return input % input2;
             
 }
 }
 
-console.log(calc(1, 2, 'add'));
-console.log(1, 2, 'multi');
-console.log(1, 2, 'subtruct');
+alert(calc(1, 2, 'add'));
+alert(calc(1, 2, 'multi'));
+alert(calc(1, 2, 'subtruct'));
