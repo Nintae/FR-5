@@ -24,12 +24,6 @@ const toDoList = {
   removeTask(title) {
     delete this.list[title];
   },
-
-  showList() {
-    for (const title in this.list) {
-      console.log(title + ": " + this.list[title]);
-    }
-  },
 };
 
 toDoList.changeStatus("clean up", "Done");
@@ -37,4 +31,17 @@ toDoList.changeStatus("read a book", "In Progress");
 toDoList.removeTask("watch TV series");
 toDoList.addTask("call a friend");
 toDoList.addTask("cook dinner");
-toDoList.showList();
+
+function showList() {
+  for (const title in toDoList.list) {
+    if (toDoList.list[title] === "To Do") {
+      console.log("To do:\n\t" + title);
+    } else if (toDoList.list[title] === "In Progress") {
+      console.log("In Progress:\n\t" + title);
+    } else if (toDoList.list[title] === "Done") {
+      console.log("Done:\n\t" + title);
+    }
+  }
+}
+
+console.log(showList());
