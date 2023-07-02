@@ -128,4 +128,3 @@ changeStatus("write a article", "in progress");
 changeStatus("create a new practice task", "to do");
 changeStatus("make a bed", "in progress");
 showList();
-console.log(list);

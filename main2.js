@@ -90,8 +90,10 @@ addTaskV1("прочесть книгу");
 addTaskV1("приготовить ужин");
 addTaskV1("hi");
 addTaskV1("hi");
+addTaskV1("скосить траву");
 deleteTaskV1("to do","hi gh");
 deleteTaskV1("todo","hi");
+deleteTaskV1("todo","скосить траву");
 changeStatusV1("todo","сделать домашку", "done");
 changeStatusV1("todo","приготовить ужин", "done")
 changeStatusV1("todo","пойти гулять", "done")
