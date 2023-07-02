@@ -3,9 +3,9 @@ let emptyDoneList = true;
 const toDo = {
     todoList : {
         vacuumCleaning : 'to Do',
-        washDishes     : 'in Progress',
+        washDishes     : 'Done',
         TakeOutTrash   : 'in Progress', 
-        KickAss        : 'Ready',       
+        KickAss        : 'Done',       
     },    
 };
 
@@ -13,7 +13,6 @@ const Status = {
     TODO : 'to Do',
     INPROGRESS : 'in Progress' ,    
     DONE : 'Done',   
-    READY : 'Ready',
 };
 
 function addTask(newTask, newStatus) { // добавление задачи.
@@ -59,7 +58,7 @@ function showList() { //отображение списка задач.
 
 let emptyList = true;
 
-function showListHard() {
+function showListHard() { // отображение лист задач ( задача со звездочкой )
     for (const keyStatus in Status) {
         console.log(Status[keyStatus] + ':');
 
@@ -81,27 +80,17 @@ function showListHard() {
                 emptyList = false;
             };
         };
-     
+        
         if(emptyList) {
             console.log('-');
-        }
-
-        // for ( const keyTask in toDo.todoList) {
-        //     if(toDo.todoList[keyTask] === Status[keyStatus]) {
-        //         console.log(`    "${keyTask}"`);      
-        //     };          
-        //     if(Status.DONE !== toDo.todoList[keyTask]) {
-        //         console.log('-');
-        //     };
-        //     console.log('');
-        // };  
+        };    
     };
-};
+};  
 
-addTask("Clearing", 'Done');
-addTask("Coding", 'Done');
+addTask("Clearing", 'Ready');
+addTask("Coding", 'in Progress');
 changeStatus("vacuumCleaning", 'Done');
-changeStatus("TakeOutTrash", 'in Progress');
+changeStatus("TakeOutTrash", 'Done');
 deleteTask("vacuumCleaning");
 showList();
 showListHard();
