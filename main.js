@@ -5,13 +5,12 @@ const list = {
 };
 
 const addTask = (name) => {
-	const undefName = name === undefined;
-	const emptyName = name === "";
+	const undefName = name === undefined || name === "";
 	const TODO = "to do";
 	const taskOk = `Задача "${name}" со статусом "to do" добавлена.`;
 	const outName = "Напишите задачу для добавления.";
 	const dubName = `Задача "${name}" уже существует.`;
-	if (!emptyName && !undefName && !list[name]) {
+	if (!undefName && !list[name]) {
 		list[name.toLowerCase()] = TODO;
 		console.log(taskOk);
 	} else {
@@ -20,25 +19,22 @@ const addTask = (name) => {
 };
 
 const deleteTask = (name) => {
-	const undefName = name === undefined;
-	const emptyName = name === "";
+	const undefName = name === undefined || name === "";
 	const outTaskUndef = list[name] === undefined;
 	const delOk = `Задача "${name}" удалена.`;
 	const outName = "Укажите задачу для удаления.";
 	const outTask = `Задача "${name}" не найдена.`;
-	if (!emptyName && !undefName && !outTaskUndef) {
+	if (!undefName && !outTaskUndef) {
 		delete list[name];
 		console.log(delOk);
 	} else {
-		console.log(!emptyName && !undefName ? outTask : outName);
+		console.log(!undefName ? outTask : outName);
 	}
 }
 
 const changeStatus = (name, status) => {
-	const undefName = name === undefined;
-	const emptyName = name === "";
-	const undefStat = status === undefined;
-	const emptyStat = status === "";
+	const undefName = name === undefined || name === "";
+	const undefStat = status === undefined || status === "";
 	const outTaskUndef = list[name] === undefined;
 	const taskOk = `У задачи "${name}" новый статус - "${status}"`;
 	const outName = "Укажите задачу co статусом для его смены.";
@@ -48,7 +44,7 @@ const changeStatus = (name, status) => {
 	const DONE = "done";
 	const INPR = "in progress";
 	const valStat = "Допустимы статусы - to do, in progress и done";
-	if (!emptyName && !undefName && !outTaskUndef && !undefStat) {
+	if (!undefName && !outTaskUndef && !undefStat) {
 		const statOk = status.toLowerCase();
 		switch (status.toLowerCase()) {
 			case TODO:
@@ -68,10 +64,11 @@ const changeStatus = (name, status) => {
 				break;
 		}
 		return;
-	} if (!emptyName && !undefName && (emptyStat || undefStat)) {
+	}
+	if (!undefName && undefStat) {
 		console.log(outStat);
 	} else {
-		console.log(!emptyName && !undefName ? outTask : outName);
+		console.log(!undefName ? outTask : outName);
 	}
 }
 
@@ -118,7 +115,7 @@ addTask('shop');
 addTask('haVE a waLk');
 addTask('shopping in');
 deleteTask()
-deleteTask('shoppin');
+deleteTask('shopping');
 deleteTask('shopping in');
 changeStatus();
 changeStatus("make a bed", "done");
