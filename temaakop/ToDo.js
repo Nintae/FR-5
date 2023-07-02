@@ -3,7 +3,7 @@ const list = {
 }
 
 function addTask(task) {
-    list[task] = ''
+    list[task] = 'To Do'
 }
 
 function changeStatus(task, status) {
