@@ -1,4 +1,6 @@
-const list = {history: {}};
+const list = {
+	history: {},
+};
 const addStatus = (name) => {
 	const undefName = name === undefined || name === "";
 	const taskOk = `Статус "${name}" добавлен.`;
@@ -11,11 +13,7 @@ const addStatus = (name) => {
 		console.log(list[name] ? dubName : outName);
 	}
 };
-addStatus("todo")
-addStatus("in progress")
-addStatus("done")
-addStatus("done")
-console.log(list)
+
 const addTaskV1 = (name) => {
 	const undefName = name === undefined || name === "";
 	const taskOk = `Задача "${name}" со статусом "to do" добавлена.`;
@@ -28,10 +26,7 @@ const addTaskV1 = (name) => {
 		console.log(list.todo[name] ? dubName : outName);
 	}
 };
-addTaskV1("hi gh")
-addTaskV1("hi")
-addTaskV1("hi")
-console.log(list)
+
 const deleteTaskV1 = (status,name) => {
 	const undefName = name === undefined || name === "";
 	const undefStat = status === undefined || status === "";
@@ -47,32 +42,59 @@ const deleteTaskV1 = (status,name) => {
 		console.log(!undefName || !undefStat || !statUndef? outTask : outName);
 	}
 };
-deleteTaskV1("to do","hi gh");
-deleteTaskV1("todo","hi");
 
 const changeStatusV1 = (status,name,newStatus) => {
-	const undefName = name === undefined || name === "";
-	const undefStat = status === undefined || status === "";
-	const undefNewStat = newStatus === undefined || newStatus === "";
-	const statUndef = list[status] === undefined || list[newStatus] === undefined;
+	const undefName = name === undefined && name === "";
+	const undefStat = status === undefined && status === "";
+	const undefNewStat = newStatus === undefined && newStatus === "";
+	const statUndef = list[status] === undefined && list[newStatus] === undefined;
 	const changeOk = `У задачи "${name}" новый статус "${newStatus}".`;
 	const outName = "Укажите статус, задачу и новый статус для неё.";
 	const outTask = `Задача "${name}" со статусом "${status}" не найдена.`;
-	if (!undefName && !undefStat && !undefNewStat) {
+	if (!undefName && !undefStat && !undefNewStat && !statUndef) {
 		list[newStatus][name] = list[status][name];
 		delete list[status][name];
 		console.log(changeOk);
 	} else {
-		console.log(!undefName || !undefStat || !statUndef? outTask : outName);
+		console.log(!undefName || !undefStat || !statUndef ? outTask : outName);
 	}
 };
-changeStatusV1("todo","hi gh", "done");
-console.log(list)
 
-// TODO написать showList
-// function showList() {
-// 		for (let name in list.todo) {
-// 			console.log(name, "-", list.todo[name]);
-// 		}
-// }
-// showList();
+const showList = (status) => {
+	const statusOk = status;
+	const statUnd = list[status] === undefined || list[status] === "";
+	const statMess = `Статус "${status}" не найден.`
+	const statMes1 = "Напишите название статуса."
+	const statMes2 = "Предварительно проверяйте правильнось написания статуса."
+	let doDone;
+	console.log(!statUnd ? `${status.toUpperCase()}:` : !statUnd ? statMess : statMes1);
+	for (const name in list[status]) {
+		if (name) {
+			console.log(`    "${name}"`);
+			doDone = statusOk;
+		}
+	}
+	if (doDone !== statusOk) {
+		console.log(statUnd ? statMes2 : "    -");
+
+	}
+}
+addStatus("todo")
+addStatus("inprogress")
+addStatus("done")
+addStatus("done")
+addTaskV1("пойти гулять");
+addTaskV1("сделать домашку");
+addTaskV1("прочесть книгу");
+addTaskV1("приготовить ужин");
+addTaskV1("hi");
+addTaskV1("hi");
+deleteTaskV1("to do","hi gh");
+deleteTaskV1("todo","hi");
+changeStatusV1("todo","сделать домашку", "done");
+changeStatusV1("todo","приготовить ужин", "done")
+changeStatusV1("todo","пойти гулять", "done")
+changeStatusV1("todo","прочесть книгу", "inprogress");
+showList("todo");
+showList("inprogress");
+showList("done");
