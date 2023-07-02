@@ -1,4 +1,4 @@
-function logTask(task) {
+const logTask = (task) => {
     taskCounter = 0
     console.log(task, ":")
     for (i in todoList.list) {
