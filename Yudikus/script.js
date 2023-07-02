@@ -6,21 +6,22 @@ const list = {
 	"create a new practice task": "In Progress", 
 	"make a bed": "Done", 
 	"write a post": "To Do",
-    "work": "Done",
-    "swim": 'To Do'
+   "work": "Done",
+   "swim": 'To Do'
 }
 
-function addTask(name){
-    list[name] = STATUS_TODO;
+
+const addTask = (name) => list[name] = STATUS_TODO;
+
+const deleteTask = (name) =>{
+   if (name in list){
+      delete list[name]
+   }else {
+      console.log('No such task')
+   }
 }
 
-function deleteTask(name){
-    delete list[name];
-}
-
-function changeStatus (name, status){
-    list[name] = status;
-}
+const changeStatus = (name, status) => list[name] = status;
 
 function showList(){
 let status1 = 0;
