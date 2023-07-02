@@ -27,7 +27,7 @@ const addTaskV1 = (name) => {
 	}
 };
 
-const deleteTaskV1 = (status,name) => {
+const deleteTaskV1 = (status, name) => {
 	const undefName = name === undefined || name === "";
 	const undefStat = status === undefined || status === "";
 	const statUndef = list[status] === undefined || list[status] === "";
@@ -39,11 +39,11 @@ const deleteTaskV1 = (status,name) => {
 		delete list[status][name];
 		console.log(delOk);
 	} else {
-		console.log(!undefName || !undefStat || !statUndef? outTask : outName);
+		console.log(!undefName || !undefStat || !statUndef ? outTask : outName);
 	}
 };
 
-const changeStatusV1 = (status,name,newStatus) => {
+const changeStatusV1 = (status, name, newStatus) => {
 	const undefName = name === undefined && name === "";
 	const undefStat = status === undefined && status === "";
 	const undefNewStat = newStatus === undefined && newStatus === "";
@@ -91,13 +91,13 @@ addTaskV1("приготовить ужин");
 addTaskV1("hi");
 addTaskV1("hi");
 addTaskV1("скосить траву");
-deleteTaskV1("to do","hi gh");
-deleteTaskV1("todo","hi");
-deleteTaskV1("todo","скосить траву");
-changeStatusV1("todo","сделать домашку", "done");
-changeStatusV1("todo","приготовить ужин", "done")
-changeStatusV1("todo","пойти гулять", "done")
-changeStatusV1("todo","прочесть книгу", "inprogress");
+deleteTaskV1("to do", "hi gh");
+deleteTaskV1("todo", "hi");
+deleteTaskV1("todo", "скосить траву");
+changeStatusV1("todo", "сделать домашку", "done");
+changeStatusV1("todo", "приготовить ужин", "done")
+changeStatusV1("todo", "пойти гулять", "done")
+changeStatusV1("todo", "прочесть книгу", "inprogress");
 showListV1("todo");
 showListV1("inprogress");
 showListV1("done");
