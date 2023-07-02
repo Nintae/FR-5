@@ -1,22 +1,29 @@
-let input = +prompt('введите цифру', '')
-let input2 = +prompt('введите цифру', '')
-let operation = +prompt('введите значение', '')
-
 const calc =  (input, input2, operation) => {
+         let input = +prompt()
+         let input2 = +prompt()
+         let operation = +prompt()
+         let resout
+
    switch (operation) {
         case 'add':
+        
+                 alert(input + input2);  
+                 break;  
 
-         return input + input2;
-                        
-         case 'multi':
-         return input * input2;
-         
-         case 'subtruct':
-         return input % input2;
+        case 'multi':
+ 
+                 alert(input * input2);
+                 break;
+
+        case 'subtruct':
+           
+                 alert(input % input2);
+                 break;
+                 
+       default:
+                alert("неверная функция");
+
             
 }
 }
-
-alert(calc(1, 2, 'add'));
-alert(calc(1, 2, 'multi'));
-alert(calc(1, 2, 'subtruct'));
+calc()
