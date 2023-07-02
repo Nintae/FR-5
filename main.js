@@ -54,4 +54,4 @@ tasksList.changeStatus('Задача 1');
 console.log(tasksList.tasks);
 tasksList.deleteTask('Задача 4');
 console.log(tasksList.tasks);
-tasksList.showTasks()
+tasksList.showTasks();
