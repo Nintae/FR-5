@@ -2,7 +2,7 @@
 let a = +prompt("Введите цифру", "");
 let b = +prompt("Введите цифру ", "");
 let operation = prompt("Выполните действие", "");
-function calc(a, b, operation){
+const calc = (a, b, operation) =>{
     switch(operation){
       case "add" :
         return a + b;
