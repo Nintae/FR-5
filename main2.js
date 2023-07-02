@@ -63,9 +63,9 @@ const changeStatusV1 = (status,name,newStatus) => {
 const showList = (status) => {
 	const statusOk = status;
 	const statUnd = list[status] === undefined || list[status] === "";
-	const statMess = `Статус "${status}" не найден.`
-	const statMes1 = "Напишите название статуса."
-	const statMes2 = "Предварительно проверяйте правильнось написания статуса."
+	const statMess = `Статус "${status}" не найден.`;
+	const statMes1 = "Напишите название статуса.";
+	const statMes2 = "Предварительно проверяйте правильнось написания статуса.";
 	let doDone;
 	console.log(!statUnd ? `${status.toUpperCase()}:` : !statUnd ? statMess : statMes1);
 	for (const name in list[status]) {
@@ -78,7 +78,8 @@ const showList = (status) => {
 		console.log(statUnd ? statMes2 : "    -");
 
 	}
-}
+};
+
 addStatus("todo")
 addStatus("inprogress")
 addStatus("done")
