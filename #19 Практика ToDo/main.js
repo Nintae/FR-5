@@ -5,7 +5,7 @@ const user = {
     "write a post": "To Do",
   },
 
-  
+
 
   addTask(key , value) {
    this.list[key] = value;
@@ -16,33 +16,28 @@ const user = {
       console.log(`${key} ` + `${this.list[key]}`)
     }
 
-    
+
 
   },
-  
+
   deleteTask(task) {
   delete this.list[task];
 },
 
  changeStatus(key, value){
   this.list[key] = value
- 
+
 },
 //deleteAllTask (){
  // this.list= {}
 
 //}
- 
- 
+
+
  };
   user.addTask("have a walk :",'good' )
   user.deleteTask('have a walk :')
   user.changeStatus("create a new practice task","complite")
-  
+
   //user.deleteAllTask()
   user.showList()
-
-
-
-
-
