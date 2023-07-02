@@ -60,7 +60,7 @@ const changeStatusV1 = (status,name,newStatus) => {
 	}
 };
 
-const showList = (status) => {
+const showListV1 = (status) => {
 	const statusOk = status;
 	const statUnd = list[status] === undefined || list[status] === "";
 	const statMess = `Статус "${status}" не найден.`;
@@ -96,6 +96,6 @@ changeStatusV1("todo","сделать домашку", "done");
 changeStatusV1("todo","приготовить ужин", "done")
 changeStatusV1("todo","пойти гулять", "done")
 changeStatusV1("todo","прочесть книгу", "inprogress");
-showList("todo");
-showList("inprogress");
-showList("done");
+showListV1("todo");
+showListV1("inprogress");
+showListV1("done");
