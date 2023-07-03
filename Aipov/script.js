@@ -33,24 +33,17 @@ const toDoList = {
       delete this.listDone[task];
     }
   },
-  changeTask(task, oldStatus, newStatus) {
-    if (oldStatus === "To DO") {
+  changeTask(task, newStatus) {
+    if (newStatus === STATUS.TO_DO) {
       this.listToDo[task] = newStatus;
-    } else if (oldStatus === "In Progress") {
+    } else if (newStatus === STATUS.IN_PROGRESS) {
       this.listInProgress[task] = newStatus;
-    } else if (oldStatus === "Done") {
+    } else if (newStatus === STATUS.DONE) {
       this.listDone[task] = newStatus;
-    } else {
-      console.log(`The task: ${task} is not exist`);
     }
   },
 
   logDone() {
-    // for (const task in toDoList.listDone) {
-    //   console.log(`${toDoList.listDone[task]} -
-    //    ${task}
-    //   `);
-    // }
     console.log(STATUS.DONE);
     for (const task in toDoList.listDone) {
       console.log(`
@@ -59,11 +52,6 @@ const toDoList = {
     }
   },
   logToDo() {
-    // for (const task in toDoList.listToDo) {
-    //   console.log(`${toDoList.listToDo[task]} -
-    //    ${task}
-    //   `);
-    // }
     console.log(STATUS.TO_DO);
     for (const task in toDoList.listToDo) {
       console.log(`
@@ -72,12 +60,6 @@ const toDoList = {
     }
   },
   logInProgress() {
-    // for (const task in toDoList.listInProgress) {
-    //   console.log(`${toDoList.listInProgress[task]} -
-    //    ${task}
-    //   `);
-    // }
-
     console.log(STATUS.IN_PROGRESS);
     for (const task in toDoList.listInProgress) {
       console.log(`
@@ -98,4 +80,5 @@ toDoList.addTask("читать книга", "Done");
 toDoList.addTask("не читать книга", "To DO");
 toDoList.addTask("любить маму", "Done");
 
-toDoList.generalLog();
+toDoList.changeTask("make a bed", STATUS.DONE);
+toDoList.logDone();
