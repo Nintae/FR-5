@@ -8,9 +8,7 @@ const toDoList = {
   listToDo: {
     "make a bed": STATUS.TO_DO,
   },
-  listInProgress: {
-    "create a new practice task": STATUS.IN_PROGRESS,
-  },
+  listInProgress: {},
   listDone: {
     "write a post": STATUS.DONE,
   },
@@ -44,41 +42,62 @@ const toDoList = {
   },
 
   logDone() {
-    console.log(STATUS.DONE);
-    for (const task in toDoList.listDone) {
-      console.log(`
-       -${task} 
-      `);
+    if (Object.keys(this.listDone).length === 0) {
+      console.log("All task lists are empty");
+    } else {
+      console.log(STATUS.DONE);
+      for (const task in toDoList.listDone) {
+        console.log(`
+         -${task} 
+        `);
+      }
     }
   },
   logToDo() {
-    console.log(STATUS.TO_DO);
-    for (const task in toDoList.listToDo) {
-      console.log(`
-      -${task} 
-      `);
+    if (Object.keys(this.listToDo).length === 0) {
+      console.log("All task lists are empty");
+    } else {
+      console.log(STATUS.TO_DO);
+      for (const task in toDoList.listToDo) {
+        console.log(`
+         -${task} 
+        `);
+      }
     }
   },
   logInProgress() {
-    console.log(STATUS.IN_PROGRESS);
-    for (const task in toDoList.listInProgress) {
-      console.log(`
-       -${task} 
-      `);
+    if (Object.keys(this.listInProgress).length === 0) {
+      console.log("All task lists are empty");
+    } else {
+      console.log(STATUS.IN_PROGRESS);
+      for (const task in toDoList.listInProgress) {
+        console.log(`
+         -${task} 
+        `);
+      }
     }
   },
   generalLog() {
-    this.logToDo();
-    this.logInProgress();
-    this.logDone();
+    if (
+      Object.keys(this.listToDo).length === 0 &&
+      Object.keys(this.listInProgress).length === 0 &&
+      Object.keys(this.listDone).length === 0
+    ) {
+      console.log("All task lists are empty");
+    } else {
+      this.logToDo();
+      this.logInProgress();
+      this.logDone();
+    }
   },
 };
 
 toDoList.addTask("сделать кровать", "To DO");
-toDoList.addTask("сделать завтрак", "In Progress");
+
 toDoList.addTask("читать книга", "Done");
 toDoList.addTask("не читать книга", "To DO");
 toDoList.addTask("любить маму", "Done");
 
 toDoList.changeTask("make a bed", STATUS.DONE);
-toDoList.logDone();
+
+toDoList.logInProgress();
