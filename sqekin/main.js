@@ -45,7 +45,8 @@ function showList() {
       return
 
     default:
-      console.log(STATUS_TODO);
+      console.log(STATUS_TODO + ":");
+      if (!todoTasks) console.log('    -');
       console.log(`${todoTasks}`);
       console.log(STATUS_INWORK);
       console.log(`${inworkTasks}`);
