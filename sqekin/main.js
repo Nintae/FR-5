@@ -29,11 +29,11 @@ function showList() {
         break;
 
       case STATUS_INWORK:
-        inworkTasks += `    ${task}\n`;
+        inworkTasks += `    "${task}"\n`;
         break;
 
       case STATUS_DONE:
-        doneTasks += `    ${task}\n`;
+        doneTasks += `    "${task}"\n`;
         counter++;
         break;
     }
@@ -42,18 +42,20 @@ function showList() {
   switch (counter) {
     case 0:
       console.log("Выполненных задач нет");
-      return
+      return;
 
     default:
       console.log(STATUS_TODO + ":");
-      if (!todoTasks) console.log('    -');
+      if (isFinite(todoTasks)) console.log("    -");
       console.log(`${todoTasks}`);
-      console.log(STATUS_INWORK);
+      console.log(STATUS_INWORK + ":");
+      if (isFinite(inworkTasks)) console.log("    -");
       console.log(`${inworkTasks}`);
-      console.log(STATUS_DONE);
+      console.log(STATUS_DONE + ":");
+      if (isFinite(doneTasks)) console.log("    -");
       console.log(`${doneTasks}`);
       console.log(`Задач выполнено - ${counter}`);
-      return
+      return;
   }
 }
 
