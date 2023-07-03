@@ -25,7 +25,7 @@ function showList() {
   for (const task in taskList.list) {
     switch (taskList.list[task]) {
       case STATUS_TODO:
-        todoTasks += `    ${task}\n`;
+        todoTasks += `    "${task}"\n`;
         break;
 
       case STATUS_INWORK:
