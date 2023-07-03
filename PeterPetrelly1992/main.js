@@ -122,7 +122,7 @@ chacgeStatus("make a bed", LIST_PROGRES.TO_DO);
 chacgeStatus("write a post", LIST_PROGRES.IN_PROGRESS);
 addTask("homework strada");
 deleteTask("homework strada");
-addTask("homework strada20");
-chacgeStatus("homework strada20", LIST_PROGRES.IN_PROGRESS);
+addTask("create a new practice task");
+chacgeStatus("asdgag", LIST_PROGRES.IN_PROGRESS);
 showList();
 
