@@ -17,7 +17,9 @@ const deleteTask = (taskName) => delete taskList.list[taskName];
 
 // Функция вывода результата
 function showList() {
-  let counter = 0;
+  let counterToDo = 0;
+  let counterInWork = 0;
+  let counterDone = 0;
   let todoTasks = "";
   let inworkTasks = "";
   let doneTasks = "";
@@ -26,35 +28,37 @@ function showList() {
     switch (taskList.list[task]) {
       case STATUS_TODO:
         todoTasks += `    "${task}"\n`;
+        counterToDo++;
         break;
 
       case STATUS_INWORK:
         inworkTasks += `    "${task}"\n`;
+        counterInWork++;
         break;
 
       case STATUS_DONE:
         doneTasks += `    "${task}"\n`;
-        counter++;
+        counterDone++;
         break;
     }
   }
 
-  switch (counter) {
+  switch (counterToDo || counterInWork || counterDone) {
     case 0:
-      console.log("Выполненных задач нет");
+      console.log("Как-то пустовато..");
       return;
 
     default:
-      console.log(STATUS_TODO + ":");
+      console.log(STATUS_TODO + ": " + counterToDo);
       if (isFinite(todoTasks)) console.log("    -");
       console.log(`${todoTasks}`);
-      console.log(STATUS_INWORK + ":");
+      console.log(STATUS_INWORK + ": " + counterInWork);
       if (isFinite(inworkTasks)) console.log("    -");
       console.log(`${inworkTasks}`);
-      console.log(STATUS_DONE + ":");
+      console.log(STATUS_DONE + ": " + counterDone);
       if (isFinite(doneTasks)) console.log("    -");
       console.log(`${doneTasks}`);
-      console.log(`Задач выполнено - ${counter}`);
+      console.log(`Задач выполнено - ${counterDone}`);
       return;
   }
 }
