@@ -12,11 +12,11 @@ const list = {
 }
 
 const ERRORS = {
-  NOT_FOUND: "Задача не найдена, введите задачу",
-  NOT_EXIST: ": Задача не существует"
+  NOT_FOUND: "Task was not found, add the task",
+  NOT_EXIST: ": The task does not exist"
 }
 
-function changeStatus (task, status) {
+const changeStatus = (task, status) => {
   if (task === "" || status ==="") {
     console.log (task + ERRORS.NOT_FOUND)
   } else if (list[task]) {
@@ -24,13 +24,13 @@ function changeStatus (task, status) {
 } else console.log(task + ERRORS.NOT_EXIST);
 }
 
-function addTask (task) {
+const addTask = (task) => {
   if (task === "") {
     console.log (task + ERRORS.NOT_FOUND)
-  } else list[task] = "To Do" 
+  } else list[task] = STATUS.TODO
 }
 
-function deleteTask (task) {
+const deleteTask = (task) => {
   if (task === "") {
     console.log (task + ERRORS.NOT_FOUND)
   } else if (list [task]) {
@@ -39,30 +39,28 @@ function deleteTask (task) {
 }
 
 
-function showList() {
+const showList = () => {
 
   let counter = 0;
 
-  console.log("To Do:");
+  console.log(STATUS.TODO + ":");
   for (const task in list) {
     if (list[task] === STATUS.TODO) {
       console.log("\t" + task);
     }
   }
 
-  console.log("In Progress:");
+  console.log(STATUS.IN_PROGRESS + ":");
   for (const task in list) {
     if (list[task] === STATUS.IN_PROGRESS) {
       console.log("\t" + task);
     }
   }
 
-  console.log("Done:")
+  console.log(STATUS.DONE + ":")
   for (const task in list) {
     if (list[task] === STATUS.DONE) {
       console.log("\t" + task);
-    // } else if (!list[task] === STATUS.DONE)
-    // console.log("\t" + "-");
    counter++;
     }
   }
