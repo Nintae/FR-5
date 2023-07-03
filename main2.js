@@ -64,7 +64,7 @@ const showListV1 = (status) => {
 	const statusOk = status;
 	const statUnd = list[status] === undefined || list[status] === "";
 	const statMess = `Статус "${status}" не найден.`;
-	const statMes1 = "Напишите название статуса.";
+	const statMes1 = "Напишите существующее название статуса.";
 	const statMes2 = "Предварительно проверяйте правильнось написания статуса.";
 	let doDone;
 	console.log(!statUnd ? `${status.toUpperCase()}:` : !statUnd ? statMess : statMes1);
@@ -75,7 +75,7 @@ const showListV1 = (status) => {
 		}
 	}
 	if (doDone !== statusOk) {
-		console.log(statUnd ? statMes2 : "    -");
+		console.log(statUnd ? (statMess + `\n` + statMes2) : "    -");
 
 	}
 };
