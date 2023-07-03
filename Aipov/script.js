@@ -46,23 +46,42 @@ const toDoList = {
   },
 
   logDone() {
+    // for (const task in toDoList.listDone) {
+    //   console.log(`${toDoList.listDone[task]} -
+    //    ${task}
+    //   `);
+    // }
+    console.log(STATUS.DONE);
     for (const task in toDoList.listDone) {
-      console.log(`${toDoList.listDone[task]} -
-       ${task} 
+      console.log(`
+       -${task} 
       `);
     }
   },
   logToDo() {
+    // for (const task in toDoList.listToDo) {
+    //   console.log(`${toDoList.listToDo[task]} -
+    //    ${task}
+    //   `);
+    // }
+    console.log(STATUS.TO_DO);
     for (const task in toDoList.listToDo) {
-      console.log(`${toDoList.listToDo[task]} -
-       ${task} 
+      console.log(`
+      -${task} 
       `);
     }
   },
   logInProgress() {
+    // for (const task in toDoList.listInProgress) {
+    //   console.log(`${toDoList.listInProgress[task]} -
+    //    ${task}
+    //   `);
+    // }
+
+    console.log(STATUS.IN_PROGRESS);
     for (const task in toDoList.listInProgress) {
-      console.log(`${toDoList.listInProgress[task]} -
-       ${task} 
+      console.log(`
+       -${task} 
       `);
     }
   },
