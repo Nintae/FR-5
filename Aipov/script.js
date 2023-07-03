@@ -5,46 +5,78 @@ const STATUS = {
 };
 
 const toDoList = {
-  list: {
-    "create a new practice task": STATUS.IN_PROGRESS,
+  listToDo: {
     "make a bed": STATUS.TO_DO,
+  },
+  listInProgress: {
+    "create a new practice task": STATUS.IN_PROGRESS,
+  },
+  listDone: {
     "write a post": STATUS.DONE,
   },
+
   addTask(task, status) {
-    this.list[task] = status;
+    if (status === "To DO") {
+      this.listToDo[task] = status;
+    } else if (status === "In Progress") {
+      this.listInProgress[task] = status;
+    } else if (status === "Done") {
+      this.listDone[task] = status;
+    }
   },
-  deleteTask(task) {
-    delete this.list[task];
+  deleteTask(task, status) {
+    if (status === "To DO") {
+      delete this.listToDo[task];
+    } else if (status === "In Progress") {
+      delete this.listInProgress[task];
+    } else if (status === "Done") {
+      delete this.listDone[task];
+    }
   },
-  changeTask(task, newStatus) {
-    if (task in this.list) {
-      this.list[task] = newStatus;
+  changeTask(task, oldStatus, newStatus) {
+    if (oldStatus === "To DO") {
+      this.listToDo[task] = newStatus;
+    } else if (oldStatus === "In Progress") {
+      this.listInProgress[task] = newStatus;
+    } else if (oldStatus === "Done") {
+      this.listDone[task] = newStatus;
     } else {
       console.log(`The task: ${task} is not exist`);
     }
   },
 
-  checkTask(task) {
-    if (task in this.list) {
-      console.log(
-        `The task is exist! Here is the value: ${toDoList.list[task]} - ${task}`
-      );
-    } else {
-      console.log(
-        `Task with name: "${task}" is not exist in list. Maybe task is deleted!`
-      );
-    }
-  },
-
-  log() {
-    for (const task in toDoList.list) {
-      console.log(`${toDoList.list[task]} -
+  logDone() {
+    for (const task in toDoList.listDone) {
+      console.log(`${toDoList.listDone[task]} -
        ${task} 
       `);
     }
   },
+  logToDo() {
+    for (const task in toDoList.listToDo) {
+      console.log(`${toDoList.listToDo[task]} -
+       ${task} 
+      `);
+    }
+  },
+  logInProgress() {
+    for (const task in toDoList.listInProgress) {
+      console.log(`${toDoList.listInProgress[task]} -
+       ${task} 
+      `);
+    }
+  },
+  generalLog() {
+    this.logToDo();
+    this.logInProgress();
+    this.logDone();
+  },
 };
 
-toDoList.changeTask("make a bed", "To Do");
+toDoList.addTask("сделать кровать", "To DO");
+toDoList.addTask("сделать завтрак", "In Progress");
+toDoList.addTask("читать книга", "Done");
+toDoList.addTask("не читать книга", "To DO");
+toDoList.addTask("любить маму", "Done");
 
-toDoList.log();
+toDoList.generalLog();
