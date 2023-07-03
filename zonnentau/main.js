@@ -1,0 +1,112 @@
+const STATUSES = {
+  TO_DO: "To do",
+  IN_PROGRESS: "In Progress",
+  DONE: "Done",
+};
+
+const list = {
+	"create a new practice task": STATUSES.IN_PROGRESS, 
+	"make a bed": STATUSES.DONE, // задача "заправить кровать" в статусе "Готово"
+	"write a post": STATUSES.TODO,
+}
+
+function die(str) {
+    throw new Error(str || 'Script ended by death');
+}
+
+function checkExist(key, obj = list){
+    return key in obj;
+}
+
+function changeStatus(key, value){
+    if (checkExist(key)){
+        list[key] = value; 
+    }
+}
+
+function addTask(key, value = STATUSES.TO_DO, obj = list){
+    if (!checkExist(key)){
+       obj[key] = value;  
+    }
+}
+
+function deleteTask(key, obj = list){
+    if (checkExist(key)){
+       delete obj[key];  
+    }
+}
+
+function isEmptyObj(obj) {
+    for (let key in obj) {
+        if (obj.hasOwnProperty(key)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function showStatus(status, obj = list){
+    statusInfo = '';
+    for (let task in list){
+        if (list[task] === status) {
+            statusInfo += `\t ${task} \n`;
+        }
+    }
+    if (!statusInfo){
+        return `Nothing is ${status} \n`;
+    } else {
+        return `${status}: \n ${statusInfo}`;
+    }
+}
+
+function showList(obj = list){
+    str = '';
+    
+    if (isEmptyObj(obj)){
+        str = 'You have no tasks';
+    } else {
+        for (let status in STATUSES){
+            str += `${showStatus(STATUSES[status])} \n`;
+        }
+    }   
+    console.log(str);
+}
+
+function showStatusColor(status, obj = list){
+    statusInfo = '';
+    for (let task in list){
+        if (list[task] === status) {
+            statusInfo += `\t ${task} \n`;
+        }
+    }
+    if (!statusInfo){
+        console.log(`Nothing is ${status} \n`);
+    } else {
+        if(status == STATUSES.DONE){
+           console.log(`\%c${status}: \n`, 'color: yellow');    
+        } else {
+            console.log(`${status}: \n`);
+        }
+        
+        console.log(`\%c${statusInfo}`, 'color: green'); 
+    }
+}
+
+function showListColor(obj = list){
+    
+    if (isEmptyObj(obj)){
+        console.log('You have no tasks');
+    } else {
+        
+        for (let status in STATUSES){
+            showStatusColor(STATUSES[status]);
+        }
+    }
+}
+
+
+changeStatus('write a post', 'Done') // меняет статус задачи
+addTask('have a walk'); // добавляет новую задачу
+deleteTask('have a walk'); // удаляет задачу
+showList(); // показывает список всех задач
+showListColor();
