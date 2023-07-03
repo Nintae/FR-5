@@ -27,35 +27,38 @@ function deleteTask(task) {
     delete todo[task];
 };
 
-function showKey(state) {
-    let count = 0;
-    for (const key in todo) {
-        if (todo[key] === state) {
-            console.log(`\t"${key}"`);
-            count+=1;
-        }
-    };
-    if (count === 0 ) {
-        console.log(`Nothing is ${state}`);
-    }
-}
-
 function showList() {
-    console.log(TODO + ':');
-    showKey(TODO);
-    console.log(IN_PROGRESS + ':');
-    showKey(IN_PROGRESS);
-    console.log(DONE + ':');
-    showKey(DONE);
-    showKey('New');
-    console.log('\n');
+    let todoResult = '',
+        inprogressResult = '',
+        doneResult = '';
+    for (const key in todo) {
+        switch (todo[key]) {
+            case TODO:
+                todoResult += `\t${key}\n`;
+                break;
+            case IN_PROGRESS:
+                inprogressResult += `\t${key}\n`;
+                break;
+            case DONE:
+                doneResult += `\t${key}\n`;
+                break;
+            default:
+                console.log('Задач не найдено');
+        };
+    };
+    console.log(`
+    ${TODO}:
+    ${todoResult.length !== 0 ? todoResult : `\tNothing is '${TODO}'`}
+    ${IN_PROGRESS}
+    ${inprogressResult.length !== 0 ? inprogressResult : `\tNothing is '${IN_PROGRESS}'`}
+    ${DONE}
+    ${doneResult.length !== 0 ? doneResult : `\tNothing is '${DONE}'`}
+  `);
 };
 
-showList();
+
 addTask('погулять с собакой', TODO);
 addTask('спланировать выходные', TODO);
 changeStatus('сделать задание todo Strada', DONE);
-changeStatus('спланировать выходные', DONE);
 deleteTask('ерунда всякая', IN_PROGRESS);
-addTask('погулять с собакой', DONE);
 showList();
