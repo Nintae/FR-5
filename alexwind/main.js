@@ -58,7 +58,6 @@ const showList = () => { //отображение списка задач.
 };
 
 
-
 const showListHard = () => { // отображение лист задач ( задача со звездочкой )
     
     for (const keyStatus in Status) {
