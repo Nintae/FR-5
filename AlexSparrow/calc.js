@@ -5,7 +5,7 @@ const DIVISION = 'division';
 const ERROR_MESSAGE = 'Error operation';
 
 
-function calc(operation, a, b) {
+let calc = (operation, a, b) => {
   const isZero = (a / b === Infinity) ? 'На ноль делить нельзя' : a / b;
   switch (operation) {
     case ADD:
@@ -18,8 +18,8 @@ function calc(operation, a, b) {
       return isZero;
     default:
       return ERROR_MESSAGE;
-  }
-}
+  };
+};
 
 
 console.log(calc('add', 1, 2));
