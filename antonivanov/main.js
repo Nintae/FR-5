@@ -1,60 +1,41 @@
-const taskList = {};
+// Math
+console.log(Math.random());
 
-const statusTask = {
-  IN_PROGRESS: "В процессе",
-  DONE: "Сделано",
-  TO_DO: "Надо сделать",
-};
+console.log(Math.min(6, 4));
 
-const displayTaskList = () => {
-  console.log("Список задач:");
-  for (const task in taskList) {
-    console.log(`${task}: ${taskList[task]}`);
-  }
-};
+console.log(Math.max(27 10));
 
-const isValidTask = (task) => task in taskList;
+console.log(Math.pow(5, 2));
 
-const updateStatus = (task, newStatus) => {
-  taskList[task] = newStatus;
-  console.log(`Статус задачи "${task}" изменен на "${newStatus}".`);
-};
+console.log(Math.floor(2.3));
 
-const changeStatus = (task, newStatus) => {
-  if (isValidTask(task)) {
-    updateStatus(task, newStatus);
-  } else {
-    console.log(`Задача "${task}" не найдена.`);
-  }
-};
+console.log(Math.ceil(2.7););
 
-const addTask = (task, status = statusTask.TO_DO) => {
-  if (!(task in taskList)) {
-    taskList[task] = status;
-    console.log(`Задача "${task}" добавлена.`);
-  } else {
-    console.log(`Задача "${task}" уже существует.`);
-  }
-};
+console.log(Math.round(4.6));
 
-const deleteTask = (task) => {
-  if (task in taskList) {
-    delete taskList[task];
-    console.log(`Задача "${task}" удалена.`);
-  } else {
-    console.log(`Задача "${task}" не найдена.`);
-  }
-};
+console.log(Math.trunc(8.2));
 
-addTask("Выполнить урок в Strada");
-addTask("Пойти в ресторан вечером");
-addTask("Выйти на прогулку");
 
-deleteTask("Выйти на прогулку");
+// toFixed
+const num = 22.42;
+console.log( num.toFixed(1));
 
-changeStatus("Выполнить урок в Strada", statusTask.IN_PROGRESS);
-changeStatus("Выполнить урок в Strada", statusTask.TO_DO);
-changeStatus("Пойти в ресторан вечером", statusTask.IN_PROGRESS);
-changeStatus("Выполнить урок в Strada", statusTask.DONE);
+// isFinite и isNaN
+console.log( isNaN(undefined));
+console.log( isNaN("str"))
 
-displayTaskList();
+console.log( isFinite("19"));
+console.log( isFinite("now"));
+console.log( isFinite(Infinity));
+
+// parseInt и parseFloat
+console.log( +"100px" );
+console.log( parseInt('100px'));
+console.log( parseFloat('12.5em')); 
+
+
+
+console.log( 7.3e6);
+ 
+ 
+
