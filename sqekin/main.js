@@ -1,6 +1,8 @@
 const STATUS_TODO = "To Do";
 const STATUS_INWORK = "In Work";
 const STATUS_DONE = "Done";
+const IS_EMPTY_MESSAGE = "Как-то пустовато..";
+const DONE_MESSAGE = "Задач выполнено - "
 
 const taskList = {
   list: {},
@@ -45,7 +47,7 @@ function showList() {
 
   switch (counterToDo || counterInWork || counterDone) {
     case 0:
-      console.log("Как-то пустовато..");
+      console.log(IS_EMPTY_MESSAGE);
       return;
 
     default:
@@ -58,7 +60,7 @@ function showList() {
       console.log(STATUS_DONE + ": " + counterDone);
       if (isFinite(doneTasks)) console.log("    -");
       console.log(`${doneTasks}`);
-      console.log(`Задач выполнено - ${counterDone}`);
+      console.log(DONE_MESSAGE, counterDone);
       return;
   }
 }
