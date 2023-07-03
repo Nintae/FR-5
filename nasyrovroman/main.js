@@ -1,15 +1,4 @@
-/*  function calc(a, b, option) {
-    if (option == 'add') {
-        return a + b
- } else if (option == 'multi') {
-    return a * b
- } else if (option == 'subtract') {
-    return a - b
- }}
-
- let result = calc(1, 2, 'subtract');
- console.log(result) */
- 
+'use strict'
  function calc (a, b, option) { 
     switch (option) {
         case 'add':
