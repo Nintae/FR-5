@@ -31,6 +31,7 @@ const taskList = {
     }  
     function showList(){
         for(const task in taskStatus){
+            let statusCheck;
             console.log(task + ':');
         for(const key in taskList.list){
             if(taskList.list[key] === task){
