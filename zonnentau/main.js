@@ -18,9 +18,9 @@ function checkExist(key, obj = list){
     return key in obj;
 }
 
-function changeStatus(key, value){
+function changeStatus(key, value, obj = list){
     if (checkExist(key)){
-        list[key] = value; 
+        obj[key] = value; 
     }
 }
 
@@ -47,8 +47,8 @@ function isEmptyObj(obj) {
 
 function showStatus(status, obj = list){
     statusInfo = '';
-    for (let task in list){
-        if (list[task] === status) {
+    for (let task in obj){
+        if (obj[task] === status) {
             statusInfo += `\t ${task} \n`;
         }
     }
@@ -74,8 +74,8 @@ function showList(obj = list){
 
 function showStatusColor(status, obj = list){
     statusInfo = '';
-    for (let task in list){
-        if (list[task] === status) {
+    for (let task in obj){
+        if (obj[task] === status) {
             statusInfo += `\t ${task} \n`;
         }
     }
