@@ -5,7 +5,7 @@ function showVerticalMessage(str) {
 
   while (count < interval) {
     result +=
-      count === 0 && str[0] === "s"
+      count === 0 && str.startsWith("s")
         ? `// ${str[count].toLocaleUpperCase()}`
         : `\n// ${str[count]}`;
     count++;
