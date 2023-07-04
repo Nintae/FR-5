@@ -9,7 +9,9 @@ function string(stringPrompt) {
       console.log(stringPrompt[i]);
     }
   } else {
-    console.log('Слишком длинное слово');
+    for (let i = 0; i <= 6; i++) {
+      console.log(stringPrompt[i]);
+    }
   }
 }
-string('Strada');
+string('Stradagh');
