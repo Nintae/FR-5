@@ -9,5 +9,5 @@ function showVerticalMessage(word) {
     }
    
 }
-showVerticalMessage('srada');
-showVerticalMessage('Programmer')
+showVerticalMessage('strada');
+// showVerticalMessage('Programmer')
