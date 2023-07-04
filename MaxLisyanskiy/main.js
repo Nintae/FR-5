@@ -6,8 +6,8 @@ function showVerticalMessage(str) {
   while (count < interval) {
     result +=
       count === 0 && str.startsWith("s")
-        ? `// ${str[count].toLocaleUpperCase()}`
-        : `\n// ${str[count]}`;
+        ? `// ${str[count].toLocaleUpperCase()} \n`
+        : `// ${str[count]} \n`;
     count++;
   }
 
@@ -15,4 +15,5 @@ function showVerticalMessage(str) {
 }
 
 showVerticalMessage("strada");
+showVerticalMessage("ne-strada");
 showVerticalMessage("strada-frontend");
