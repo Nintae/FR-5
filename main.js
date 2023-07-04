@@ -15,9 +15,10 @@ function showVerticalMessage(string) {
 	for (let i = 1; i < (wordLh < retLet ? wordLh : retLet); i++)
 		console.log(prefix + word[i].toLowerCase());
 }
-showVerticalMessage();
 showVerticalMessage('strada');
 showVerticalMessage('');
 showVerticalMessage('sTRADA123');
 showVerticalMessage('');
 showVerticalMessage('ONE');
+showVerticalMessage();
+showVerticalMessage('strada1/ONE');
