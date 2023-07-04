@@ -1,5 +1,5 @@
 const showVerticalMessage = (str) => {
-  if (str.charAt(0).toLowerCase() === "s") {
+  if (str.charAt(0) === "s") {
     str = str.charAt(0).toUpperCase() + str.slice(1);
   }
 
