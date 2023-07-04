@@ -15,4 +15,4 @@ function showVerticalMessage(string) {
 		console.log(prefix + string[i].toLowerCase());
 }
 showVerticalMessage('strada');
-showVerticalMessage('sTRADA');
+showVerticalMessage('sTRADA123');
