@@ -6,14 +6,14 @@ function showVerticalMessage(string) {
 	const firstL = prefix + word[0];
 	const retLet = 7;
 
-	if (!string) return console.log("Напишите слово.");
+	if (!word) return console.log("Напишите слово.");
 	if (checkL) {
 		console.log(firstL.toUpperCase());
 	} else {
 		console.log(firstL.toLowerCase());
 	}
 	for (let i = 1; i < (wordLh < retLet ? wordLh : retLet); i++)
-		console.log(prefix + string[i].toLowerCase());
+		console.log(prefix + word[i].toLowerCase());
 }
 showVerticalMessage();
 showVerticalMessage('strada');
