@@ -11,8 +11,8 @@ function showVerticalMessage(str) {
     count++;
   }
 
-  return result;
+  console.log(result);
 }
 
-console.log(showVerticalMessage("strada"));
-console.log(showVerticalMessage("strada-frontend"));
+showVerticalMessage("strada");
+showVerticalMessage("strada-frontend");
