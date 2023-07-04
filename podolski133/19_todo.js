@@ -57,4 +57,3 @@ deleteTask('что то удалить', IN_PROGRESS);
 changeStatus('сделать список дел по объектам', DONE);
 
 showList();
-
