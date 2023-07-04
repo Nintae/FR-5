@@ -10,4 +10,4 @@ function showVerticalMessageV1(string) {
 	for (let i = 1; i < 6; i++)
 		console.log(prefix + string[i].toLowerCase());
 }
-showVerticalMessageV1('strada')
+showVerticalMessageV1('strada');
