@@ -4,7 +4,7 @@ function showVerticalView(word){
     if (char === '0'){
       if (word[char]=== 's'){
         console.log(word[char].toUpperCase())
-        // continue;
+        continue;
       }
     }
     console.log(word[char])
