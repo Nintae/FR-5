@@ -34,8 +34,8 @@ function deleteKey(name) {
   }
 }
 
-function showKey(name, value) {
-  for (name in todoApp) {
+function showKey() {
+  for (const name in todoApp) {
     console.log(`${name} - ${todoApp[name]}`);
   }
 }
