@@ -5,7 +5,7 @@ let showTask = () => {
 	}
 };
 
-let addTask = (name, method) => {
+function addTask (name, method, position){
 	if (method === 'push') {
 		tasks.push(name);
 		console.log(`В конец массива методом ${method}() добавлена запись: "${name}"`);
@@ -14,42 +14,35 @@ let addTask = (name, method) => {
 	if (method === 'unshift') {
 		tasks.unshift(name);
 		console.log(`На первое место в массиве методом ${method}() добавлена запись: "${name}"`);
+		return;
+	}
+	if (method === 'splice' && position >= 1) {
+		tasks.splice(position - 1, 0, name);
+		console.log(`Методом ${method}() на ${position} место в массив добавлена запись: ${name}`);
 	} else {
 		console.log('Введите имя задачи и метод добавления.');
 	}
-};
-
-let addTaskWithPos = (name, position) => {
-	if (name && position >= 1) {
-		tasks.splice(position - 1, 0, name);
-		console.log(`Методом splice() в массив на ${position} место добавлена запись: "${name}"`);
-	} else {
-		console.log('Введите имя задачи и позицию начиная с 1 для добавления в массив.');
-	}
 }
 
-let deleteTask = (name, method, position) => {
+function deleteTask (name, method, position){
 	if (method === 'pop') {
-		let deletedTask = tasks.pop(name);
-		console.log(`Методом ${method}() c последнего места в массиве удалена запись:`);
-		console.log(deletedTask);
+		tasks.pop(name);
+		console.log(`Методом ${method}() c последнего места в массиве удалена запись:`,name);
 		return;
 	}
 	if (method === 'shift') {
-		let deletedTask = tasks.shift(name);
-		console.log(`Методом ${method}() c первого места в массиве удалена запись:`);
-		console.log(deletedTask);
+		tasks.shift(name);
+		console.log(`Методом ${method}() c первого места в массиве удалена запись:`,name);
 		return;
 	}
 	if (method === 'splice' && position >= 1) {	{
-		let deletedTask = tasks.splice(position - 1, 1);
-		console.log(`Методом ${method}() c ${position} места в массиве удалена запись:`);
-		console.log(deletedTask);
+		tasks.splice(position - 1, 1, name);
+		console.log(`Методом ${method}() c ${position} места в массиве удалена запись: ${name}`);
 	}
 	} else {
 		console.log("Введите имя задачи и метод удаления.");
 	}
-};
+}
 
 let showTasks = () => {
 	let checkTaskLength = tasks.length > 1 && tasks.length  < 5 ? 'а:' : tasks.length === 1 ? ':' : 'ов:';
@@ -61,10 +54,9 @@ showTask();
 addTask();
 addTask('Посмотреть сериал.', 'unshift');
 addTask('Скосить траву.', 'push');
-addTaskWithPos();
-addTaskWithPos('Создать массив, в котором будут храниться задачи.', 2);
-addTaskWithPos('Использовать методы массива чтобы добавлять и удалять задачи.', 3);
-addTaskWithPos('Используйте методы массива чтобы вывести все задачи.', 4);
+addTask('Создать массив, в котором будут храниться задачи.', 'splice',2);
+addTask('Использовать методы массива чтобы добавлять и удалять задачи.', 'splice', 3);
+addTask('Используйте методы массива чтобы вывести все задачи.', 'splice', 4);
 showTasks();
 deleteTask('Скосить траву.', "pop");
 deleteTask('Посмотреть сериал.', "shift");
