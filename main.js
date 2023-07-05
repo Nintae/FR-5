@@ -24,7 +24,7 @@ function addTask (name, method, position){
 	}
 }
 
-function deleteTask (name, method, position){
+function deleteTask (name, method){
 	if (method === 'pop') {
 		tasks.pop(name);
 		console.log(`Методом ${method}() c последнего места в массиве удалена запись:`,name);
@@ -35,9 +35,10 @@ function deleteTask (name, method, position){
 		console.log(`Методом ${method}() c первого места в массиве удалена запись:`,name);
 		return;
 	}
-	if (method === 'splice' && position >= 1) {	{
-		let demo = tasks.splice(position - 1, 1);
-		console.log(`Методом ${method}() c ${position} места в массиве удалена запись:`);
+	if (method === 'splice') {	{
+		let position = tasks.indexOf(name);
+		let demo = tasks.splice(position, 1);
+		console.log(`Методом ${method}() c ${position + 1} места в массиве удалена запись:`);
 		console.log(demo);
 	}
 	} else {
@@ -57,10 +58,11 @@ addTask('Посмотреть сериал.', 'unshift');
 addTask('Скосить траву.', 'push');
 addTask('Создать массив, в котором будут храниться задачи.', 'splice',2);
 addTask('Использовать методы массива чтобы добавлять и удалять задачи.', 'splice', 3);
-addTask('Используйте методы массива чтобы вывести все задачи.', 'splice', 4);
+addTask('Используйте методы массива чтобы вывести все задачи.', 'splice',4);
 showTasks();
+deleteTask();
 deleteTask('Скосить траву.', "pop");
 deleteTask('Посмотреть сериал.', "shift");
 showTasks();
-deleteTask('Выполнить задачу в теме #24 "Массивы".', "splice", 4);
+deleteTask('Выполнить задачу в теме #24 "Массивы".', "splice");
 showTasks();
