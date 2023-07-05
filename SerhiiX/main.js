@@ -1,31 +1,24 @@
-let i = 1;
+const tasks = ['Go to work', 'play to tennis', 'eat', 'sleep'];
 
-while (i < 4) {
-  console.log(i);
-  i = i + 1;
-}
+tasks.push('change battery on phone');
 
-let i = 5;
-do {
-  console.log(i);
-  i = i + 3;
-} while (i < 3);
+console.log(tasks);
 
-let i = 1;
-do {
-  console.log(i);
-  i = i + 1;
-} while (i <= 19);
+tasks.pop();
+console.log(tasks);
 
-for (let i = 1; i < 4; i++) {
-  console.log(i);
-}
+tasks.shift();
+console.log(tasks);
 
-for (let i = 1; i <= 19; i++) {
-  console.log(i);
-}
+tasks.unshift('turn water');
+console.log(tasks);
 
-for (let i = 0; i < 10; i++) {
-  if (i % 2 == 1) continue;
-  console.log(i);
+tasks.splice(2, 2);
+console.log(tasks);
+
+tasks.splice(2, 3, 'sport', 'hard work');
+console.log(tasks);
+
+for (const list of tasks) {
+  console.log(list);
 }
