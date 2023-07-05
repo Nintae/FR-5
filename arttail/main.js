@@ -96,9 +96,3 @@ const showList = () => {
         printByStatus(STATUSES[statusName], todoList);
     }
 }
-
-addTask(345, STATUSES.DONE);
-addTask('Padlo', STATUSES.DONE);
-addTask(undefined, STATUSES.DONE);
-showList();
-// console.log(isTaskContentCorrect(124));
