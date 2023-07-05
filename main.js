@@ -7,12 +7,10 @@ const addArr = (task) => {
             return;
         }
     }
-
     toDoList.push(task);
 }
 
 const delArr = (delTask) => {
-    delAvail = false;
     for (let i = 0; i < toDoList.length; i++) {
         if (delTask === toDoList[i]) {
             toDoList.splice(i, 1);
