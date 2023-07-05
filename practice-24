@@ -1,0 +1,20 @@
+let tasks = [];
+// Добавление задач с помощью push()
+tasks.push("Пробежка", "Завтрак", "Работа");
+
+console.log(tasks); // Вывод всех задач
+
+// Удаление задачи с помощью pop()
+let lastTask = tasks.pop();
+
+console.log(lastTask);
+console.log(tasks); // Вывод обновленного списка задач
+
+// Добавление задач с помощью unshift()
+tasks.unshift("Вечерняя прогулка");
+console.log(tasks);
+
+// Удаление задачи с помощью shift()
+let firstTask = tasks.shift();
+console.log(firstTask);
+console.log(tasks);
