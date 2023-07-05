@@ -1,15 +1,16 @@
 
   const showVerticalMessage = (label) => {
-    if(label){
+    let  result = label;
+    if(label[0] === "s"){
         const value = label.slice(1)
         const first = label[0].toUpperCase();
-        const result = `${first}${value}`;
+        result = `${first}${value}`;
+    };
         
     for(let char of result ) {
-        console.log(result = char);
+        console.log(char);
     };
-       return result;
+    
    };
-  };
 
-  showVerticalMessage("strada");
+  showVerticalMessage("Strada");
