@@ -36,8 +36,9 @@ function deleteTask (name, method, position){
 		return;
 	}
 	if (method === 'splice' && position >= 1) {	{
-		tasks.splice(position - 1, 1, name);
-		console.log(`Методом ${method}() c ${position} места в массиве удалена запись: ${name}`);
+		let demo = tasks.splice(position - 1, 1);
+		console.log(`Методом ${method}() c ${position} места в массиве удалена запись:`);
+		console.log(demo);
 	}
 	} else {
 		console.log("Введите имя задачи и метод удаления.");
