@@ -11,6 +11,7 @@ const WARNINGS = {
     NOTHING_TO_DELETE: `${INFO_PREFIX}No task to delete`,
     NOTHING_TO_CHANGE: `${INFO_PREFIX}No task to change status`,
     TASK_EXIST: `${INFO_PREFIX}Such a task exist, so its status has been updated`,
+    INCORRECT_TASK_CONTENT: `${INFO_PREFIX}Please enter correct task content`,
     INCORRECT_STATUS: `${INFO_PREFIX}Please enter correct status: "${STATUSES.TODO}", "${STATUSES.IN_PROGRESS}" or "${STATUSES.DONE}"`
 }
 
@@ -18,12 +19,6 @@ const NOTIFICATIONS = {
     ADD: `${INFO_PREFIX}You have added a new task`,
     DELETE: `${INFO_PREFIX}You delete task`,
     CHANGE: `${INFO_PREFIX}You have changed the task`,
-}
-
-const OUTPUT_ORDER = {
-    1: STATUSES.TODO,
-    2: STATUSES.IN_PROGRESS,
-    3: STATUSES.DONE,
 }
 
 const todoList = {
@@ -38,8 +33,19 @@ const isStatusNameCorrect = (status, checklist = STATUSES) => {
     }
 }
 
+const isContentIncorrect = (task) => {
+    return !((typeof task === 'string' || typeof task === 'number') && String(task).length);
+}
+
+const normalizeContent = (string) => {
+    return (string).toString().trim();
+}
+
 function addTask(task, status = STATUSES.TODO) {
-    if (isStatusNameCorrect(status)) {
+    if (isContentIncorrect(task)) {
+        console.log(WARNINGS.INCORRECT_TASK_CONTENT);
+    } else if (isStatusNameCorrect(status)) {
+        task = normalizeContent(task);
         if (task in todoList) {
             console.log(WARNINGS.TASK_EXIST);
             changeStatus(task, status);
@@ -86,7 +92,13 @@ function printByStatus(status, list) {
 }
 
 const showList = () => {
-    for (const statusName in OUTPUT_ORDER) {
-        printByStatus(OUTPUT_ORDER[statusName], todoList);
+    for (const statusName in STATUSES) {
+        printByStatus(STATUSES[statusName], todoList);
     }
 }
+
+addTask(345, STATUSES.DONE);
+addTask('Padlo', STATUSES.DONE);
+addTask(undefined, STATUSES.DONE);
+showList();
+// console.log(isTaskContentCorrect(124));
