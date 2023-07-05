@@ -52,8 +52,8 @@ let deleteTask = (name, method, position) => {
 };
 
 let showTasks = () => {
-	let checkTl = tasks.length;
-	console.log(`В списке задач ${checkTl} пункт${checkTl < 5 ? 'а:' : checkTl === 1 ? ':' : 'ов:'}`);
+	let checkTaskLength = tasks.length  < 5 ? 'а:' : tasks.length === 1 ? ':' : 'ов:';
+	console.log(`В списке задач ${tasks.length} пункт${checkTaskLength}`);
 	tasks.forEach((item, index) => {console.log(index + 1, item);});
 };
 
