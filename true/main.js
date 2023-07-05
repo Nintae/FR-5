@@ -1,9 +1,9 @@
 
   const showVerticalMessage = (label) => {
     if(label){
-        let value = label.slice(1) 
-        label = "strada"[0].toUpperCase();
-        let result = `${label}` + `${value}`;
+        const value = label.slice(1)
+        const first = label[0].toUpperCase();
+        const result = `${first}${value}`;
         
     for(let char of result ) {
         console.log(result = char);
