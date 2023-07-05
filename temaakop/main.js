@@ -1,8 +1,9 @@
-const list = {
-    
-}
+const list = {}
+let toDo = false
+let inProgress = false
+let done = false
 
-let addTask = (task) =>  list[task] = 'To Do';
+let addTask = (task) =>  list[task] = '';
 
 
 let changeStatus = (task, status) => {
@@ -16,18 +17,33 @@ let changeStatus = (task, status) => {
 let deleteTask = (task) => delete list[task];
 
 function showList() {
-    console.log('To Do:')
+
+  console.log(`\n To Do: \n`)
     for (let key in list) {
-        if (list[key] === 'To Do') console.log(key)
+        if (list[key] === 'To Do') {
+          console.log(`   ${key}`)
+          toDo = true
+        } 
     }
-    console.log('In progress:')
+    if (toDo === false) console.log(` Nothing`)
+
+  console.log(`\n In progress: \n`)
     for (let key in list) {
-        if (list[key] === 'In progress') console.log(key)
-    }
-    console.log('Done:')
+        if (list[key] === 'In progress') {
+          console.log(`   ${key}`)
+          inProgress = true
+        }
+      }
+    if (inProgress === false) console.log(` Nothing`)
+
+  console.log(`\n Done: \n`)    
     for (let key in list) {
-        if (list[key] === 'Done') console.log(key)
-    }
+        if (list[key] === 'Done') {
+          console.log(`   ${key}`)
+          done = true
+        } 
+      }
+    if (done === false) console.log(` Nothing`)
 }
 
 addTask("create a new practice task")
@@ -38,11 +54,10 @@ addTask('Change ToDo on arrow function')
 
 deleteTask('Test on delete')
 
-changeStatus('make a bed', 'To Do')
+// changeStatus('make a bed', 'To Do')
 changeStatus('write a post', 'In progress')
 changeStatus('create a new practice task', 'Done')
 changeStatus('Change ToDo on arrow function', 'Done')
-
+ 
 showList()
 
-console.log(list)
