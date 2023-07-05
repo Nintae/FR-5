@@ -18,20 +18,18 @@ const ToDo = {
     },
     deleteTask: (task) => delete ToDo.list[task],
     showList: () => {
-      let doneResult = "";
-      (inProgressResult = ""), (todoResult = "");
       for (let task in ToDo.list) {
         if (ToDo.list[task] == STATUS.Done) {
-          console.log("Done:", (doneResult = `${task}`));
+          console.log("Done:", task);
         }
       }
       for (let task in ToDo.list) {
         if (ToDo.list[task] == STATUS.In_progress)
-          console.log("In progress:", (inProgressResult = `${task}`));
+          console.log("In progress:", task);
       }
       for (let task in ToDo.list) {
         if (ToDo.list[task] == STATUS.To_Do)
-          console.log("To Do:", (todoResult = `${task}`));
+          console.log("To Do:", task);
       }
     },
   },
