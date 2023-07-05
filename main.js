@@ -52,7 +52,8 @@ let deleteTask = (name, method, position) => {
 };
 
 let showTasks = () => {
-	console.log(`В задаче ${tasks.length} пункт${tasks.length > 1 ? 'а :' : ' :'}`);
+	let checkTl = tasks.length;
+	console.log(`В списке задач ${checkTl} пункт${checkTl < 5 ? 'а:' : checkTl === 1 ? ':' : 'ов:'}`);
 	tasks.forEach((item, index) => {console.log(index + 1, item);});
 };
 
@@ -64,8 +65,9 @@ addTaskWithPos();
 addTaskWithPos('Создать массив, в котором будут храниться задачи.', 2);
 addTaskWithPos('Использовать методы массива чтобы добавлять и удалять задачи.', 3);
 addTaskWithPos('Используйте методы массива чтобы вывести все задачи.', 4);
-deleteTask();
-deleteTask('Скосить траву.', "shift");
-deleteTask('Посмотреть сериал.', "pop");
+showTasks();
+deleteTask('Скосить траву.', "pop");
+deleteTask('Посмотреть сериал.', "shift");
+showTasks();
 deleteTask('Выполнить задачу в теме #24 "Массивы".', "splice", 4);
 showTasks();
