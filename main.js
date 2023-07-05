@@ -38,7 +38,7 @@ function deleteTask (name, method){
 	if (method === 'splice') {	{
 		let position = tasks.indexOf(name);
 		let demo = tasks.splice(position, 1);
-		console.log(`Методом ${method}() c ${position + 1} места в массиве удалена запись:`);
+		console.log(`Найдена методом indexOf() на ${position + 1} позиции и удалена методом ${method}() запись:`);
 		console.log(demo);
 	}
 	} else {
