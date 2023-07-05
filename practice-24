@@ -18,3 +18,7 @@ console.log(tasks);
 let firstTask = tasks.shift();
 console.log(firstTask);
 console.log(tasks);
+
+console.log();
+let tasksString = tasks.join("\n");
+console.log(tasksString);
