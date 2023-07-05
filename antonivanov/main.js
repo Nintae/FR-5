@@ -1,26 +1,29 @@
-// task - 13 Switch calc
+const tasks = [];
 
-function calc(operation, a, b) {
-  if (typeof a !== "number" || typeof b !== "number") {
-    return "Пожалуйста, введите числа";
+const addTask = (task) => {
+  tasks.push(task);
+};
+
+const deleteTask = (task) => {
+  const index = tasks.indexOf(task);
+  if (index > -1) {
+    tasks.splice(index, 1);
   }
+};
 
-  switch (operation) {
-    case "add":
-      return a + b;
+const showTasks = () => {
+  console.log("Список задач:");
+  tasks.forEach((task, index) => {
+    console.log(`${index + 1}. ${task}`);
+  });
+};
 
-    case "multi":
-      return a * b;
+addTask("Тренировка");
+addTask("Купить одежду");
+addTask("Выйти на прогулку");
 
-    case "subtract":
-      return a - b;
+showTasks();
 
-    default:
-      return "Недопустимая операция";
-  }
-}
+deleteTask("Тренировка");
 
-console.log(calc("add", 1, 2));
-console.log(calc("multi", 4, 2));
-console.log(calc("subtract", 3, 2));
-console.log(calc("add", 1, "one"));
+showTasks();
