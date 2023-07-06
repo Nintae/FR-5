@@ -19,6 +19,7 @@ console.log(array)
 
 let NewArray = ['Gaming', 'Walking', 'Streaming']
 
-console.log(NewArray.slice(2, 3)) //возвращает новый массив из выделенных элементов 
+console.log(NewArray.slice(2, 3)) //возвращает новый массив из выделенных элементов
+
 
 
