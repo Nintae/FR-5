@@ -1,31 +1,38 @@
-let i = 1;
+let users = [1, 2, 3, 4, 5, 6];
+users.forEach((number) => {
+  console.log(`Number is ${number}`);
+});
 
-while (i < 4) {
-  console.log(i);
-  i = i + 1;
-}
+let numbers = [1, 2, -3, 4, 5, 6];
 
-let i = 5;
-do {
-  console.log(i);
-  i = i + 3;
-} while (i < 3);
+const findNegativeNumber = numbers.find((number) => number < 0);
+console.log(findNegativeNumber);
 
-let i = 1;
-do {
-  console.log(i);
-  i = i + 1;
-} while (i <= 19);
+const pets = ['cat', 'dog', 'elephant', 'lion', 'tiger'];
+const findPets = pets.find((str) => str.length > 7);
+console.log(findPets);
 
-for (let i = 1; i < 4; i++) {
-  console.log(i);
-}
+const animals = ['cat', 'dog', 'elephant', 'tiger', 'lion'];
+const longWords = animals.filter((word) => word.length > 5);
+console.log(longWords);
 
-for (let i = 1; i <= 19; i++) {
-  console.log(i);
-}
+const users = [
+  { name: 'Ivan', age: 18 },
+  { name: 'Petr', age: 25 },
+  { name: 'Anna', age: 20 },
+];
 
-for (let i = 0; i < 10; i++) {
-  if (i % 2 == 1) continue;
-  console.log(i);
-}
+const adults = users.filter((user) => user.age > 18);
+console.log(adults);
+
+const numbers = [1, 11, -2, 3, -10, 4];
+const numberNegative = numbers.filter((number) => number < 0);
+console.log(numberNegative);
+
+const numbers = [1, 11, -2, 3, -10, 4];
+const numberAbsolute = numbers.filter((num) => num > 0);
+console.log(numberAbsolute);
+
+const numbers = [1, 11, -2, 3, -10, 4];
+const numberDefault = numbers.sort((b, a) => b - a);
+console.log(numberDefault);
