@@ -1,26 +1,11 @@
-// task - 13 Switch calc
+const numbers = [1, 11, -2, 3, -10, 4];
 
-function calc(operation, a, b) {
-  if (typeof a !== "number" || typeof b !== "number") {
-    return "Пожалуйста, введите числа";
-  }
+const absoluteValues = numbers.map((num) => Math.abs(num));
 
-  switch (operation) {
-    case "add":
-      return a + b;
+console.log(absoluteValues);
 
-    case "multi":
-      return a * b;
+const numbers = [1, 11, -2, 3, -10, 4];
 
-    case "subtract":
-      return a - b;
+numbers.sort((a, b) => b - a);
 
-    default:
-      return "Недопустимая операция";
-  }
-}
-
-console.log(calc("add", 1, 2));
-console.log(calc("multi", 4, 2));
-console.log(calc("subtract", 3, 2));
-console.log(calc("add", 1, "one"));
+console.log(numbers);
