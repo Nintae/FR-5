@@ -27,6 +27,19 @@ function firstSevenCharString(array) {
     return console.log(result);
 }
 
+const sevenCharWord = animals.filter(word => word.length > 7);
 
-// logEachElement(numArray);
+logEachElement(numArray);
 firstSevenCharString(animals);
+console.log(sevenCharWord);
+
+const arrayNumbers = [1, 11, -2, 3, -10, 4];
+const positiveArrayNumbers = arrayNumbers.filter(number => number > 0);
+console.log(positiveArrayNumbers);
+const absoluteArrayNumbers = arrayNumbers.map(number => Math.abs(number));
+console.log(absoluteArrayNumbers);
+const sortAscendingNumbers = arrayNumbers.sort((a, b) => a - b);
+const sortDescendingNumbers = arrayNumbers.sort((a, b) => b - a);
+console.log(arrayNumbers);
+console.log(sortAscendingNumbers);
+console.log(sortDescendingNumbers);
