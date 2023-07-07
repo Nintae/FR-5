@@ -6,13 +6,13 @@ const STATUS = {
 
 const PRIORITY = {
     HIGH: "high",
-    LOW: "low"
+    LOW: "low",
 }
 
 const ERRORS = {
     EMPITY_TAKS: "пусткая строка, задача введена не корректно",
     REPEATED_TASK: "такая задача уже существует и не будет добавдена в список",
-    ABSENT_TASK: "не удалось найти задачу"
+    ABSENT_TASK: "не удалось найти задачу",
 }
 
 const CONSOLE_COLORS = {
@@ -33,8 +33,8 @@ const COLOR_STATUS = {
 
 const list = [ 
 	{name: "create a post", status: 'In progress', priority: 'low'}, 
-    {name: 'test', status: 'Done', priority: 'high'} 
-];
+    {name: 'test', status: 'Done', priority: 'high'} ,
+]
 
 STATUS.TO_DO = COLOR_STATUS.TO_DO_COLOR;
 STATUS.IN_PROGRESS = COLOR_STATUS.IN_PROGRES_COLOR;
@@ -42,27 +42,27 @@ STATUS.DONE = COLOR_STATUS.DONE_COLOR;
 
 function addTask(taskName, priority = PRIORITY.HIGH){
     if (!checkTask(taskName)){
-        list.push({name: taskName, status: STATUS.TO_DO, priority: priority})
+        list.push({name: taskName, status: STATUS.TO_DO, priority: priority});
     } else {
-        console.log(ERRORS.REPEATED_TASK)
+        console.log(ERRORS.REPEATED_TASK);
     }
 }
 
 function changeStatus(taskName, newStatus){
     if(checkTask(taskName)){
-        let index = checkIndex(taskName)
+        let index = checkIndex(taskName);
         list[index].status = newStatus;
     } else {
-        console.log(ERRORS.ABSENT_TASK)
+        console.log(ERRORS.ABSENT_TASK);
     }
 }
 
 function deleteTask(taskName){
     if(checkTask(taskName)){
-        let index = checkIndex(taskName)
-        list.splice(index, 1)
+        let index = checkIndex(taskName);
+        list.splice(index, 1);
     } else {
-        console.log(ERRORS.ABSENT_TASK)
+        console.log(ERRORS.ABSENT_TASK);
     }
 }
 
@@ -75,7 +75,7 @@ function checkTask(taskName){
             return false;
         }
     } else {
-        console.log(ERRORS.EMPITY_TAKS)
+        console.log(ERRORS.EMPITY_TAKS);
     }
 }
 
@@ -86,8 +86,8 @@ function checkIndex(taskName){
 
 function showList(){
     for (let key in STATUS){
-        console.log(`${STATUS[key]}:`)
-        printTasks(STATUS[key])
+        console.log(`${STATUS[key]}`);
+        printTasks(STATUS[key]);
     }
 }
 
@@ -96,17 +96,17 @@ function printTasks(status){
     for (let key of list){
         if (key.status === status){
             checkStatus = true;
-            console.log(`     ${CONSOLE_COLORS.ANSI_GREEN}"${key.name}"${CONSOLE_COLORS.ANSI_RESET}`)
+            console.log(`     ${CONSOLE_COLORS.ANSI_GREEN}"${key.name}"${CONSOLE_COLORS.ANSI_RESET}`);
         }
     }
 
     if (!checkStatus){
-        console.log(`     ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`)
+        console.log(`     ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`);
     }
 }
 
 changeStatus("test", STATUS.TO_DO);
-changeStatus("create a post", STATUS.DONE)
+changeStatus("create a post", STATUS.DONE);
 addTask("create a post1");
 addTask("create a post2");
 addTask("create a post3");
@@ -114,4 +114,4 @@ addTask("create a post4");
 addTask("create a post5");
 addTask("create a post6");
 deleteTask("create a post3");
-showList()
+showList();
