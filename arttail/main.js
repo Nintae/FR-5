@@ -3,12 +3,12 @@ const todoList = [
     {
         name: 'create a post',
         status: 'To Do',
-        priority: 'low',
+        priority: 'Low',
     },
     {
         name: 'test',
         status: 'Done',
-        priority: 'high'
+        priority: 'High'
     }
 ]
 
@@ -31,9 +31,9 @@ const STATUSES = {
 }
 
 const PRIORITIES = {
-    HIGH: 'high',
-    AVERAGE: 'average',
-    LOW: 'low',
+    HIGH: 'High',
+    AVERAGE: 'Average',
+    LOW: 'Low',
 }
 
 const WARNINGS = {
@@ -118,42 +118,33 @@ function changeStatus(task, newStatus) {
     }
 }
 
-function printByStatus(status, list) {
+function printByParameter(showParameter, parameterName, list = todoList) {
     let isEmpty = true;
-    console.log(status + ':');
+
+    console.log(parameterName + ':');
     list.forEach(item => {
-        if (item[PROPERTY_NAMES.STATUS] === status) {
-            console.log(`${SERVICE.INDENT}"${[item[PROPERTY_NAMES.NAME]]}"`);
+        if (item[showParameter] === parameterName) {
+            const outputString = (showParameter === PROPERTY_NAMES.STATUS) ?
+                `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}"` :
+                `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}": "${item[PROPERTY_NAMES.STATUS]}"`;
+            console.log(outputString);
             isEmpty = false;
         }
     })
     if (isEmpty) console.log(`${SERVICE.INDENT}-`);
 }
 
-function printByPriority(priority, list) {
-    let isEmpty = true;
-    console.log(priority + ':');
-    list.forEach(item => {
-        if (item[PROPERTY_NAMES.PRIORITY] === priority) {
-            console.log(`${SERVICE.INDENT}"${[item[PROPERTY_NAMES.NAME]]}": "${[item[PROPERTY_NAMES.PRIORITY]]}"`);
-            isEmpty = false;
-        }
-    })
-    if (isEmpty) console.log(`${SERVICE.INDENT}-`);
-}
+const showList = (showParameter = PROPERTY_NAMES.STATUS, ) => {
+    let parameterList;
 
-const showList = () => {
-    for (const statusName in STATUSES) {
-        printByStatus(STATUSES[statusName], todoList);
+    if (showParameter === PROPERTY_NAMES.STATUS) {
+        parameterList = STATUSES;
+    } else if (showParameter === PROPERTY_NAMES.PRIORITY) {
+        parameterList = PRIORITIES;
+        showParameter = PROPERTY_NAMES.PRIORITY;
+    }
+
+    for (const property in parameterList) {
+        printByParameter(showParameter, parameterList[property]);
     }
 }
-
-const showListByPriority = () => {
-    for (const priority in PRIORITIES) {
-        printByPriority(PRIORITIES[priority], todoList)
-    }
-}
-
-addTask('new task', STATUSES.IN_PROGRESS, PRIORITIES.AVERAGE);
-showListByPriority();
-// todo: Добавить вывод по статусам; 78 строка, добавить дефолтное значение
