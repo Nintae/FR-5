@@ -9,12 +9,11 @@ const priorities = {
 }
 
 const toDoList = [ 
-	{name: 'create a post', status: statuses.IN_PROGRESS, priority: priorities.LOW}, 
+  {name: 'create a post', status: statuses.IN_PROGRESS, priority: priorities.LOW}, 
   {name: 'test', status: statuses.DONE, priority: priorities.HIGH}, 
 ];
 
 const addTask = (task) => {
-
   const objTask = toDoList.find(key => key.name === task);
   if (objTask == undefined || objTask.name != task) {
     toDoList.push({ name: task, status: statuses.TODO, priority: priorities.LOW }); 
@@ -47,14 +46,13 @@ const deleteTask = (task) => {
     } 
   }
   if (isTask === false) {
-      console.log("Task is not exists")
+    console.log("Task is not exists")
   }
 }
 
 const changeTask = (task, newTask) => {
   
   const isIncluded = toDoList.find(key => key.name == task);
-  
   if (isIncluded != undefined && isIncluded.name == task) {
     isIncluded.name = newTask;
   } else {
@@ -72,7 +70,7 @@ const changeStatus = (task, status) => {
     } 
   }
   if (isTask === false) {
-      console.log("Task is not exists")
+    console.log("Task is not exists")
   }
 }
 
@@ -86,16 +84,14 @@ const changePriority = (task, priority) => {
     } 
   }
   if (isTask === false) {
-      console.log("Task is not exists")
+    console.log("Task is not exists")
   }
 }
 
 const showToDoList = () => {
   for (const key in statuses) {
     let isTask = false;
-
     console.log(statuses[key] + ':')
-
     for (const name of toDoList) {
       if (name.status == statuses[key]) {
         console.log('\t' + name.name + ' - ' + ' priority: ' + name.priority)
@@ -103,8 +99,8 @@ const showToDoList = () => {
       }
     }
     if (isTask === false) {
-        console.log("\t -")
-      }
+      console.log("\t -")
+    }
   }
 }
 addTask('play')
@@ -118,9 +114,7 @@ console.log();
 const showPriorityList = () => {
   for (const key in priorities) {
     let isTask = false;
-
     console.log(priorities[key].toUpperCase() + ':')
-
     for (const name of toDoList) {
       if (name.priority == priorities[key]) {
         console.log('\t' + name.name + ' - ' + ' status: ' + name.status)
@@ -128,8 +122,8 @@ const showPriorityList = () => {
       }
     }
     if (isTask === false) {
-        console.log("\t -")
-      }
+      console.log("\t -")
+    }
   }
 }
 changePriority('play Games', priorities.HIGH)
@@ -140,9 +134,7 @@ console.log();
 const showToDoList2 = () => {
   for (const key in statuses) {
     let isTask = false;
-
     console.log(statuses[key] + ':')
-
     toDoList.forEach(user => {
       if (user.status == statuses[key]) {
         console.log('\t' + user.name + ' - ' + ' status: ' + user.priority)
@@ -150,7 +142,7 @@ const showToDoList2 = () => {
       }
     });
     if (isTask === false) {
-        console.log("\t -")
+      console.log("\t -")
     }
   }
 }
