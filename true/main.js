@@ -2,7 +2,7 @@
      number.splice(0, 0, 1, 2, 3,);
 
      function addArr(number){
-     console.log(`Number is ${number}`)
+       console.log(`Number is ${number}`)
   };
 
      addArr(number);
@@ -19,4 +19,12 @@
     const findElement = annimal.find(annimal => annimal.length >= 8);
       console.log(findElement);
 
- const 
+
+  const isNumbers = [1, 11, -2, 3, -10, 4];
+    const negativeNumbers = isNumbers.filter(negative => negative < 0);
+      console.log(negativeNumbers);
+      
+
+  const isNumbers2 = [1, 11, -2, 3, -10, 4];
+    const absoluteValues = isNumbers2.map( (value) => value > 0);
+      console.log(absoluteValues);
