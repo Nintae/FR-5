@@ -1,0 +1,35 @@
+// Задача 1
+
+// const numbers = [1, 2, 3, 4, 5, 6, 7];
+
+// numbers.forEach(number => {
+//   console.log(`Numbers is ${number}`);
+// });
+
+// Задача 2
+
+// const words = ["cat", "dog", "elephant", "tiger", "lion"];
+
+// const longWord = words.find((word) => word.length > 7);
+
+// console.log(longWord || "No word found with length greater than 7.");
+
+// Задача 3
+
+// const numbers = [1, 11, -2, 3, -10, 4];
+
+// const negativeNumbers = numbers.filter((number) => number < 0);
+
+// console.log(negativeNumbers);
+
+// Задача 4
+
+// const numbers = [1, 11, -2, 3, -10, 4];
+// const absoluteValues = numbers.map((number) => Math.abs(number));
+// console.log(absoluteValues);
+
+// Задача 5
+
+// const numbers = [1, 11, -2, 3, -10, 4];
+// numbers.sort((a, b) => b - a);
+// console.log(numbers);
