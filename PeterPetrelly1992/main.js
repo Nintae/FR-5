@@ -15,10 +15,30 @@ const ERRORS = {
     ABSENT_TASK: "не удалось найти задачу"
 }
 
+const CONSOLE_COLORS = {
+    ANSI_GREEN: "\x1b[32m",
+    ANSI_YELLOW: "\x1b[33m",
+    ANSI_CYAN: "\x1b[36m",
+    ANSI_PURPULLE: "\x1b[35m",
+    ANSI_RESET: "\x1b[0m",
+    ANSI_RED: "\x1b[41m"
+}
+
+const COLOR_STATUS = {
+    TO_DO_COLOR : `To ${CONSOLE_COLORS.ANSI_PURPULLE}Do${CONSOLE_COLORS.ANSI_CYAN}:${CONSOLE_COLORS.ANSI_RESET}`,
+    DONE_COLOR : CONSOLE_COLORS.ANSI_YELLOW + STATUS.DONE + CONSOLE_COLORS.ANSI_CYAN + `:` + CONSOLE_COLORS.ANSI_RESET,
+    IN_PROGRES_COLOR : STATUS.IN_PROGRESS + CONSOLE_COLORS.ANSI_CYAN + `:` + CONSOLE_COLORS.ANSI_RESET,
+    EMPTY_LIST_COLOR : (`    ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`),
+}
+
 const list = [ 
 	{name: "create a post", status: 'In progress', priority: 'low'}, 
     {name: 'test', status: 'Done', priority: 'high'} 
 ];
+
+STATUS.TO_DO = COLOR_STATUS.TO_DO_COLOR;
+STATUS.IN_PROGRESS = COLOR_STATUS.IN_PROGRES_COLOR;
+STATUS.DONE = COLOR_STATUS.DONE_COLOR;
 
 function addTask(taskName, priority = PRIORITY.HIGH){
     if (!checkTask(taskName)){
@@ -76,14 +96,13 @@ function printTasks(status){
     for (let key of list){
         if (key.status === status){
             checkStatus = true;
-            console.log(`     ${key.name}`)
+            console.log(`     ${CONSOLE_COLORS.ANSI_GREEN}"${key.name}"${CONSOLE_COLORS.ANSI_RESET}`)
         }
     }
 
     if (!checkStatus){
-        console.log(`     -`)
+        console.log(`     ${CONSOLE_COLORS.ANSI_CYAN}-${CONSOLE_COLORS.ANSI_RESET}`)
     }
-    
 }
 
 changeStatus("test", STATUS.TO_DO);
