@@ -75,7 +75,7 @@ function isTaskExist(task, list = SERVICE.DEFAULT_LIST) {
 }
 
 function addTask(task, status = STATUSES.TODO, priority = PRIORITIES.HIGH) {
-    function getTaskObject(name, status = PROPERTY_NAMES.STATUS, priority = PROPERTY_NAMES.PRIORITY) {
+    function getTaskObject(name = PROPERTY_NAMES.NAME, status = PROPERTY_NAMES.STATUS, priority = PROPERTY_NAMES.PRIORITY) {
         return {
             name,
             status,
@@ -130,8 +130,30 @@ function printByStatus(status, list) {
     if (isEmpty) console.log(`${SERVICE.INDENT}-`);
 }
 
+function printByPriority(priority, list) {
+    let isEmpty = true;
+    console.log(priority + ':');
+    list.forEach(item => {
+        if (item[PROPERTY_NAMES.PRIORITY] === priority) {
+            console.log(`${SERVICE.INDENT}"${[item[PROPERTY_NAMES.NAME]]}": "${[item[PROPERTY_NAMES.PRIORITY]]}"`);
+            isEmpty = false;
+        }
+    })
+    if (isEmpty) console.log(`${SERVICE.INDENT}-`);
+}
+
 const showList = () => {
     for (const statusName in STATUSES) {
         printByStatus(STATUSES[statusName], todoList);
     }
 }
+
+const showListByPriority = () => {
+    for (const priority in PRIORITIES) {
+        printByPriority(PRIORITIES[priority], todoList)
+    }
+}
+
+addTask('new task', STATUSES.IN_PROGRESS, PRIORITIES.AVERAGE);
+showListByPriority();
+// todo: Добавить вывод по статусам; 78 строка, добавить дефолтное значение
