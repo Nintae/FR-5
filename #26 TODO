@@ -1,0 +1,35 @@
+const todoList = {
+  tasks: [],
+  addTask(task) {
+    this.tasks.push(task);
+  },
+  removeTask(index) {
+    if (index >= 0 && index < this.tasks.length) {
+      this.tasks.splice(index, 1);
+    }
+  },
+  updateTask(index, newTask) {
+    if (index >= 0 && index < this.tasks.length) {
+      this.tasks[index] = newTask;
+    }
+  },
+  displayTasks() {
+    console.log("Tasks:");
+    this.tasks.forEach((task, index) => {
+      console.log(`${index + 1}. ${task}`);
+    });
+  },
+};
+
+// Пример использования
+
+todoList.addTask("Покупки");
+todoList.addTask("Уборка");
+todoList.addTask("Прогулка с собакой");
+todoList.displayTasks();
+
+todoList.removeTask(1);
+todoList.displayTasks();
+
+todoList.updateTask(0, "Записаться на занятия йогой");
+todoList.displayTasks();
