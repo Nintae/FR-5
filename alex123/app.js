@@ -13,7 +13,7 @@ const toDoList = [
   {name: 'test', status: statuses.DONE, priority: priorities.HIGH}, 
 ];
 
-function addTask(task) {
+const addTask = (task) => {
 
   const objTask = toDoList.find(key => key.name === task);
   if (objTask == undefined || objTask.name != task) {
