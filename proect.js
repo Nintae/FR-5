@@ -1,46 +1,37 @@
-//1
+const tasks = [];
 
-let numbers = [1, 2, 3, 4, 5];
+const addTask = (note) => {
+  tasks.push({ note: note, status: "To Do" });
+};
 
-numbers.forEach(function(number) {
+const changeStatus = (note, status) => {
+  const task = tasks.find((task) => task.note === note);
+  if (task) {
+    task.status = status;
+  }
+};
 
-  console.log(Number is ${number});
-})
+const deleteTask = (note) => {
+  const index = tasks.findIndex((task) => task.note === note);
+  if (index !== -1) {
+    tasks.splice(index, 1);
+  }
+};
 
-//2
+const showTasks = () => {
+  for (const task of tasks) {
+    console.log(task.note + ": " + task.status);
+  }
+};
 
-let words = ['cat', 'dog', 'elephant', 'tiger', 'lion'];
+addTask("create a new practice task");
+changeStatus("create a new practice task", "In Progress");
+addTask("make a bed");
+changeStatus("make a bed", "Done");
+addTask("write a post");
+addTask("Work");
+addTask("Walk");
+deleteTask("Sleep");
+changeStatus("Work", "In Progress");
 
-let word = words.find(function(word) {
-  
-    return word.length > 7; 
-});
-
-console.log(word);
-
-//3
-
-let numbers = [1, 11, -2, 3, -10, 4];
-
-let negatives = numbers.filter(function(number) {
- 
-  return number < 0;
-});
-
-console.log(negatives);
-
-//4
-
-const numbers = [1, 11, -2, 3, -10, 4];
-
-let absolut = numbers.map((number) => Math.abs(number));
-
-console.log(absolut);
-
-//5 
-
-const numbers = [1, 11, -2, 3, -10, 4];
-
-const sortedNumbers = numbers.sort((a, b) => b - a);
-
-console.log(sortedNumbers);
+showTasks();
