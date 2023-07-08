@@ -1,15 +1,14 @@
-function Vertical(str) {
-  if (str[0] === "s") {
-    str = str[0].toUpperCase() + str.slice(1);
-  } else {
-    str = str;
-  }
-  if (str.length > 7) {
-    str = str.slice(0, 7);
-  } else {
-    str = str;
-  }
-  for (let char of str) {
-    console.log(char);
-  }
+let tasks = [
+  "прогуляться по улице",
+  "посмотреть кино",
+  "прочитать книгу",
+  "пойти на пробежку",
+];
+
+tasks.push("Приготовить ужин");
+
+tasks.shift();
+
+for (let task of tasks) {
+  console.log(task);
 }
