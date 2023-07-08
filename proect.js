@@ -1,21 +1,15 @@
-const list = {
-  "create a new practice task": "In Progress",
-  "make a bed": "Done",
-  "write a post": "To Do",
-};
-
-const addTask = (note) => (list[note] = "To Do");
-
-const changeStatus = (note, status) => (list[note] = status);
-
-const deleteTask = (note) => (list[note] = "Sleep");
-
-addTask("Work");
-addTask("Walk");
-deleteTask("Sleep");
-
-changeStatus("Work", "In Progress");
-
-for (const note in list) {
-  console.log(note + ": " + list[note]);
+function Vertical(str) {
+  if (str[0] === "s") {
+    str = str[0].toUpperCase() + str.slice(1);
+  } else {
+    str = str;
+  }
+  if (str.length > 7) {
+    str = str.slice(0, 7);
+  } else {
+    str = str;
+  }
+  for (let char of str) {
+    console.log(char);
+  }
 }
