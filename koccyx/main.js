@@ -34,16 +34,16 @@ const todoApp = {
         return Object.values(PRIORITY).includes(priority);
     },
 
-    taskFinder(task) {
+    findTask(task) {
         return this.list.find(elem => elem.name === task);
     },
 
-    arrayLengthChecker(arr) {
+    arrayLengthCheck(arr) {
         return !!arr.length;
     },
 
     changeStatus(task, status) {
-        let currentTask = this.taskFinder(task);
+        let currentTask = this.findTask(task);
         if (!currentTask) {
             console.log(MESSAGES.TASK_EMPTY);
             return;
@@ -57,7 +57,7 @@ const todoApp = {
 
 
     addTask(task, newPriority) {
-        if (this.taskFinder(task)) {
+        if (this.findTask(task)) {
             console.log(MESSAGES.TASK_EXIST);
             return;
         }
@@ -76,7 +76,7 @@ const todoApp = {
     },
 
     deleteTask(task) {
-        let currentTask = this.taskFinder(task);
+        let currentTask = this.findTask(task);
 
         if (!currentTask) {
             console.log(MESSAGES.TASK_EMPTY);
@@ -88,42 +88,17 @@ const todoApp = {
     },
 
     showList() {
-        let todo = [], inProgress = [], done = [];
-
-        this.list.forEach((elem) => {
-            if (elem.status === STATUS.TO_DO) {
-                todo.push(elem);
-            } else if (elem.status === STATUS.IN_PROGRESS) {
-                inProgress.push(elem);
-            } else {
-                done.push(elem);
-            }
-        })
-
-        console.log('To do:');
-        if(this.arrayLengthChecker(todo)) {
-            todo.forEach((elem) => {
-                console.log(`\t ${elem.name}`);
+        Object.values(STATUS).forEach(status => {
+            console.log(status + ':');
+            let counter = 0;
+            this.list.forEach((elem) => {
+                if (elem.status === status) {
+                    counter++;
+                    console.log(`\t${elem.name}`);
+                }
             })
-        } else {
-            console.log('\t-');
-        }
-        console.log('In progress:');
-        if(this.arrayLengthChecker(inProgress)) {
-            inProgress.forEach((elem) => {
-                console.log(`\t ${elem.name}`);
-            })
-        } else {
-            console.log('\t-');
-        }
-        console.log('Done:');
-        if(this.arrayLengthChecker(done)) {
-            done.forEach((elem) => {
-                console.log(`\t ${elem.name}`);
-            })
-        } else {
-            console.log('\t-');
-        }
+            if(!counter) console.log(`\t-`);
+        });
     },
 }
 
@@ -138,6 +113,7 @@ todoApp.addTask('go for a walk', 'high');
 todoApp.deleteTask('feed a cat');
 todoApp.deleteTask('pay for rent');
 todoApp.addTask('relax and have fun))');
+todoApp.changeStatus('create todo app', STATUS.DONE)
 todoApp.showList();
 
 
