@@ -1,12 +1,12 @@
-function showVerticalStr(str) {
-	let newStr = str.slice(0, 7)
-	if (str.charAt(0) === 's') {
-		newStr = str.charAt(0).toUpperCase() + str.slice(1)
+function toVerticalString(str) {
+	let newString = str.slice(0, 7)
+	if (str[0] === 's') {
+		newString = str[0].toUpperCase() + str.slice(1, 7) + '\n'
 	}
-	for (const char of newStr) {
+	for (let char of newString) {
 		console.log(char)
 	}
 }
 
-showVerticalStr('unusualtext')
-showVerticalStr('stradaaa')
+toVerticalString('stradaaaa')
+toVerticalString('textupperthan7')
