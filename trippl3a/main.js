@@ -138,18 +138,24 @@ function showCategory(status, list) {
         }
         return;
     }
-    showPriority(PRIORITIES.LOW, lowPriorityList)
-    showPriority(PRIORITIES.MEDIUM, mediumPriorityList)
-    showPriority(PRIORITIES.HIGH, highPriorityList)
+    let index = 0
+    const prioritiesList = [lowPriorityList, mediumPriorityList, highPriorityList]
+    for (const PRIORITY in PRIORITIES) {
+        showPriority(PRIORITIES[PRIORITY], prioritiesList[index])
+        index++
+    }
 }
 
 const showList = () => {
     const tasksToDo = filterByStatus(STATUSES.TODO)
     const tasksInProgress = filterByStatus(STATUSES.IN_PROGRESS)
     const tasksDone = filterByStatus(STATUSES.DONE)
-    showCategory(STATUSES.TODO, tasksToDo)
-    showCategory(STATUSES.IN_PROGRESS, tasksInProgress)
-    showCategory(STATUSES.DONE, tasksDone)
+    const tasksList = [tasksToDo, tasksInProgress, tasksDone]
+    let index = 0
+    for (const STATUS in STATUSES) {
+        showCategory(STATUSES[STATUS], tasksList[index])
+        index++
+    }
     console.log()
 }
 
