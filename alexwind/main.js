@@ -20,14 +20,14 @@ const TodoList = [
 ];
 
 const AddTaskInTodolist = (addTask, addStatus, addPriority) => {
-    
+
     const AddTask = TodoList.find(task => task.name === addTask);    
     const NewTask = {
         name:     addTask,
         status:   addStatus,
         priority: addPriority,
     }
-  
+
     if(!AddTask) {
         TodoList.push(NewTask);
     };
@@ -36,17 +36,19 @@ const AddTaskInTodolist = (addTask, addStatus, addPriority) => {
 const isTask = (NewTask) => {
 
     const isTask = TodoList.find(task => task.name === NewTask); 
-    
+
+
     if(!isTask) {
         console.log(DOESNT_EXIST_MESSAGE);
     };
+
+    return isTask
 };
 
 const DeleteTaskFromTodolist = (taskForDelete) => {
 
     if(isTask(taskForDelete)) {
-        return true;
-    } else {
+        
         const isTask = TodoList.find(task => task.name === taskForDelete); 
         const FindIndex = TodoList.indexOf(isTask);
 
@@ -57,10 +59,9 @@ const DeleteTaskFromTodolist = (taskForDelete) => {
 const ChangeTaskStatus = (taskForChangeStatus, ChangeStatus) => {
 
     if(isTask(taskForChangeStatus)) {
-        return true;
-    } else {
+   
         const FindTask = TodoList.find(task => task.name === taskForChangeStatus); 
-    
+
         FindTask.status = ChangeStatus
     };
 };
@@ -68,10 +69,9 @@ const ChangeTaskStatus = (taskForChangeStatus, ChangeStatus) => {
 const ChangeTaskPriority = (taskForChangePriority, ChangePriority) => {
 
     if(isTask(taskForChangePriority)) {
-        return true;
-    } else {
+       
         const FindTask = TodoList.find(task => task.name === taskForChangePriority); 
-        
+
         FindTask.priority = ChangePriority
     };
 };
@@ -92,4 +92,3 @@ console.log(TodoList);
 
 
 /* проверка на нижний регистр */
-
