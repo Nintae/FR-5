@@ -41,7 +41,8 @@ const WARNINGS = {
     NOTHING_TO_CHANGE: `${SERVICE.INFO_PREFIX}No task to change status`,
     TASK_EXIST: `${SERVICE.INFO_PREFIX}Such a task exist`,
     INCORRECT_TASK_CONTENT: `${SERVICE.INFO_PREFIX}Please enter correct task content`,
-    INCORRECT_STATUS: `${SERVICE.INFO_PREFIX}Please enter correct status: "${STATUSES.TODO}", "${STATUSES.IN_PROGRESS}" or "${STATUSES.DONE}"`
+    INCORRECT_STATUS: `${SERVICE.INFO_PREFIX}Please enter correct status: "${STATUSES.TODO}", "${STATUSES.IN_PROGRESS}" or "${STATUSES.DONE}"`,
+    INCORRECT_SHOW_PARAMETER: `${SERVICE.INFO_PREFIX}Please enter correct show option: "${PROPERTY_NAMES.STATUS}" or "${PROPERTY_NAMES.PRIORITY}"`,
 }
 
 const NOTIFICATIONS = {
@@ -50,32 +51,27 @@ const NOTIFICATIONS = {
     CHANGE: `${SERVICE.INFO_PREFIX}You have changed the task`,
 }
 
-const isStatusNameCorrect = (status, checklist = STATUSES) => {
+const normalizeContent = string => string.toString().trim();
+const isTaskExist = (task, list = SERVICE.DEFAULT_LIST) => (getIndex(task, list) !== -1);
+const isContentIncorrect = (task) => { //NaN
+    const isNotStringOrNumber = typeof task !== 'string' && typeof task !== 'number'// && !isFinite(task);
+    const isEmptyValue = !task;
+
+    return isEmptyValue || isNotStringOrNumber;
+}
+
+function isStatusNameCorrect(status, checklist = STATUSES) {
     for (const name in checklist) {
         if (checklist[name] === status) return true;
     }
 }
 
-const isContentIncorrect = (task) => {
-    return !((typeof task === 'string' || typeof task === 'number') && normalizeContent(task).length);
-}
-
-const normalizeContent = (string) => {
-    return (string).toString().trim();
-}
-
 function getIndex(task, list = SERVICE.DEFAULT_LIST) {
-    return  (list.findIndex( taskItem => {
-        return taskItem[PROPERTY_NAMES.NAME] === task;
-    }))
-}
-
-function isTaskExist(task, list = SERVICE.DEFAULT_LIST) {
-    return  !!~(getIndex(task, list));
+    return  list.findIndex( taskItem => taskItem[PROPERTY_NAMES.NAME] === task);
 }
 
 function addTask(task, status = STATUSES.TODO, priority = PRIORITIES.HIGH) {
-    function getTaskObject(name = PROPERTY_NAMES.NAME, status = PROPERTY_NAMES.STATUS, priority = PROPERTY_NAMES.PRIORITY) {
+    function getTaskObject(name, status, priority) {
         return {
             name,
             status,
@@ -123,10 +119,15 @@ function printByParameter(showParameter, parameterName, list = todoList) {
 
     console.log(parameterName + ':');
     list.forEach(item => {
-        if (item[showParameter] === parameterName) {
-            const outputString = (showParameter === PROPERTY_NAMES.STATUS) ?
-                `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}"` :
-                `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}": "${item[PROPERTY_NAMES.STATUS]}"`;
+        const isValuesMatch = item[showParameter] === parameterName;
+
+        if (isValuesMatch) {
+            const isNameStatus = showParameter === PROPERTY_NAMES.STATUS;
+
+            const stringByStatus = `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}"`;
+            const stringByPriority = `${SERVICE.INDENT}"${item[PROPERTY_NAMES.NAME]}": "${item[PROPERTY_NAMES.STATUS]}"`;
+            const outputString = (isNameStatus) ? stringByStatus : stringByPriority;
+
             console.log(outputString);
             isEmpty = false;
         }
@@ -137,11 +138,17 @@ function printByParameter(showParameter, parameterName, list = todoList) {
 const showList = (showParameter = PROPERTY_NAMES.STATUS, ) => {
     let parameterList;
 
-    if (showParameter === PROPERTY_NAMES.STATUS) {
-        parameterList = STATUSES;
-    } else if (showParameter === PROPERTY_NAMES.PRIORITY) {
-        parameterList = PRIORITIES;
-        showParameter = PROPERTY_NAMES.PRIORITY;
+    switch (showParameter) {
+        case PROPERTY_NAMES.STATUS:
+            parameterList = STATUSES;
+            break;
+        case PROPERTY_NAMES.PRIORITY:
+            parameterList = PRIORITIES;
+            showParameter = PROPERTY_NAMES.PRIORITY;
+            break
+        default:
+            console.log(WARNINGS.INCORRECT_SHOW_PARAMETER);
+            break;
     }
 
     for (const property in parameterList) {
