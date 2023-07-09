@@ -8,25 +8,25 @@ const list = {
  let inProgress = 'in progress';
  let done = 'done';
  
- function addTask(task, status) {
+ const addTask = (task, status) =>
   list[task] = status;
- }
  
- function deleteTask(task) {
+ 
+ const deleteTask = (task) =>
   delete list[task];
- }
  
- function changeTask(task, status) {
+ 
+ const changeTask = (task, status) => {
   if (list[task] !== undefined) {
       list[task] = status;
    }
    else {
    console.log('задача не существует');
    }
- }
-     
- 
- function showList(task) {
+}
+
+
+ const showList = (task) => {
   for (task in list) {
     if (list[task] === inProgress) {
       console.log(`${task}: ${inProgress}`);
@@ -55,6 +55,11 @@ const list = {
  changeTask('словить жука', toDo);
  changeTask();
  showList();
+ 
+ 
+ 
+ 
+ 
  
  
  
