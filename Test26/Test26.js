@@ -5,9 +5,17 @@ const list = [
 ];
 
 function addTusk (newName, newStatus, newPriority) {
-list.push({name: newName, status: newStatus, priority: priority});
+list.push({name: newName, status: newStatus, priority: newpriority});
 }
-const first = list.shift({nsme: 'create a post', status: 'In progress', priority: 'low'});
+
+function deleteTusk(zeroTusk) {
+	const findTusk = list.findIndex(element => element.name === zeroTusk)
+list.splice(findTusk, 1)
+} 
+function changeStatus(zetTusk, newStatus) {
+	const b =  list.find(elemnt => element.name === zetTusk)
+b.status = newStatus
+}
 
 const play1 = ['Drink vodka -'];
 const play2 = [' Win dotka'];
@@ -19,5 +27,5 @@ list.forEach(function(item, index, array) {
     console.log(item, index);
   });
 addTusk(name: 'play Diablo 4', status: 'Done', priority: 'hight')
-
-
+deleteTusk('create a post')
+changeStatus('test a program', 'To_Do')
