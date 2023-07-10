@@ -5,7 +5,7 @@ const list = [
 ];
 
 function addTusk (newName, newStatus, newPriority) {
-list.push({name: 'play Diablo 4', status: 'Done', priority: 'hight'});
+list.push({name: newName, status: newStatus, priority: priority});
 }
 const first = list.shift({nsme: 'create a post', status: 'In progress', priority: 'low'});
 
