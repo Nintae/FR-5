@@ -1,11 +1,13 @@
 const list = [ 
 	{name: 'create a post', status: 'In progress', priority: 'low'}, 
-  {name: 'test', status: 'Done', priority: 'high'} ,
-  {name: 'test a programm', status: 'In progress', priority: 'low'}
+  {name: 'test', status: 'To do', priority: 'high'} ,
+  {name: 'test a programm', status: 'Done'  , priority: 'low'}
 ];
 
+
+
 function addTusk (newName, newStatus, newPriority) {
-list.push({name: newName, status: newStatus, priority: newpriority});
+list.push({name: newName, status: newStatus, priority: newPriority});
 }
 
 function deleteTusk(zeroTusk) {
@@ -13,8 +15,8 @@ function deleteTusk(zeroTusk) {
 list.splice(findTusk, 1)
 } 
 function changeStatus(zetTusk, newStatus) {
-	const b =  list.find(elemnt => element.name === zetTusk)
-b.status = newStatus
+	const b =  list.find(element => element.name === zetTusk)
+b.status  = newStatus
 }
 
 
@@ -23,7 +25,7 @@ list.forEach(name => console.log(name))
 }	
 
 
-addTusk(name: 'play Diablo 4', status: 'Done', priority: 'hight')
+addTusk( 'play Diablo 4', 'Done',  'high')
 deleteTusk('create a post')
-changeStatus('test a program', 'To_Do')
+changeStatus('test a programm',  'dry')
 showList()
