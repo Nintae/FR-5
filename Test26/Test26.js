@@ -17,15 +17,13 @@ function changeStatus(zetTusk, newStatus) {
 b.status = newStatus
 }
 
-const play1 = ['Drink vodka -'];
-const play2 = [' Win dotka'];
-const play = play1.concat(play2);
 
-const tasks2 = list.push(play)
+function showList() {
+list.forEach(name => console.log(name))
+}	
 
-list.forEach(function(item, index, array) {
-    console.log(item, index);
-  });
+
 addTusk(name: 'play Diablo 4', status: 'Done', priority: 'hight')
 deleteTusk('create a post')
 changeStatus('test a program', 'To_Do')
+showList()
