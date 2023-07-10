@@ -4,7 +4,9 @@ const list = [
   {name: 'test a programm', status: 'In progress', priority: 'low'}
 ];
 
-const tusks = list.push({name: 'play Diablo 4', status: 'Done', priority: 'hight'});
+function addTusk (newName, newStatus, newPriority) {
+list.push({name: 'play Diablo 4', status: 'Done', priority: 'hight'});
+}
 const first = list.shift({nsme: 'create a post', status: 'In progress', priority: 'low'});
 
 const play1 = ['Drink vodka -'];
@@ -16,6 +18,6 @@ const tasks2 = list.push(play)
 list.forEach(function(item, index, array) {
     console.log(item, index);
   });
-
+addTusk(name: 'play Diablo 4', status: 'Done', priority: 'hight')
 
 
