@@ -4,8 +4,8 @@ const list = [
   {name: 'test a programm', status: 'In progress', priority: 'low'}
 ];
 
-const tasks = list.push({name: 'play Diablo 4', status: 'Done', priority: 'hight'});
-const first = list.shift({name: 'create a post', status: 'In progress', priority: 'low'});
+const tusks = list.push({name: 'play Diablo 4', status: 'Done', priority: 'hight'});
+const first = list.shift({nsme: 'create a post', status: 'In progress', priority: 'low'});
 
 const play1 = ['Drink vodka -'];
 const play2 = [' Win dotka'];
