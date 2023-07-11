@@ -1,72 +1,100 @@
 const STATUS = {
-    TODO: "To Do",
-    INPROGRESS: "In Progress",
+    TO_DO: "To Do",
+    IN_PROGRESS: "In Progress",
     DONE: "Done"
 };
 
 const ToDoList = {
     tasks: {
-        "comb out the dog": STATUS.TODO,
-        "complete a task on strada": STATUS.INPROGRESS,
+        "comb out the dog": STATUS.TO_DO,
+        "complete a task on strada": STATUS.IN_PROGRESS,
         "walk the dog": STATUS.DONE,
-        "submit a task for review": STATUS.TODO,
-        "fill out the documents": STATUS.INPROGRESS,
+        "submit a task for review": STATUS.TO_DO,
+        "fill out the documents": STATUS.IN_PROGRESS,
     },
 
-    checkTask(task){
+    WARNINGS: {
+        TASK_EXIST: `Such a task exists.`,
+        INCORRECT_TASK: `The task was entered incorrectly.`,
+        STATUS_NO_EXIST: `There is no such status. Check the spelling.`,
+        TASK_NOT_EXIST: `There is no such task.`,
+    },
+
+    checkStatus(status) {
+        for (const key in STATUS) {
+            if (STATUS[key] === status) return true;
+        }
+        return false;
+    },
+
+    isString(task) {
+        if (typeof task === 'string') return true;
+        else return false;
+    },
+
+    checkTask(task) {
         return task in this.tasks;
     },
 
-    addTask(task){
-        if (this.checkTask(task)) {
-            console.log("this task is already there");
-        } else {
-            this.tasks[task] = STATUS.TODO;
-        };
+    addTask(task) {
+        if (this.isString(task)) {
+            if(!this.checkTask(task)) {
+                this.tasks[task] = STATUS.TO_DO;
+            } else console.log(task + ': ' + this.WARNINGS.TASK_EXIST); 
+        } else console.log(task + ': ' + this.WARNINGS.INCORRECT_TASK);
     },
 
     changeStatus(task, status) {
-        if (this.checkTask(task) && status != undefined){
-            this.tasks[task] = status;
-        } else {
-            console.log("Error. Check the task or status entry");
-        };
+        if (this.isString(task)) {
+            if(this.checkTask(task)) {
+                if (this.checkStatus(status)){
+                    this.tasks[task] = status;
+                } else console.log(status + ': ' + this.WARNINGS.STATUS_NO_EXIST);
+            } else console.log(task + ': ' + this.WARNINGS.TASK_NOT_EXIST); 
+        } else console.log(task + ': ' + this.WARNINGS.INCORRECT_TASK);
     },
 
-    deleteTask(task){
-        if (this.checkTask(task)){
-            delete this.tasks[task];
-        } else {
-            console.log("there is no such task");
-        };
+    deleteTask(task) {
+        if (this.isString(task)) {
+            if(this.checkTask(task)) {
+                delete this.tasks[task];
+            } else console.log(task + ': ' + this.WARNINGS.TASK_NOT_EXIST); 
+        } else console.log(task + ': ' + this.WARNINGS.INCORRECT_TASK);
     },
 
     showList(){
-        let stat = "To Do";
-        this.TaskByStatus(stat);
-
-        stat = "In Progress";
-        this.TaskByStatus(stat);
-
-        stat = "Done";
-        this.TaskByStatus(stat);
+        for (let key in STATUS) {
+            let stat = STATUS[key];
+            this.TaskByStatus(stat);
+        }
     },
+
     TaskByStatus(status) {
+        console.log("\n");
         let i = 0;
         for (let key in this.tasks) {
             if (this.tasks[key] === status) {
                 i++;
                 console.log(key + ": " + this.tasks[key]);
-            };
-        };
+            }
+        }
         if (i === 0) console.log(`Nothing is ${status}`);
-        console.log("\n");
     },
 };
 
+
+ToDoList.addTask("walk the dog");                            // задача существует
 ToDoList.addTask("watch the live broadcast");
+ToDoList.addTask(15);                                        // некорректный ввод
+
 ToDoList.changeStatus("complete a task on strada", STATUS.DONE);
+ToDoList.changeStatus("new task", STATUS.DONE);              // задача не существует
+ToDoList.changeStatus("watch the live broadcast", "Done");   // другой способ ввода
+ToDoList.changeStatus("watch the live broadcast", "Finish");     // статус не существует
+
 ToDoList.deleteTask("fill out the documents");
+ToDoList.deleteTask("create a new project");                          // задача не существует
+ToDoList.deleteTask(true);                                    // некорректный ввод
 
 ToDoList.showList();
 
