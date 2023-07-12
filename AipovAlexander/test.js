@@ -28,41 +28,57 @@ let list = [
   { name: "make a bed", status: STATUSSES.PROGRESS, priority: PRIORITIES.HIGH },
 ];
 
-const deleteTask = (taskName) => {
-  let index = list.findIndex((item) => item.name === taskName);
-  if (index != -1) {
+function findIndex(nameTask) {
+  let index = list.findIndex((ind) => ind.name === nameTask);
+  return index;
+}
+
+function checkTask(nameTask) {
+  for (const task of list) {
+    if (task.name === nameTask) return true;
+  }
+}
+
+const delTask = (nameTask) => {
+  let index = findIndex(nameTask);
+  if (index !== -1) {
     list.splice(index, 1);
     console.log(MESSAGES.TASK_DELETED);
-  } else {
-    console.log(MESSAGES.STATUS_OR_PRIORITY_NOT_EXIST);
-  }
-};
-
-const addTask = (taskName, status, priority) => {
-  let index = list.findIndex((item) => item.name === taskName);
-  if (index != -1) {
-    list.push({ name: taskName, status, priority });
-    console.log(MESSAGES.TASK_CREATED);
-  } else {
+  } else if (!nameTask) {
     console.log(MESSAGES.ALL_PARAMETRS_REQUIRED);
-  }
-};
-
-const changeTask = (taskName, status, priority) => {
-  let index = list.findIndex((item) => item.name === taskName);
-  if (index !== -1) {
-    list[index].status = status;
-    list[index].priority = priority;
-    console.log(MESSAGES.TASK_UPDATED);
-  } else {
+  } else if (index === -1) {
     console.log(MESSAGES.TASK_NOT_EXIST);
   }
 };
 
-const showList = () => {
-  for (let task of list) {
-    console.log(`"${task.name}": ${task.status} | ${task.priority}`);
+const addTask = (
+  nameTask,
+  status = STATUSSES.TODO,
+  priority = PRIORITIES.LOW
+) => {
+  list.push({ name: nameTask, status, priority });
+  console.log(MESSAGES.TASK_CREATED);
+  if (!nameTask) {
+    console.log(MESSAGES.ALL_PARAMETRS_REQUIRED);
   }
 };
 
-showList();
+const changeTask = (nameTask, field, value) => {
+  if (!checkTask(nameTask)) {
+    console.log(MESSAGES.TASK_NOT_EXIST);
+  } else if (!nameTask || !field || !value) {
+    console.log(MESSAGES.ALL_PARAMETRS_REQUIRED);
+  } else {
+    let index = findIndex(nameTask);
+    list[index][field] = value;
+    console.log(MESSAGES.TASK_UPDATED);
+  }
+};
+
+const logToDoList = () => {
+  for (task of list) {
+    console.log(
+      `Задача ${task.name} находится в статусе ${task.status} с приоритетом ${task.priority}`
+    );
+  }
+};
