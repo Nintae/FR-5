@@ -5,10 +5,11 @@ const statusObject = {
 };
 
 const messageObject = {
-	taskWasCreated: "Такая задача уже есть",
-	taskNotFound: "Задача не найдена",
-	thisIsNotString: "Статус или приоритет не является строкой",
-	thisTaskDelete: "Задача была удалена",
+	TASKWASCREATED: "Такая задача уже есть",
+	TASKNOTFOUND: "Задача не найдена",
+	THISSTATUSNOTSTRING: "Статус не является строкой",
+	THISPRIORITYNOTSTRING: "Приоритет не является строкой",
+	THISTASKDELETE: "Задача была удалена",
 };
 
 const priorityObject = {
@@ -21,37 +22,46 @@ const toDO_List = [
 	{ name: "make a bed", status: statusObject.DONE, priority: priorityObject.HIGH }
 ];
 
-const addTask = (name, status = statusObject.TO_DO, priority = priorityObject.LOW) => {
+function find(name) {
 	let isNameIncluded = toDO_List.find(user => user.name === name);
-	if (isNameIncluded) {
-		return console.log(messageObject.taskWasCreated);
+	return isNameIncluded;
+};
+
+function findIndex(name) {
+	const isNameIncluded = toDO_List.findIndex(user => user.name === name);
+	return isNameIncluded;
+}
+
+const addTask = (name, status = statusObject.TO_DO, priority = priorityObject.LOW) => {
+	if (find(name)) {
+		console.log(messageObject.TASKWASCREATED);
 	} else {
 		toDO_List.push({ name, status, priority });
 	}
 };
 
 const changeStatus = (name, status, priority) => {
-	if (typeof status && typeof priority !== 'string') {
-		return console.log(messageObject.thisIsNotString);
+	if (typeof status !== 'string') {
+		console.log(messageObject.THISSTATUSNOTSTRING);
+		return;
+	} else if (typeof priority !== 'string') {
+		console.log(messageObject.THISPRIORITYNOTSTRING);
+		return;
 	}
-	let checkTask = toDO_List.find(user => user.name === name);
-	if (checkTask) {
-		const isNameIncluded = toDO_List.findIndex(user => user.name === name);
-		toDO_List[isNameIncluded].status = status;
-		toDO_List[isNameIncluded].priority = priority;
+	if (find(name)) {
+		toDO_List[findIndex(name)].status = status;
+		toDO_List[findIndex(name)].priority = priority;
 	} else {
-		console.log(messageObject.taskNotFound);
+		console.log(messageObject.TASKNOTFOUND);
 	}
 };
 
 const deleteTask = (name) => {
-	let isNameIncluded = toDO_List.find(user => user.name === name);
-	if (isNameIncluded) {
-		const indexForDelete = toDO_List.findIndex(user => user.name === name);
-		delete toDO_List[indexForDelete];
-		return console.log(messageObject.thisTaskDelete);
-	} if (isNameIncluded !== true)
-		console.log(messageObject.taskNotFound);
+	if (find(name)) {
+		toDO_List.splice(findIndex(name));
+		console.log(messageObject.THISTASKDELETE);
+	} else if (findIndex(name) !== true)
+		console.log(messageObject.TASKNOTFOUND);
 };
 
 const showList = () => {
@@ -60,7 +70,7 @@ const showList = () => {
 	}
 };
 
-// deleteTask('make a bed'); 
+deleteTask('make a bed');
 // addTask('make a beds');
-// changeStatus("make a bed", "In Progress", "low"); 
+// changeStatus("make a bed", "To Do", 'low'); 
 showList();
