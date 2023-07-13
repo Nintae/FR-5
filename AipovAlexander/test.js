@@ -25,6 +25,11 @@ const MESSAGES = {
 let list = [
   { name: "create a post", status: STATUSSES.TODO, priority: PRIORITIES.LOW },
   { name: "test", status: STATUSSES.DONE, priority: PRIORITIES.HIGH },
+  { name: "test1", status: STATUSSES.PROGRESS, priority: PRIORITIES.HIGH },
+  { name: "test2", status: STATUSSES.TODO, priority: PRIORITIES.LOW },
+  { name: "test3", status: STATUSSES.DONE, priority: PRIORITIES.LOW },
+  { name: "test4", status: STATUSSES.TODO, priority: PRIORITIES.HIGH },
+  { name: "test5", status: STATUSSES.PROGRESS, priority: PRIORITIES.LOW },
   { name: "make a bed", status: STATUSSES.PROGRESS, priority: PRIORITIES.HIGH },
 ];
 
@@ -75,10 +80,15 @@ const changeTask = (nameTask, field, value) => {
   }
 };
 
-const logToDoList = () => {
-  for (task of list) {
-    console.log(
-      `Задача ${task.name} находится в статусе ${task.status} с приоритетом ${task.priority}`
-    );
+function showList() {
+  for (const condition in STATUSSES) {
+    console.log(`${STATUSSES[condition]}`);
+    list.forEach((task) => {
+      if (task.status === STATUSSES[condition]) {
+        console.log(`Задача: ${task.name} с приоритетом ${task.priority}`);
+      }
+    });
   }
-};
+}
+
+showList();
