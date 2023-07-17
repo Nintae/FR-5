@@ -1,53 +1,52 @@
-const STATUSES = {
-    IN_PROGRESS : "In progress",
-    DONE : "Done",
-    TO_DO : "ToDo",
-  };
+ const STATUSES = {
+    IN_PROGRESS: "IN_PROGRESS",
+    DONE: "DONE",
+    TO_DO: "TODO",
+ };
 
-  const PRIORITES = {
-    low : "low",
-    high :"high",
-  };
-  
+ const PRIORITES = {
+    LOW : "low",
+    HIGH: "high",
+ };
+
   const todoList = [
-    {task : "Work in fabrick" , status : STATUSES.IN_PROGRESS , priority : PRIORITES.low},
-    {task : "Feed cats", status : STATUSES.IN_PROGRESS , priority : PRIORITES.high},
+    {task: "write a list there", status: STATUSES.TO_DO, priority: PRIORITES.LOW},
   ];
 
-  
-
-  function addTask(task , status = STATUSES.TO_DO , priority = PRIORITES.low){
-    todoList.push({task , status , priority });
+  function addTask(task, status = STATUSES.TO_DO, priority = PRIORITES.LOW) {
+    todoList.find(item => item.task === task)
+    todoList.push({task, status, priority});
   };
-  addTask("make a bed" );
-  
- 
-  function deleteTask(task) {
-     const remoteTask =  todoList.splice(task ,1); 
-  };
- 
-
 
 
   function showToDo() {
+
     todoList.forEach(item => {
-      console.log(`${item} + `);
+     console.log(item);
     });
-  }
-
-
-//   function changeStatus(task, status) {
-//     todoList.splice(task,status);
-//   };
-//   changeStatus("make a bed", STATUSES.DONE);
-//   showToDo();
-
-  addTask("Проверить функцию добавления таски", STATUSES.IN_PROGRESS);
-  showToDo();
-
-  deleteTask("make a bed");
-  deleteTask('Work in fabrick');
-
-  addTask("запустить терминал", STATUSES.IN_PROGRESS, PRIORITES.high);
-  showToDo();
+  };
   
+
+
+  function deleteTask(task) {
+   const taskIndex = todoList.findIndex(element => element.task === task);
+    return todoList.splice(taskIndex, 1); 
+  };
+
+  function changeStatus(task , status) {
+    let taskItem = todoList.findIndex(element => element.task === task);
+      taskItem.status = status;
+    };
+
+
+  deleteTask("write a list there");
+
+  addTask("feed cats", STATUSES.IN_PROGRESS, PRIORITES.HIGH);
+
+  addTask("relax", STATUSES.TO_DO, PRIORITES.HIGH);
+ 
+
+  deleteTask("feed cats");
+
+  changeStatus("relax", STATUSES.IN_PROGRESS);
+  showToDo();
