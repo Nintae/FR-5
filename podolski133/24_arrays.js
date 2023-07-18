@@ -1,11 +1,11 @@
-let toDoList = ['Планирование', 'Занятие спортом', 'Завтрак', 'Обед', 'Ужин', 'Чтение', 'Учение'];
+const toDoList = ['Планирование', 'Занятие спортом', 'Завтрак', 'Обед', 'Ужин', 'Чтение', 'Учение'];
 
-function addNewTask(task) {
+function addTask(task) {
   toDoList.unshift(task);
 }
 
-function deleteTask(task) {
-  let index = toDoList.indexOf(task);
+function delTask(task) {
+  let index = toDoList.indexOf(task); // 5
   if (index !== -1) {
     toDoList.splice(index, 1);
   } else {
@@ -13,12 +13,12 @@ function deleteTask(task) {
   }
 }
 
-function log() {
+function showTask() {
   for (const task of toDoList) {
     console.log(task);
   }
 }
 
-deleteTask('Чтение'); // удаление задачи 'Чтение'
-addNewTask('Пробуждение');
-log();
+delTask('Чтение'); // удаление задачи
+addTask('Пробуждение'); // добавление задачи
+showTask();
