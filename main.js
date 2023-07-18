@@ -1,24 +1,19 @@
-const TODO = {
-    list: {
-        "create a new practice task": "In Progress", 
-        "make a bed": "Done",
-        "write a post": "To Do",
-    },
-    addTask(taskName, taskProgress) {
-        this.list[taskName] = taskProgress;
-    },
-    changeStatus(taskName, taskProgress) {
-        this.list[taskName] = taskProgress;
-    },
-    deleteTask(taskName) {
-    delete this.list[taskName];
-    },
-    showList() {
-        console.log(this.list);
-    },
-};
+function createCounter() {
+    let count = 0;
 
-TODO.deleteTask("write a post")
-TODO.addTask("write a book", "In Progress")
-TODO.changeStatus("make a bed", "In Progress")
-console.log(TODO.list);
+    return function () {
+        count++;
+        return count
+    }
+}
+
+
+
+let counterA = createCounter();
+let counterB = createCounter();
+
+console.log(counterA()); // 1
+console.log(counterA()); // 2
+console.log(counterA()); // 3
+
+console.log(counterB()); // 1
