@@ -1,15 +1,11 @@
 function countdown(number) {
-
   const timerId = setInterval(function timer() {
     console.log(`Осталось ${number} секунд!`);
     number--
-    if (number == 0) {
+    if (number === 0) {
       console.log('Отсчет завершен.');
-      clearInterval(timerId)
+      clearInterval(timerId);
     } 
   }, 1000);
-
-
 }
-
 countdown(125);
