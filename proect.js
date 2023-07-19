@@ -1,15 +1,25 @@
-function createCounter() {
-  let count = 0;
-  return function () {
-    count++;
-    return count;
-  };
+/ функция, которая выводит в консоль мое имя /;
+
+function sayMyName() {
+  console.log("Yulia");
 }
 
-let counterA = createCounter();
-let counterB = createCounter();
+/ функция обратного отсчета /;
 
-console.log(counterA()); // 1
-console.log(counterA()); // 2
-console.log(counterB()); // 1
-console.log(counterB()); // 2
+setTimeout(sayMyName, 5000);
+
+function countdown(seconds) {
+  console.log(`осталось секунд: ${seconds}`);
+  function time() {
+    seconds--;
+    if (seconds == 0) {
+      console.log("время вышло");
+      return;
+    }
+    console.log(`осталось секунд: ${seconds}`);
+    setTimeout(time, 1000);
+  }
+  setTimeout(time, 1000);
+}
+
+countdown(10);
