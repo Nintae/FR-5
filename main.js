@@ -1,4 +1,3 @@
-// Ваша задача:
 // добавьте функцию sayMyName с выводом вашего имени в консоль
 // отложите ее вызов на 5 секунд с помощью setTimeout
 // в том же коде, попробуйте вызвать sayMyName  без setTimeout
@@ -14,11 +13,11 @@ sayMyName("Булат");
 // Написать функцию обратного отсчета которая принимает кол-во секунд как аргумент и каждую секунду
 // выводит сообщение о том сколько еще секунд осталось, а в самом конце сообщает о том, что время вышло.
 
-setTimeout(console.log,6100,"Вариант 1 (setTimeout):");
+setTimeout(console.log,5550,"Вариант 1 (setTimeout):");
 function countdownTimeout (sec) {
 	console.log("осталось секунд: " + sec);
 	if (sec > 1) {
-		setTimeout(countdownTimeout, 1000, sec - 1);
+		setTimeout(countdownTimeout, 1000, --sec);
 	} else {
 		console.log("Время вышло");
 	}
