@@ -1,22 +1,18 @@
-let num = 11;
-function time() {
-  num--;
-  console.log(num);
-  if (num <= 1) {
-    console.log("Время вышло");
-    clearInterval(timer);
-  }
+function intervalOut(num) {
+  let intervalId = setInterval(function () {
+    console.log(`Осталось секунд ${num--}`);
+    if (num < 0) {
+      console.log("Время вышло");
+      clearInterval(intervalId);
+    }
+  }, 1000);
 }
-const timer = setInterval(time, 1000);
 
-function timeOut() {
-  num--;
-  console.log(num);
-  timerId = setTimeout(timeOut, 1000);
-  if (num <= 1) {
+function timeOut(num) {
+  console.log(`Осталось секунд ${num--}`);
+  let timerId = setTimeout(timeOut, 1000, num);
+  if (num < 0) {
     console.log("Время вышло");
     clearTimeout(timerId);
   }
 }
-
-let timerId = setTimeout(timeOut, 1000);
