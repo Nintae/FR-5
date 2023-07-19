@@ -11,11 +11,11 @@ const PRIORITY = {
 };
 
 
-const WARNINGS = {
+const MESSAGES = {
   TASKEXISTS : 'Такая задача существует!',
-  ADDMESSAGE : 'Добавлена новая задача, можно поменять статус',
-  DELETEMESSAGE : 'Задача удалена',
-  CHANGEMESSAGE : 'Свойства объекта изменены'
+  ADDEDNEWTASK : 'Добавлена новая задача, можно поменять статус',
+  TASKDELETED : 'Задача удалена',
+  OBJECTCHANGED : 'Свойства объекта изменены'
 };
 
 
@@ -26,39 +26,18 @@ const toDoList = [
 
 
 function isIncludeTask(task) {
-  let result = false;
-  toDoList.forEach(item => {
-      switch (item.name) {
-          case task:
-              result = true;
-              break;
-      };
-  });
-  return result;
+  const foundTask = toDoList.find(item => item.name === task);
+  return foundTask !== undefined;
 };
 
 
 function addTask(task, status, priority = 'Low') {
   if (isIncludeTask(task)) {
-      console.log(WARNINGS.TASKEXISTS);
+      console.log(MESSAGES.TASKEXISTS);
   } else {
-      const newProperty = {name: task, status: status, priority: priority};
+      const newProperty = {name: task, status, priority };
       toDoList.push(newProperty);
-      console.log(WARNINGS.ADDMESSAGE);
-  };
-};
-
-
-function changeStatusPriority(task, status, priority = 'low') {
-  const newProperty = {name: task, status: status, priority: priority};
-  if (isIncludeTask(task)) {
-    const taskItem = toDoList.find(item => item.name === task);
-    taskItem.status = status;
-    taskItem.priority = priority;
-      console.log(WARNINGS.CHANGEMESSAGE);
-  } else {
-      toDoList.push(newProperty);
-      console.log(WARNINGS.ADDMESSAGE);
+      console.log(MESSAGES.ADDEDNEWTASK);
   };
 };
 
@@ -67,9 +46,23 @@ function deleteTask(task) {
   if (isIncludeTask(task)) {
       const taskIndex = toDoList.findIndex(item => item.name === task);
       toDoList.splice(taskIndex, 1);
-      console.log(WARNINGS.DELETEMESSAGE);
+      console.log(MESSAGES.TASKDELETED);
   } else {
-      console.log(WARNINGS.TASKEXISTS);
+      console.log(MESSAGES.TASKEXISTS);
+  };
+};
+
+
+function changeStatusPriority(task, status, priority = 'low') {
+  const newTask = {name: task, status, priority };
+  if (isIncludeTask(task)) {
+    const taskItem = toDoList.find(item => item.name === task);
+    taskItem.status = status;
+    taskItem.priority = priority;
+      console.log(MESSAGES.OBJECTCHANGED);
+  } else {
+      toDoList.push(newTask);
+      console.log(MESSAGES.ADDEDNEWTASK);
   };
 };
 
