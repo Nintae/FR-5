@@ -3,10 +3,9 @@
 function sayMyName() {
   console.log("Yulia");
 }
+setTimeout(sayMyName, 5000);
 
 / функция обратного отсчета /;
-
-setTimeout(sayMyName, 5000);
 
 function countdown(seconds) {
   console.log(`осталось секунд: ${seconds}`);
