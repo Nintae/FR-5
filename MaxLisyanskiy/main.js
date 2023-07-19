@@ -7,8 +7,7 @@ setTimeout(sayMyName);
 setTimeout(() => sayMyName("Dima"), 0);
 sayMyName("Oleg");
 
-/******* ******/
-
+/****** ******/
 function countdown(sec) {
   let time = sec;
 
@@ -22,5 +21,21 @@ function countdown(sec) {
     }
   }, 1000);
 }
-
 countdown(10);
+
+/****** ******/
+function countdownWithTimeout(sec) {
+  let time = sec;
+
+  setTimeout(function timeout() {
+    --time;
+    console.log("осталось секунд:", time);
+
+    if (time > 1) {
+      setTimeout(timeout, 1000);
+    } else {
+      console.log("время вышло");
+    }
+  }, 1000);
+}
+countdownWithTimeout(10);
