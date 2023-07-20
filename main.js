@@ -6,14 +6,14 @@ function sayMyName (name) {
 	console.log("Моё имя " + name);
 }
 
-setTimeout(sayMyName,5000, "Булат");
+setTimeout(sayMyName,10000, "Булат");
 sayMyName("Булат");
 
 // Ваша задача:
 // Написать функцию обратного отсчета которая принимает кол-во секунд как аргумент и каждую секунду
 // выводит сообщение о том сколько еще секунд осталось, а в самом конце сообщает о том, что время вышло.
 
-setTimeout(console.log,5550,"Вариант 1 (setTimeout):");
+setTimeout(console.log,0,"Вариант 1 (setTimeout):");
 function countdownTimeout (sec) {
 	console.log("осталось секунд: " + sec);
 	if (sec > 1) {
@@ -23,7 +23,7 @@ function countdownTimeout (sec) {
 	}
 }
 
-setTimeout(countdownTimeout,6150,10);
+setTimeout(countdownTimeout,0,10);
 
 function countdownInterval(sec) {
 	console.log("Вариант 2 (setInterval):")
@@ -38,4 +38,4 @@ function countdownInterval(sec) {
 	}, 1000);
 }
 
-setTimeout(countdownInterval,16150,10);
+setTimeout(countdownInterval,10000,10);
