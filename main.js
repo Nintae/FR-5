@@ -1,6 +1,6 @@
 // добавьте функцию sayMyName с выводом вашего имени в консоль
-// отложите ее вызов на 5 секунд с помощью setTimeout
-// в том же коде, попробуйте вызвать sayMyName  без setTimeout
+// отложите ее вызов на 10 секунд с помощью setTimeout
+// в том же коде, попробуйте вызвать sayMyName без setTimeout
 
 function sayMyName (name) {
 	console.log("Моё имя " + name);
@@ -15,7 +15,7 @@ sayMyName("Булат");
 
 setTimeout(console.log,0,"Вариант 1 (setTimeout):");
 function countdownTimeout (sec) {
-	console.log("осталось секунд: " + sec);
+	console.log(declensionWords(sec));
 	if (sec > 1) {
 		setTimeout(countdownTimeout, 1000, --sec);
 	} else {
@@ -29,8 +29,7 @@ function countdownInterval(sec) {
 	console.log("Вариант 2 (setInterval):")
 	const intervalId = setInterval(() => {
 		if (sec > 0) {
-			console.log("осталось секунд: " + sec);
-			sec--;
+			console.log(declensionWords(sec--));
 		} else {
 			console.log("Время вышло");
 			clearInterval(intervalId);
@@ -38,4 +37,19 @@ function countdownInterval(sec) {
 	}, 1000);
 }
 
-setTimeout(countdownInterval,10000,10);
+setTimeout(countdownInterval,11000,10);
+
+function declensionWords(sec) {
+	let specialCase = sec > 10 && sec < 15 || sec > 110 && sec < 115;
+	let ordinaryCase = sec < 5 && sec > 1 || sec % 10 < 5 && sec % 10 > 1;
+	let unitCase = sec === 1 || sec % 10 === 1;
+	if (specialCase) {
+		return `осталось ${sec} секунд`;
+	} else if (ordinaryCase) {
+		return `осталось ${sec} секунды`;
+	} else if (unitCase) {
+		return `осталась ${sec} секунда`;
+	} else {
+		return `осталось ${sec} секунд`;
+	}
+}
