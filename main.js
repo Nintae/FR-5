@@ -39,10 +39,12 @@ function countdownInterval(sec) {
 
 setTimeout(countdownInterval,11000,10);
 
+// склонение слов
 function declensionWords(sec) {
 	let specialCase = sec > 10 && sec < 15 || sec > 110 && sec < 115;
 	let ordinaryCase = sec < 5 && sec > 1 || sec % 10 < 5 && sec % 10 > 1;
 	let unitCase = sec === 1 || sec % 10 === 1;
+
 	if (specialCase) {
 		return `осталось ${sec} секунд`;
 	} else if (ordinaryCase) {
