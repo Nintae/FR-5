@@ -19,7 +19,7 @@ function countdownTimeout (sec) {
 	if (sec > 1) {
 		setTimeout(countdownTimeout, 1000, --sec);
 	} else {
-		console.log("Время вышло");
+		setTimeout(console.log, 950, "Время вышло");
 	}
 }
 
@@ -39,7 +39,7 @@ function countdownInterval(sec) {
 
 setTimeout(countdownInterval,11000,10);
 
-// склонение слов
+// склонение слов обратного отсчёта
 function declensionWords(sec) {
 	let specialCase = sec > 10 && sec < 15 || sec > 110 && sec < 115;
 	let ordinaryCase = sec < 5 && sec > 1 || sec % 10 < 5 && sec % 10 > 1;
