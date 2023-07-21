@@ -1,7 +1,6 @@
 const nodes = Array.from(document.body.childNodes);
 nodes.forEach(node => {console.log(node);})
 
-
 const body = document.querySelector("body");
 
 let firstChildElement = body.firstChild;
@@ -12,8 +11,8 @@ let lastChildElement = body.lastChild;
 while (lastChildElement.textContent !== "Третий абзац") {
 	lastChildElement = lastChildElement.previousSibling;
 }
-console.log(firstChildElement.textContent);
-console.log(lastChildElement.textContent);
+console.log(firstChildElement.textContent); // Первый абзац
+console.log(lastChildElement.textContent); // Третий абзац
 
 const mainParagraphElement = document.getElementById('mainParagraph');
 console.log(mainParagraphElement.textContent); // Второй абзац
