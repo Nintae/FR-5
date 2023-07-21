@@ -1,18 +1,19 @@
-const nodes = Array.from(document.body.childNodes); // массив из узлов коллекции
-nodes.forEach(node => {console.log(node);}) // все узлы из массива коллекции
+const nodes = Array.from(document.body.childNodes);
+nodes.forEach(node => {console.log(node);})
 
-// Получаем доступ к body
-const body = document.body;
 
-// Получаем первый дочерний элемент - firstChild
-const firstChildElement = body.firstElementChild;
+const body = document.querySelector("body");
 
-// Получаем последний дочерний элемент с использованием свойства lastChild
-const lastChildElement = body.lastChild.previousElementSibling; // .previousElementSibling из-за скрипта LiveServer
-
-// Можно получить текст элемента из свойства textContent
-console.log(firstChildElement.textContent); // Первый абзац
-console.log(lastChildElement.textContent); // Третий абзац
+let firstChildElement = body.firstChild;
+while (firstChildElement.textContent !== "Первый абзац") {
+	firstChildElement = firstChildElement.nextSibling;
+}
+let lastChildElement = body.lastChild;
+while (lastChildElement.textContent !== "Третий абзац") {
+	lastChildElement = lastChildElement.previousSibling;
+}
+console.log(firstChildElement.textContent);
+console.log(lastChildElement.textContent);
 
 const mainParagraphElement = document.getElementById('mainParagraph');
 console.log(mainParagraphElement.textContent); // Второй абзац
