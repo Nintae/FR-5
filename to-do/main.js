@@ -4,90 +4,84 @@ const STATUSES = {
 	DONE: 'Done',
 }
 
+const MESSAGES = {
+	AIM_TASK_ALREADY_EXIST: `Task with the same name, is already exist!`,
+	CANNOT_DELETE_NOT_EXIST_TASK: `Cannot delete task, because task is not exist in list`,
+	CANNOT_CHANGE_STATUS_NOT_EXIST_TASK: `Cannot change status of task, because task is not exist!`,
+}
+
 const PRIORITIES = {
 	HIGH: 'high',
 	MEDIUM: 'medium',
 	LOW: 'low',
 }
 
+function getTaskDetails(aimTask) {
+	const index = toDoList.findIndex(element => element.task === aimTask)
+	const taskValue = toDoList.find(element => element.task === aimTask)
+	return { index, taskValue }
+}
+
 let toDoList = [
 	{
-		task: 'create a video',
-		status: STATUSES.TO_DO,
-		priority: PRIORITIES.MEDIUM,
+		task: 'read about Timer and Interval',
+		status: STATUSES.DONE,
+		priority: PRIORITIES.LOW,
 	},
 	{
-		task: 'learn js array',
+		task: 'practice coding',
 		status: STATUSES.IN_PROGRESS,
 		priority: PRIORITIES.HIGH,
 	},
-	{ task: 'take a rest', status: STATUSES.TO_DO, priority: PRIORITIES.LOW },
+	{ task: 'take a rest', status: STATUSES.TO_DO, priority: PRIORITIES.MEDIUM },
 ]
-
-//Messages
-const MESSAGES = {
-	ADD_ALREADY_EXIST_TASK_MESSAGE: `Task isn't changed! Because same task, already exist!`,
-	CHANGE_NOT_EXIST_TASK_MESSAGE: `Task isn't changed! Because it's is not exist`,
-	DELETE_NOT_EXIST_TASK_MESSAGE: `Cannot delete task, Because it's is not exist`,
-}
-//
-
-//callbacks
-function getTaskIndex(index) {
-	return toDoList.findIndex(element => element.task === index)
-}
-
-function getElement(aimTask) {
-	return toDoList.find(element => element.task === aimTask)
-}
-
-function filterByStatus(aimStatus, toDoList) {
-	return toDoList.filter(element => element.status === aimStatus)
-}
-
-function showFilteredList(array) {
-	if (array.length === 0) {
-		console.log(`\t-`)
-	} else {
-		for (const taskList of array) {
-			console.log(`\t${taskList.task}: ${taskList.priority}`)
-		}
-	}
-}
-//
 
 function addTask(
 	newTask,
 	newStatus = STATUSES.TO_DO,
 	newPriority = PRIORITIES.LOW
 ) {
-	const elementIndexCase = getTaskIndex(newTask)
-	if (elementIndexCase === -1) {
+	let taskIndexCase = getTaskDetails(newTask)
+	if (taskIndexCase.index === -1) {
 		toDoList.push({ task: newTask, status: newStatus, priority: newPriority })
 	} else {
-		return console.log(MESSAGES.ADD_ALREADY_EXIST_TASK_MESSAGE)
-	}
-}
-
-function changeStatus(aimTask, newStatus) {
-	const elementCase = getElement(aimTask)
-	if (elementCase) {
-		elementCase.status = newStatus
-	} else {
-		console.log(MESSAGES.CHANGE_NOT_EXIST_TASK_MESSAGE)
+		console.log(MESSAGES.AIM_TASK_ALREADY_EXIST)
 	}
 }
 
 function deleteTask(aimTask) {
-	const elementIndexCase = getTaskIndex(aimTask)
-	if (elementIndexCase === -1) {
-		console.log(MESSAGES.DELETE_NOT_EXIST_TASK_MESSAGE)
+	let taskIndexCase = getTaskDetails(aimTask)
+	if (taskIndexCase !== -1) {
+		toDoList.splice(taskIndexCase.index, 1)
 	} else {
-		toDoList.splice(elementIndexCase, 1)
+		console.log(MESSAGES.CANNOT_DELETE_NOT_EXIST_TASK)
 	}
 }
 
-function listOfCases(array) {
+function changeStatus(aimTask, newStatus) {
+	let taskValueCase = getTaskDetails(aimTask)
+	if (taskValueCase) {
+		taskValueCase.taskValue.status = newStatus
+	} else {
+		console.log(MESSAGES.CANNOT_CHANGE_STATUS_NOT_EXIST_TASK)
+	}
+}
+
+function filterByStatus(aimStatus, array) {
+	return array.filter(element => element.status === aimStatus)
+}
+
+function showFilteredList(array) {
+	if (array.length === 0) {
+		console.log(`\t-`)
+	} else {
+		for (const tasks of array) {
+			console.log(`\t${tasks.task}: ${tasks.priority}`)
+		}
+	}
+}
+
+function showList(array) {
 	const toDoListCase = filterByStatus(STATUSES.TO_DO, array)
 	const inProgressListCase = filterByStatus(STATUSES.IN_PROGRESS, array)
 	const doneListCase = filterByStatus(STATUSES.DONE, array)
@@ -102,8 +96,5 @@ function listOfCases(array) {
 	showFilteredList(doneListCase)
 }
 
-function showList(array) {
-	listOfCases(array)
-}
-
+changeStatus('take a rest', STATUSES.DONE)
 showList(toDoList)
