@@ -14,11 +14,11 @@
 // И не забудьте об отмене для интервалов
 
 function timeOut(num) {
-  console.log(`Осталось секунд ${num--}`);
-  let timerId = setTimeout(timeOut, 1000, num);
   if (num <= 0) {
     console.log("Время вышло");
-    clearTimeout(timerId);
+  } else {
+    console.log(`Осталось секунд: ${num}`);
+    setTimeout(timeOut, 1000, num - 1);
   }
 }
 timeOut(9);

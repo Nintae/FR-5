@@ -14,11 +14,12 @@
 // И не забудьте об отмене для интервалов
 
 function intervalOut(num) {
-  let intervalId = setInterval(function () {
-    console.log(`Осталось секунд ${num--}`);
-    if (num < 0) {
+  let intervalId = setInterval(() => {
+    if (num <= 0) {
       console.log("Время вышло");
       clearInterval(intervalId);
+    } else {
+      console.log(`Осталось секунд: ${num--}`);
     }
   }, 1000);
 }
