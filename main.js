@@ -12,7 +12,7 @@ fixButton.style.display = 'none';
 let stopwatchRun = false;
 let stopwatchTime = 1;
 let stopwatchInterval;
-let timerValues = [];
+let stopwatchValues = [];
 
 function startStopwatch() {
 	resetButton.style.display = 'inline';
@@ -47,15 +47,15 @@ function resetStopwatch() {
 	resetButton.style.display = 'none';
 	fixButton.style.display = 'none';
 	displayStopwatch.innerHTML = `00:00:00`;
-	timerValues = [];
+	stopwatchValues = [];
 	fixStopwatch.innerHTML = '';
 	console.clear();
 }
 
 fixButton.addEventListener("click", function () {
-	let timerValue = displayStopwatch.innerHTML;
-	timerValues.push(timerValue);
-	fixStopwatch.innerHTML = timerValues.join("<br>");
+	let stopwatchValue = displayStopwatch.innerHTML;
+	stopwatchValues.push(stopwatchValue);
+	fixStopwatch.innerHTML = stopwatchValues.join("<br>");
 })
 
 startButton.addEventListener("click", function () {
