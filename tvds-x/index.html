@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="start">Start</button>
+  <button id="reset">Reset</button>
+
+  <p id="counter"></p>
+  <p id="status"></p>
+
+  
+  <script>
+    const startButton = document.getElementById('start');
+    const resetButton = document.getElementById('reset')
+    const count = document.getElementById('counter')
+    const status = document.getElementById('status')
+
+    let counter = 0;
+    let isActive = false;
+
+    function counterText() {
+      count.innerText = `${counter} s `;      
+    }
+    counterText()
+
+    function startCount(){
+      counterText()
+      counter++
+    }
+
+    function startClickHandler(){
+      
+      if (!isActive){
+        isActive = true;
+        startCount()
+        timerInterval = setInterval(startCount, 1000);
+        startButton.innerText = 'Pause';
+        status.innerText = ''
+      } else {
+        isActive = false;
+        clearInterval(timerInterval)
+        status.innerText = 'Paused'
+        startButton.innerText = 'Resume'
+      }  
+    }
+
+    function resetClickHandler(){
+      if (counter === 0) return
+
+      clearInterval(timerInterval)
+      counter = 0;
+      isActive = false;
+      counterText()
+      startButton.innerText = 'Start'
+      status.innerText = ''
+     }
+    
+
+
+    startButton.addEventListener('click', startClickHandler);
+    resetButton.addEventListener('click', resetClickHandler);
+
+  </script>
+</body>
+</html>
