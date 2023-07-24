@@ -1,17 +1,22 @@
 const startButton = document.getElementById("startStopwatch");
 const resetButton = document.getElementById("resetStopwatch");
 const displayStopwatch = document.getElementById("displayStopwatch");
+const fixStopwatch = document.getElementById("fixStopwatch");
+const fixButton = document.getElementById("fixButton");
 
 displayStopwatch.innerHTML = `00:00:00`;
 displayStopwatch.style.fontSize = '30px';
 resetButton.style.display = 'none';
+fixButton.style.display = 'none';
 
 let stopwatchRun = false;
 let stopwatchTime = 1;
 let stopwatchInterval;
+let timerValues = [];
 
 function startStopwatch() {
 	resetButton.style.display = 'inline';
+	fixButton.style.display = 'inline';
 	if (stopwatchRun) {
 		clearInterval(stopwatchInterval);
 		stopwatchRun = false;
@@ -40,9 +45,18 @@ function resetStopwatch() {
 	stopwatchRun = false;
 	startButton.textContent = "Секундомер";
 	resetButton.style.display = 'none';
+	fixButton.style.display = 'none';
 	displayStopwatch.innerHTML = `00:00:00`;
+	timerValues = [];
+	fixStopwatch.innerHTML = '';
 	console.clear();
 }
+
+fixButton.addEventListener("click", function () {
+	let timerValue = displayStopwatch.textContent;
+	timerValues.push(timerValue);
+	fixStopwatch.innerHTML = timerValues.join("<br>");
+})
 
 startButton.addEventListener("click", function () {
 	if (startButton.textContent === "Секундомер") {
