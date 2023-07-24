@@ -2,8 +2,8 @@ const startButton = document.getElementById("startStopwatch");
 const resetButton = document.getElementById("resetStopwatch");
 const displayStopwatch = document.getElementById("displayStopwatch");
 
-displayStopwatch.textContent = `00:00:00`;
-displayStopwatch.style.fontSize = '26px';
+displayStopwatch.innerHTML = `00:00:00`;
+displayStopwatch.style.fontSize = '30px';
 resetButton.style.display = 'none';
 
 let stopwatchRun = false;
@@ -30,7 +30,7 @@ function runStopwatch() {
 	let sec = (stopwatchTime % 60).toString().padStart(2, '0');
 
 	++stopwatchTime;
-	displayStopwatch.textContent = `${hour}:${min}:${sec}`;
+	displayStopwatch.innerHTML = `${hour}:${min}:${sec}`;
 	console.log(`${hour}:${min}:${sec}`);
 }
 
@@ -40,7 +40,7 @@ function resetStopwatch() {
 	stopwatchRun = false;
 	startButton.textContent = "Секундомер";
 	resetButton.style.display = 'none';
-	displayStopwatch.textContent = `00:00:00`;
+	displayStopwatch.innerHTML = `00:00:00`;
 	console.clear();
 }
 
