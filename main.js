@@ -1,22 +1,18 @@
-document.addEventListener("DOMContentLoaded", function contentDOM() {
-  console.log(document.body);
+let button = document.getElementById("stopwatch");
+
+let timer = null;
+let seconds = 0;
+
+button.addEventListener("click", function () {
+  if (timer === null) {
+    button.textContent = "Пауза";
+    timer = setInterval(function () {
+      seconds++;
+      console.log(seconds + " секунд");
+    }, 1000);
+  } else {
+    button.textContent = "Секундомер";
+    clearInterval(timer);
+    timer = null;
+  }
 });
-
-for (const node of document.body.childNodes) {
-  console.log(node);
-}
-
-const nodes = Array.from(document.body.childNodes);
-console.log(nodes);
-nodes.forEach((el) => console.log(el));
-
-const TopicElement = document.getElementById("Topic");
-console.log(TopicElement.textContent);
-
-const pElement = document.querySelectorAll("p");
-for (const element of pElement) {
-  console.log(element.innerHTML);
-}
-
-const liElement = document.getElementById("Topic");
-console.log(liElement.textContent);
