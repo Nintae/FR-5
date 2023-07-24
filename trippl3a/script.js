@@ -1,8 +1,9 @@
-const runButton = document.querySelector('#run')
-const stopButton = document.querySelector('#stop')
+const toggleStopwatchButton = document.querySelector('#toggleStopwatch')
 const resetButton = document.querySelector('#reset')
 const secondsScreen = document.querySelector('#seconds')
+let isStopwatchRunning = false
 let milliseconds = 0
+let stopwatchInterval;
 
 const setMilliseconds = () => {
     milliseconds += 10
@@ -20,26 +21,25 @@ function formatMilliseconds(milliseconds) {
     return milliseconds % 1000 < 100 ? '0' + formattedMilliseconds : formattedMilliseconds
 }
 
-function resetStopwatch(interval) {
-    stopStopwatch(interval)
+function resetStopwatch() {
+    stopStopwatch()
     milliseconds = 0
     secondsScreen.textContent = '00.00'
     resetButton.disabled = true
 }
 
 function runStopwatch() {
-    const stopwatchInterval = setInterval(setMilliseconds, 10)
-    runButton.disabled = true
-    stopButton.disabled = false
+    stopwatchInterval = setInterval(setMilliseconds, 10)
     resetButton.disabled = false
-    stopButton.addEventListener('click', () => stopStopwatch(stopwatchInterval))
-    resetButton.addEventListener('click', () => resetStopwatch(stopwatchInterval))
 }
 
-function stopStopwatch(interval) {
-    clearInterval(interval)
-    runButton.disabled = false
-    stopButton.disabled = true
+function stopStopwatch() {
+    clearInterval(stopwatchInterval)
 }
 
-runButton.addEventListener('click', runStopwatch)
+toggleStopwatchButton.addEventListener('click', () => {
+    isStopwatchRunning ? stopStopwatch() : runStopwatch()
+    isStopwatchRunning = !isStopwatchRunning
+})
+
+resetButton.addEventListener('click', resetStopwatch)
