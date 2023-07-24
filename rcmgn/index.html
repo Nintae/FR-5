@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Секундомер</title>
+</head>
+<body>
+    <input type="button" onclick="countDown()" value="Секундомер">
+    <script>
+        let timer
+        let isCounting = false
+        function countDown() {
+            if (!isCounting) {
+                timer = setInterval(() => {
+                    let time = new Date()
+                    console.log(time.toLocaleTimeString())
+                    }, 1000
+                )
+                isCounting = true
+            } else {
+                clearInterval(timer)
+                isCounting = false
+            }
+        }
+      </script>
+</body>
+</html>
