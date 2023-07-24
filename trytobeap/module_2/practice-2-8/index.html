@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+</head>
+<body>
+  <button id="myButton">секундомер</button>
+
+  <script>
+    button = document.getElementById('myButton');
+    let counter = 0;
+    let seconds = 1;
+    let intervalId;
+    let secondsIntervalId;
+
+    function timerClickListener(event) {
+      counter++;
+
+      if (counter % 2 == 1) {
+        timerStart();
+      } else {
+        timerPause();
+      }
+    }
+
+    function timerStart() {
+      intervalId = setInterval(() => {
+        console.log(`прошло секунд: ${seconds}`);
+      }, 1000);
+      secondsIntervalId = setInterval(() => {
+        seconds++;
+      }, 1000);
+    }
+
+    function timerPause() {
+      clearInterval(intervalId);
+      clearInterval(secondsIntervalId);
+    }
+
+    button.addEventListener('click', timerClickListener);
+  </script>
+</body>
+</html>
