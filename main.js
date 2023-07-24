@@ -20,12 +20,12 @@ function startStopwatch() {
 	if (stopwatchRun) {
 		clearInterval(stopwatchInterval);
 		stopwatchRun = false;
-		startButton.textContent = "Возобновить";
+		startButton.innerHTML = "Возобновить";
 		console.log('Пауза');
 	} else {
 		stopwatchInterval = setInterval(runStopwatch, 1000);
 		stopwatchRun = true;
-		startButton.textContent = "Пауза";
+		startButton.innerHTML = "Пауза";
 	}
 }
 
@@ -43,7 +43,7 @@ function resetStopwatch() {
 	clearInterval(stopwatchInterval);
 	stopwatchTime = 1;
 	stopwatchRun = false;
-	startButton.textContent = "Секундомер";
+	startButton.innerHTML = "Секундомер";
 	resetButton.style.display = 'none';
 	fixButton.style.display = 'none';
 	displayStopwatch.innerHTML = `00:00:00`;
@@ -53,13 +53,13 @@ function resetStopwatch() {
 }
 
 fixButton.addEventListener("click", function () {
-	let timerValue = displayStopwatch.textContent;
+	let timerValue = displayStopwatch.innerHTML;
 	timerValues.push(timerValue);
 	fixStopwatch.innerHTML = timerValues.join("<br>");
 })
 
 startButton.addEventListener("click", function () {
-	if (startButton.textContent === "Секундомер") {
+	if (startButton.innerHTML === "Секундомер") {
 		console.log('Старт');
 	}
 	startStopwatch();
