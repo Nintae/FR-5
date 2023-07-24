@@ -1,50 +1,28 @@
-// const nodes = Array.from(document.body.childNodes);
+// #6 Практика Code Wars 2 Задача
 
-// nodes.forEach(node => {
-//     console.log(node);
-// });
+function getAverage(marks) {
 
-// console.log(nodes);
+  let Equal = 0;
 
-// const body = document.body;
+for (let i = 0; i < marks.length; i++) {
+  Equal = Equal + marks[i];     
+}
+let average = Equal / marks.length;
+return Math.floor(average);
+}
 
-// const firstChildElement = body.firstChild;
+// #6 Практика Code Wars 1 Задача
 
-// const lastChildElement = body.lastChild;
+function buildFun(n){
+    arr = [];
 
-// console.log(firstChildElement + 'first');
-// console.log(lastChildElement.textContent + 'last');
 
-// const SecondParagraphElement = document.getElementById('SecondPar');
-
-// console.log(SecondParagraphElement.textContent);
-
-// const IDES = document.querySelectorAll("ul > li:last-child");
-
-// // выводит последнии элементы списка.
-
-// for (const ID of IDES) {
-//     console.log(ID.innerHTML);
-// }
-
-// //выводит массив последних элементов.
-
-// console.log(IDES); 
-
-// выводит первый элемент с селектором li
-
-// const FirstElement = document.querySelectorAll('ul');
-
-// console.log(FirstElement);
-
-const HoveredElements = document.querySelectorAll(':hover');
-
-console.log(HoveredElements);
-
-const FirstInput = document.getElementById('enter');
-
-console.log(FirstInput);
-
-const NewButton = document.getElementById('NewId');
-
-console.log(NewButton);
+    
+    for (let i = 0; i< n; i++){
+    
+		arr.push(function(){
+			return i;
+		})        
+	}
+    return arr;
+}
