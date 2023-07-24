@@ -1,0 +1,29 @@
+section {
+    width: 90dvw;
+    margin: auto;
+}
+h1, h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 3dvw;
+    display: flex;
+    justify-content: center;
+}
+.Container {
+    display: flex;
+    justify-content:space-around;
+}
+button {
+    border: none;
+    background-color: rgb(85, 85, 226);
+    font-size: 2dvw;
+    border-radius: 1dvw;
+    display: block;
+    width: 7dvw;
+}
+.timer {
+    font-size: 5dvw;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    margin-top: 100px;
+}
