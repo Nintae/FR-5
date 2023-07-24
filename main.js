@@ -21,6 +21,7 @@ function startStopwatch() {
 		clearInterval(stopwatchInterval);
 		stopwatchRun = false;
 		startButton.innerHTML = "Возобновить";
+		fixButton.style.display = 'none';
 		console.log('Пауза');
 	} else {
 		stopwatchInterval = setInterval(runStopwatch, 1000);
