@@ -22,12 +22,12 @@ function startStopwatch() {
 }
 
 function runStopwatch() {
-	let inHour = Math.floor(stopwatchTime / 3600).toString().padStart(2, '0');
-	let inMin = Math.floor((stopwatchTime % 3600) / 60).toString().padStart(2, '0');
-	let inSec = (stopwatchTime % 60).toString().padStart(2, '0');
+	let hours = Math.floor(stopwatchTime / 3600).toString().padStart(2, '0');
+	let min = Math.floor((stopwatchTime % 3600) / 60).toString().padStart(2, '0');
+	let sec = (stopwatchTime % 60).toString().padStart(2, '0');
 
 	++stopwatchTime;
-	console.log(`${inHour}:${inMin}:${inSec}`);
+	console.log(`${hours}:${min}:${sec}`);
 }
 
 function resetStopwatch() {
