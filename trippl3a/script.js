@@ -26,6 +26,7 @@ function resetStopwatch() {
     milliseconds = 0
     secondsScreen.textContent = '00.00'
     resetButton.disabled = true
+    isStopwatchRunning = false
 }
 
 function runStopwatch() {
