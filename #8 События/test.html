@@ -51,17 +51,16 @@
 			function timer() {
 				t = setTimeout(add, 1000);
 			}
-
-			start.onclick = timer;
-			stop.onclick = function () {
+			start.addEventListener('click', timer);
+			stop.addEventListener('click', function () {
 				clearTimeout(t);
-			};
-			reset.onclick = function () {
+			});
+			reset.addEventListener('click', function () {
 				h1.textContent = "00:00:00";
 				sec = 0;
 				min = 0;
 				hrs = 0;
-			};
+			})
 		</script>
 	</body>
 </html>
