@@ -1,0 +1,18 @@
+input {
+  width: 95px;
+  height: 33px;
+  font-size: 18px;
+}
+
+#btn_equal {
+  width: 39px;
+  height: 33px;
+}
+
+#result {
+  font-size: 18px;
+}
+
+#operators {
+  font-size: 18px;
+}
