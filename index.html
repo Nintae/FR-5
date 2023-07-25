@@ -1,12 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
   <head>
-    <title>События</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1 class="head">Таймер</h1>
-    <button id="stopwatch">Секундомер</button>
+    <h1>Интерфейс</h1>
+    <div class="container">
+      <input type="text" id="input1" value="5" />
+      <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+      </select>
+      <input type="text" id="input2" value="5" />
+      <button id="equal">=</button>
+      <div id="result">10</div>
+    </div>
+    <script src="main.js"></script>
   </body>
-  <script src="main.js"></script>
 </html>

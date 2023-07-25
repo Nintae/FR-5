@@ -1,18 +1,8 @@
-let button = document.getElementById("stopwatch");
-
-let timer = null;
-let seconds = 0;
-
-button.addEventListener("click", function () {
-  if (timer === null) {
-    button.textContent = "Пауза";
-    timer = setInterval(function () {
-      seconds++;
-      console.log(seconds + " секунд");
-    }, 1000);
-  } else {
-    button.textContent = "Секундомер";
-    clearInterval(timer);
-    timer = null;
-  }
+let input1 = document.getElementById("input1");
+let input2 = document.getElementById("input2");
+let operator = document.getElementById("operator");
+let equal = document.getElementById("equal");
+let result = document.getElementById("result");
+equal.addEventListener("click", function () {
+  console.log("Вы нажали на кнопку =");
 });

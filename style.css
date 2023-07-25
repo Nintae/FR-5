@@ -1,11 +1,42 @@
-.head {
-  color: black;
-  font-family: "New Times Roman", serif;
-  background-color: lightbeige;
+body {
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
 }
 
-.body {
-  color: black;
-  font-family: "New Times Roman", serif;
-  background-color: lightbeige;
+.container {
+  width: 400px;
+  height: 100px;
+  position: absolute;
+  top: 16px;
+  left: 210px;
+  border: none;
+}
+
+input,
+select {
+  width: 95px;
+  height: 33px;
+  margin: 5px;
+  font-size: 18px;
+}
+
+button {
+  width: 39px;
+  height: 33px;
+  margin: 5px;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+#equal {
+  background-color: royalblue;
+}
+
+#result {
+  font-size: 18px;
+  position: absolute;
+  left: 400px;
+  top: 15px;
 }
