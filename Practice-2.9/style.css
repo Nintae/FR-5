@@ -1,0 +1,48 @@
+div {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+input {
+  padding: 5px;
+  width: 95px;
+  height: 21px;
+  font-size: 16px;
+  border: 1px solid #000;
+  background: #fff;
+  cursor: pointer;
+}
+
+select {
+  margin: 0 10px;
+  padding: 0 5px;
+  width: 50px;
+  height: 33px;
+  font-size: 16px;
+  border: 3px solid #8db1f9;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button {
+  margin: 0 10px;
+  width: 39px;
+  height: 33px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #000;
+  background: #fff;
+  cursor: pointer;
+}
+
+span {
+  color: #000;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
