@@ -1,19 +1,26 @@
-const STOP = "stop";
-const PLAY = "play";
+const getResult = document.getElementById("getResult");
 
-let initStateSec = STOP;
-let currStateSec = initStateSec;
-let secLeft = 0;
-let timer;
-function startStop() {
-  if (currStateSec === STOP) {
-    currStateSec = PLAY;
-    timer = setInterval(function () {
-      secLeft = secLeft + 1;
-      console.log(secLeft);
-    }, 1000);
+function click() {
+  let firstNum = Number(document.getElementById("firstNum").value);
+  let secondNum = Number(document.getElementById("secondNum").value);
+  let operator = document.getElementById("operator").value;
+
+  if (operator === "+") {
+    calc = firstNum + secondNum;
+    document.getElementById("result").innerHTML = calc;
+  } else if (operator === "-") {
+    calc = firstNum - secondNum;
+    document.getElementById("result").innerHTML = calc;
+  } else if (operator === "/" && firstNum !== 0 && secondNum !== 0) {
+    calc = firstNum / secondNum;
+    document.getElementById("result").innerHTML = calc;
+  } else if (operator === "*") {
+    calc = firstNum * secondNum;
+    document.getElementById("result").innerHTML = calc;
   } else {
-    currStateSec = STOP;
-    clearInterval(timer);
+    alert("error");
+    document.getElementById("result").innerHTML = "error";
   }
 }
+
+getResult.addEventListener("click", click);

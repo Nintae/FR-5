@@ -6,7 +6,16 @@
     <title>Document</title>
   </head>
   <body>
-    <button id="stopwatch" onclick="startStop()">Секундомер</button>
+    <input id="firstNum" type="number" />
+    <select name="operator" id="operator">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="/">/</option>
+      <option value="*">*</option>
+    </select>
+    <input id="secondNum" type="number" />
+    <button id="getResult">=</button>
+    <span id="result"></span>
     <script src="./script.js"></script>
   </body>
 </html>
