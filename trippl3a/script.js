@@ -8,6 +8,14 @@ let stopwatchInterval;
 const setMilliseconds = () => {
     milliseconds += 10
     secondsScreen.textContent = `${toSeconds(milliseconds)}:${formatMilliseconds(milliseconds)}`
+    if (milliseconds / 10 === 9999) {
+        blockStopwatch()
+    }
+}
+
+function blockStopwatch() {
+    stopStopwatch()
+    toggleStopwatchButton.disabled = true
 }
 
 function toSeconds(milliseconds) {
@@ -26,6 +34,7 @@ function resetStopwatch() {
     milliseconds = 0
     secondsScreen.textContent = '00.00'
     resetButton.disabled = true
+    toggleStopwatchButton.disabled = false
     isStopwatchRunning = false
 }
 
