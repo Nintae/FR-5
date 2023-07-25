@@ -1,11 +1,26 @@
 const inputA = document.getElementById('inputA');
 const inputB = document.getElementById('inputB');
-const selectA = document.getElementById('selectA');
-const equal = document.getElementById('equal');
+const selectOperator = document.getElementById('selectOperator');
+const equalButton = document.getElementById('equalButton');
 const result = document.getElementById('result');
 
-equal.addEventListener('click', () => {
-    console.log('Вывожу любое событие в консоль, чтобы проверить работу этого события')
-    result.textContent = eval(inputA.value + selectA.value + inputB.value)
-    console.log(inputA.value + selectA.value + inputB.value + '=' + result.textContent)
-})
+function calc() {
+    let numA = parseFloat(inputA.value);
+    let numB = parseFloat(inputB.value);
+    let operator = selectOperator.value;
+    let calcResult;
+    let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
+
+    calcResult = calculation(numA, numB);
+
+    if (!isFinite(calcResult) || isNaN(calcResult)) {
+        result.style.color = 'red';
+        result.innerHTML = 'Ошибка! Введите корректное значение!';
+
+    } else {
+        result.style.color = 'black';
+        result.innerHTML = calcResult;
+    }
+}
+
+equalButton.addEventListener('click', calc);
