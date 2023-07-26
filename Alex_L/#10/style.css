@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  color: black;
+  line-height: 1.2;
+  background-color: black;
+}
+
+.calc {
+  border: 1px solid green;
+}
+.container {
+  max-width: 500px;
+  height: 200px;
+  width: 100%;
+  padding: 15px;
+  margin: 100px auto;
+
+  background-color: white;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  /* border: 1px solid blue; */
+}
+.first-numb {
+}
+.numb {
+  width: 95px;
+  height: 33px;
+  padding: 0 10px 0 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  line-height: 24px;
+  color: black;
+}
+.second-numb {
+}
+.btn {
+  width: 39px;
+  height: 33px;
+  border-radius: 10%;
+  font-size: 20px;
+}
+.result {
+  width: 95px;
+  height: 33px;
+  border: 1px solid white;
+  padding-left: 10px;
+  font-size: 20px;
+}

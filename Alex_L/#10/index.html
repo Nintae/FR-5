@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Calc</title>
+  </head>
+  <body>
+    <div class="calc">
+      <div class="container">
+        <div class="wrap">
+          <input
+            id="first-numb"
+            type="number"
+            value=""
+            class="first-numb numb"
+          />
+          <select id="select">
+            <option id="plus" value="plus">+</option>
+            <option id="minus" value="minus">-</option>
+            <option id="multiplication" value="multiplication">*</option>
+            <option id="division" value="division">/</option>
+          </select>
+          <input id="second-numb" type="number" class="second-numb numb" />
+          <button id="btn" class="btn">=</button>
+          <input id="result" type="number" class="result" />
+        </div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
