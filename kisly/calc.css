@@ -1,0 +1,44 @@
+.calс {
+    display: inline;
+}
+
+.inputNum {
+    width: 95px;
+    height: 33px;
+    color: #000;
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    border: 1px solid #000;
+    background: #FFF;
+}
+
+#operator {
+    width: 39px;
+    height: 33px;
+    border-radius: 4px;
+    border: 1px solid #000;
+    background: #FFF;
+    cursor: pointer;
+}
+
+#calcButton {
+    width: 39px;
+    height: 33px;
+    border-radius: 4px;
+    border: 1px solid #000;
+    background: #FFF;
+    cursor: pointer;
+}
+
+#result {
+    display: inline;
+    color: #000;
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
