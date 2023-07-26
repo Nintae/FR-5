@@ -4,18 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
   <title>Calc</title>
 </head>
 <body>
-  <input type="text">
+
+  <input type="text" id="first_elem" placeholder="0">
+
   <select id="operators" name="operators">
-    <option value="plus">+</option>
-    <option value="minus">-</option>
-    <option value="multiply">*</option>
-    <option value="divide">/</option>
+    <option selected value="+" id="+">+</option>
+    <option value="-" id="-">-</option>
+    <option value="*" id="*">*</option>
+    <option value="/" id="/">/</option>
   </select>
-  <input type="text">
+
+  <input type="text" id="second_elem" placeholder="0">
   <button id="btn_equal">=</button>
-  <span id="result">Number</span>
+  <span id="result"></span>
+
 </body>
 </html>

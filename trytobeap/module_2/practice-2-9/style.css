@@ -1,18 +1,23 @@
 input {
   width: 95px;
   height: 33px;
-  font-size: 18px;
+  font-size: 24px;
+  font-family: monospace;
 }
 
 #btn_equal {
   width: 39px;
   height: 33px;
+  font-size: 24px;
+  font-family: monospace;
 }
 
 #result {
-  font-size: 18px;
+  font-size: 24px;
+  font-family: monospace;
 }
 
 #operators {
-  font-size: 18px;
+  font-size: 24px;
+  font-family: monospace;
 }
