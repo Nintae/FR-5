@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Калькулятор</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Калькулятор - логика</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>Интерфейс</h1>
+    <h1>Калькулятор</h1>
     <div class="container">
-      <input type="text" id="input1" value="5" />
+      <input type="text" id="num1" value="5" />
       <select id="operator">
         <option value="+">+</option>
         <option value="-">-</option>
-        <option value="*">*</option>
-        <option value="/">/</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
       </select>
-      <input type="text" id="input2" value="5" />
+      <input type="text" id="num2" value="5" />
       <button id="equal">=</button>
-      <div id="result">10</div>
+      <p id="result"></p>
     </div>
-    <script src="main.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

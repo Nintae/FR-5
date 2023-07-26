@@ -27,16 +27,17 @@ button {
   height: 33px;
   margin: 5px;
   border-radius: 4px;
-  color: #ffffff;
 }
 
 #equal {
-  background-color: royalblue;
+  color: #ffffff;
+  background-color: blue;
 }
 
 #result {
   font-size: 18px;
   position: absolute;
   left: 400px;
-  top: 15px;
+  top: 25px;
+  text-align: center;
 }
