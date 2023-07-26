@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <input type="text" id="left-operand" name="left" size="10">
+  <select id="operation">
+    <!-- <option value="">Выберите операцию</option> -->
+    <option value="add" selected="selected">+</option>
+    <option value="subtract">-</option>
+    <option value="multi">*</option>
+    <option value="division">/</option>
+  </select>
+  <input type="text" id="right-operand" name="right" size="10">
+  <button id="btn">=</button>
+  <span id="equals"></span>
+
+  <script>
+    const button = document.getElementById('btn');
+    let a = document.getElementById('left-operand');
+    let b = document.getElementById('right-operand');
+    let equals = document.getElementById('equals');
+    let operation = document.getElementById('operation');
+    let result;
+
+    function getResult() {
+      document.getElementById('equals').textContent = result
+    };
+
+    function calc() {
+      // a = Number(a.value); // при такой реализации значения NaN
+      // b = Number(b.value); // при такой реализации значения NaN
+
+      console.log(operation.value);
+
+      switch (operation.value) {
+        case 'add':
+          // result = a + b;  // при такой реализации значения NaN
+          result = +a.value + (+b.value);  // при такой реализации значения присваиваются и подсчитываются верно
+          return getResult();
+        case 'multi':
+          result = +a.value * (+b.value);
+          return getResult();
+        case 'subtract':
+          result = +a.value - (+b.value);
+          return getResult();
+        case 'division':
+          if ((b.value === '0') || (b.value === '')) {
+            result = 'Ошибка. Деление на ноль или не введено значение.';
+            return getResult()
+          }
+
+          result = +a.value / (+b.value);
+          return getResult();
+      };
+    };
+
+    button.addEventListener('click', calc);
+  </script>
+</body>
+
+</html>
