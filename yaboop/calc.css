@@ -1,0 +1,25 @@
+.calc-container {
+    width: 360px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+input {
+    width: 70px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.select {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.end_result {
+    margin-left: 10px;
+    border: none;
+    outline: none;
+}
