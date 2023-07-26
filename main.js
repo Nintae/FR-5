@@ -9,7 +9,9 @@ const clearButton = document.getElementById('clearButton');
 
 let memoryResult = [];
 let count = 0;
+
 equalButton.style.display = 'none';
+clear();
 
 function calc() {
     let numA = parseFloat(inputA.value);
@@ -18,15 +20,14 @@ function calc() {
     let calcResult;
     let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
     calcResult = calculation(numA, numB);
-
     if (numB === 0) {
         result.style.color = 'red';
         result.textContent = 'Ошибка! Делить на ноль нельзя!';
     } else {
-        let solution = `${inputA.value} ${operator} ${inputB.value} = ${calcResult}`;
+        let solution = (`${inputA.value} ${operator} ${inputB.value} = ${calcResult}`);
         result.style.color = 'black';
         result.textContent = calcResult;
-        memoryResult.push(`${++count}) ${solution}<br>`);
+        memoryResult.push(`${++count}) ${solution.replace('*', 'x')}<br>`);
         memory.innerHTML = memoryResult.join('');
     }
 }
@@ -56,21 +57,22 @@ selectOperator.addEventListener('change', () => {
     result.textContent = '';
 })
 
-allClearButton.addEventListener('click', () => {
+function clear() {
     inputA.value = '';
     inputB.value = '';
     result.textContent = '';
     equalButton.style.display = 'none';
+}
+
+allClearButton.addEventListener('click', () => {
+    clear()
     memoryResult = [];
     memory.innerHTML = '';
     count = 0;
 })
 
 clearButton.addEventListener('click', () => {
-    inputA.value = '';
-    inputB.value = '';
-    result.textContent = '';
-    equalButton.style.display = 'none';
+    clear();
 })
 
 equalButton.addEventListener('click', calc);
