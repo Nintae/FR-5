@@ -15,11 +15,11 @@ function calc() {
 
     if (!isFinite(calcResult) || isNaN(calcResult)) {
         result.style.color = 'red';
-        result.innerHTML = 'Ошибка! Введите корректное значение!';
+        result.textContent = 'Ошибка! Введите корректное значение!';
 
     } else {
         result.style.color = 'black';
-        result.innerHTML = calcResult;
+        result.textContent = calcResult;
     }
 }
 
