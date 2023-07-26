@@ -1,3 +1,5 @@
+'use strict';
+
 const inputA = document.getElementById('inputA');
 const inputB = document.getElementById('inputB');
 const selectOperator = document.getElementById('selectOperator');
@@ -13,24 +15,11 @@ let count = 0;
 equalButton.style.display = 'none';
 clear();
 
-function calc() {
-    let numA = parseFloat(inputA.value);
-    let numB = parseFloat(inputB.value);
-    let operator = selectOperator.value;
-    let calcResult;
-    let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
-    calcResult = calculation(numA, numB);
-
-    if (numB === 0) {
-        result.style.color = 'red';
-        result.textContent = 'Ошибка! Делить на ноль нельзя!';
-    } else {
-        let solution = (`${inputA.value} ${operator} ${inputB.value} = ${calcResult}`);
-        result.style.color = 'black';
-        result.textContent = calcResult;
-        memoryResult.push(`${++count}) ${solution.replace('*', 'x')}<br>`);
-        memory.innerHTML = memoryResult.join('');
-    }
+function clear() {
+    inputA.value = '';
+    inputB.value = '';
+    result.textContent = '';
+    equalButton.style.display = 'none';
 }
 
 function checkInput(arg1, arg2) {
@@ -46,6 +35,31 @@ function checkInput(arg1, arg2) {
     }
 }
 
+function calc() {
+    let numA = parseFloat(inputA.value);
+    let numB = parseFloat(inputB.value);
+    let operator = selectOperator.value;
+    let calcResult;
+    let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
+    calcResult = calculation(numA, numB);
+
+    if (numB === 0 && selectOperator.value === '/') {
+        result.style.color = 'red';
+        result.textContent = 'Ошибка! Делить на ноль нельзя!';
+    } else {
+        let solution = (`${inputA.value} ${operator} ${inputB.value} = ${calcResult}`);
+        solution = solution.replace('*', 'x').replace('/', ':');
+        result.style.color = 'black';
+        result.textContent = calcResult;
+        let count2 = 0;
+
+        if (memoryResult.indexOf(`${count-count2++}) ${solution}<br>`) === -1) {
+            memoryResult.push(`${++count}) ${solution}<br>`);
+            memory.innerHTML = memoryResult.join('');
+        }
+    }
+}
+
 inputA.addEventListener('input', () => {
     checkInput(inputA, inputB);
 });
@@ -57,13 +71,6 @@ inputB.addEventListener('input', () => {
 selectOperator.addEventListener('change', () => {
     result.textContent = '';
 })
-
-function clear() {
-    inputA.value = '';
-    inputB.value = '';
-    result.textContent = '';
-    equalButton.style.display = 'none';
-}
 
 allClearButton.addEventListener('click', () => {
     clear();
