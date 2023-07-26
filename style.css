@@ -1,0 +1,10 @@
+body{
+    display: flex;
+    
+}
+.element{
+    margin-right: 10px;
+}
+.resultBtn{
+    width: 50px;
+}
