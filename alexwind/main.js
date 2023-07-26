@@ -1,7 +1,11 @@
-const Equal = document.getElementById('Final');
+// const Equal = document.getElementById('Final');
 
-const Final = () => {
-    console.log('its final')
-}
+// const Final = () => {
+//     console.log('its final')
+// }
 
-Equal.addEventListener('click', Final); 
+// Equal.addEventListener('click', Final); 
+
+const Summ = document.getElementById('Summ').innerHTML;
+
+console.log(Summ);
