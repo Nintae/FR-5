@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="calculator">
+      <input type="number" id="inputOne" placeholder="Number">
+      <select name="select" id="signs">
+        <option value="add" id="add" selected> + </option>
+        <option value="subtract" id="subtract"> - </option>
+        <option value="multiply" id="multiply"> * </option>
+        <option value="divide" id="divide"> / </option>
+      </select>
+      <input type="number" id="inputTwo" placeholder="Number">
+      <button id="equal"> = </button>
+      <div id="result">...&#8659;</div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

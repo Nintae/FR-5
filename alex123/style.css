@@ -1,0 +1,45 @@
+.container {
+  margin: 0 auto;
+}
+.calculator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+  margin-top: 100px;
+}
+input {
+  width: 95px;
+  height: 33px;
+  border: 1px solid #000;
+  background: #FFF;
+}
+#signs {
+  width: 39px;
+  height: 33px;
+  border: 1px solid #000;
+  background: #FFF;
+  cursor: pointer;
+}
+#equal {
+  width: 39px;
+  height: 33px;
+  border-radius: 4px;
+  border: 1px solid #000;
+  background: #FFF;
+  cursor: pointer;
+}
+#result {
+  min-width: 50px;
+  color: #000;
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  border-bottom: 2px solid silver;
+  text-align: center;
+}
