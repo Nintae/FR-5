@@ -7,16 +7,16 @@
     <title>Calc</title>
   </head>
   <body class="calc-container">
-    <input type="number" value="0" />
-    <select name="operator" id="operator">
-      <option value="+">+</option>
-      <option value="-">-</option>
-      <option value="/">/</option>
-      <option value="*">*</option>
+    <input class="number-one" type="number" />
+    <select onchange="selectChanged(this.value)" name="operator" id="operator">
+      <option class="plus" value="1">+</option>
+      <option class="minus" value="2">-</option>
+      <option class="devide" value="3">/</option>
+      <option class="multiply" value="4">*</option>
     </select>
-    <input type="number" value="0" />
-    <button class="select">=</button>
-    <input type="number" class="result" value="0" />
+    <input class="number-two" type="number" />
+    <button class="equally">=</button>
+    <span class="result">0</span>
     <script src="./main.js"></script>
   </body>
 </html>
