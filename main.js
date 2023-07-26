@@ -47,13 +47,13 @@ function calc() {
         result.style.color = 'red';
         result.textContent = 'Ошибка! Делить на ноль нельзя!';
     } else {
-        let solution = (`${inputA.value} ${operator} ${inputB.value} = ${calcResult}`);
+        let solution = (`${numA} ${operator} ${numB} = ${calcResult}`);
         solution = solution.replace('*', 'x').replace('/', ':');
         result.style.color = 'black';
         result.textContent = calcResult;
         let count2 = 0;
 
-        if (memoryResult.indexOf(`${count-count2++}) ${solution}<br>`) === -1) {
+        if (memoryResult.indexOf(`${count - count2++}) ${solution}<br>`) === -1) {
             memoryResult.push(`${++count}) ${solution}<br>`);
             memory.innerHTML = memoryResult.join('');
         }
