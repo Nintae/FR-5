@@ -20,6 +20,7 @@ function calc() {
     let calcResult;
     let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
     calcResult = calculation(numA, numB);
+
     if (numB === 0) {
         result.style.color = 'red';
         result.textContent = 'Ошибка! Делить на ноль нельзя!';
@@ -65,7 +66,7 @@ function clear() {
 }
 
 allClearButton.addEventListener('click', () => {
-    clear()
+    clear();
     memoryResult = [];
     memory.innerHTML = '';
     count = 0;
