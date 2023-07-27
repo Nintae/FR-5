@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>Остановить смену цвета</button>
+  <script>
+    const colors = ['red', 'blue', 'green', 'orange'];
+    const button = document.querySelector('button');
+    
+    function randomColorBg() {
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      let body = document.querySelector('body');
+      body.style.backgroundColor = randomColor;
+      console.log(randomColor);
+    }
+
+    const intervalId = setInterval(randomColorBg, 2000);
+    
+    button.addEventListener('click',() => {clearInterval(intervalId)})
+  </script>
+</body>
+</html>
