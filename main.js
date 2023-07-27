@@ -43,12 +43,16 @@ function calc() {
     let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
     calcResult = calculation(numA, numB);
 
+    inputA.value = numA;
+    inputB.value = numB;
+
     if (numB === 0 && selectOperator.value === '/') {
         result.style.color = 'red';
         result.textContent = 'Ошибка! Делить на ноль нельзя!';
     } else {
-        let solution = (`${numA} ${operator} ${numB} = ${calcResult}`);
+        let solution = `${numA} ${operator} ${numB} = ${calcResult}`;
         solution = solution.replace('*', 'x').replace('/', ':');
+        solution = solution.replace(',', '.').replace(',', '.');
         result.style.color = 'black';
         result.textContent = calcResult;
         let count2 = 0;
