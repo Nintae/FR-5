@@ -11,8 +11,6 @@ function handleClickFunction(){
     let numberTwo = Number(number2.value);
     let operator = operation.value
     let result = null;
-    console.log(numberOne)
-    console.log(numberTwo)
     
     calc(numberOne, numberTwo, operator)
 }
@@ -33,9 +31,9 @@ function calc(firstValue, secondValue, operation, result){
             result = firstValue / secondValue;
             break;
     }
-    showResult(result)
+    showResults(result)
 }
 
-function showResult(result){
+function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
