@@ -1,5 +1,4 @@
 'use strict';
-
 const changeColorButton = document.getElementById('change-bg');
 const randomColorButton = document.getElementById('random-change-bg');
 const BG_COLOR = changeColorButton.getAttribute('data-color');
