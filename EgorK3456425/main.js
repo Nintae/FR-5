@@ -7,15 +7,15 @@
 
 
 
-function countdown (start,end) {
-  let stopInterval = setInterval(() => { 
-    start++
+let seconds = 10
 
-    if ( start === 9)  { 
-        clearInterval(stopInterval)
-        console.log('осталось времени',start); 
-  }else   { end === 10  } 
-  console.log('время вышло');},1000); 
-
+function countDown(seconds){
+    let interval = setInterval(() =>{console.log(seconds--)
+    
+    if(seconds === 0 ) {
+        clearInterval(interval);
+    
+    }
+},1000);
 }
-countdown()
+countDown(seconds);
