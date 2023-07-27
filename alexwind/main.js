@@ -1,11 +1,45 @@
-// const Equal = document.getElementById('Final');
 
-// const Final = () => {
-//     console.log('its final')
-// }
+const Operations = document.getElementById('Operations');
+const EqualBtn = document.getElementById('Final');
+const Equal = document.getElementById('Equal').value;
 
-// Equal.addEventListener('click', Final); 
+const calc = () => {
+    
+const FirstNumber = document.getElementById('FirstNumber').value;
+const SecondNumber = document.getElementById('SecondNumber').value;
+const opera = Operations.value;
+const IsFirstNumber = Number(FirstNumber);
+const IsSecondNumber = Number(SecondNumber);
 
-const Summ = document.getElementById('Summ').innerHTML;
+let result;
 
-console.log(Summ);
+    switch (opera) {
+        case '+' :
+        result = IsFirstNumber + IsSecondNumber;
+        break;
+
+        case '-' :
+        result = IsFirstNumber - IsSecondNumber;
+        break;
+
+        case '*' :
+        result = IsFirstNumber * IsSecondNumber;
+        break;
+
+        case '/' :
+        result = IsFirstNumber / IsSecondNumber;
+        break;     
+    }
+    console.log(result);
+}
+
+EqualBtn.addEventListener('click', () => calc());
+
+
+
+
+
+
+
+
+
