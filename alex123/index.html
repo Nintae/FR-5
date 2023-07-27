@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .my-class, 
+    .new-class {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto;
+      margin-top: 50px;
+      padding: 10px;
+      border: 1px solid rebeccapurple;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="change-bg" data-color="#e6e6e6">Изменить фон</button>
+
+  <button class="toggle-bg" data-color="#e6e6e6">TOGGLE BACKGROUND every 2 sec.</button>
+  <div class="my-class first second third" id="my-class" data-value="777"
+    style="background-color: beige;"
+  >
+    <h1>Hello World</h1>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
