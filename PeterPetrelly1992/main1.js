@@ -4,18 +4,22 @@ let number1 = document.getElementById("number1");
 let number2 = document.getElementById("number2");
 let operation = document.getElementById("operations")
 
+result.addEventListener("click", function(){
+    calc(number1, number2, operation)
+})
 
-function calc(operations, a, b){
-    let numberOne = Number(a.value);
-    let numberTwo = Number(b.value);
-    let operator = operations.value
+function calc(firstValue, secondValue, operation){
+    let numberOne = Number(firstValue.value);
+    let numberTwo = Number(secondValue.value);
+    let operator = operation.value
     console.log(operator)
-    console.log(numberOne)
-    console.log(numberTwo)
     let result;
-    switch(operation){
+    switch(operator){
         case "add":
+            console.log(numberOne)
+            console.log(numberTwo)
             result = numberOne + numberTwo;
+            console.log(result)
             break;
         case "subtract":
             result = numberOne - numberTwo;
@@ -29,5 +33,3 @@ function calc(operations, a, b){
     }
     console.log("ответ: " + (showResult.textContent = result))
 }
-
-result.addEventListener("click", calc(operation, number1, number2))
