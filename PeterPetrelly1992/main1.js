@@ -6,8 +6,8 @@ let operation = document.getElementById("operations")
 
 
 function calc(operations, a, b){
-    let numberOne = a.value;
-    let numberTwo = b.value;
+    let numberOne = Number(a.value);
+    let numberTwo = Number(b.value);
     let operator = operations.value
     console.log(operator)
     console.log(numberOne)
