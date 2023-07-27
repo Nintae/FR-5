@@ -4,9 +4,11 @@ let number1 = document.getElementById("number1");
 let number2 = document.getElementById("number2");
 let operation = document.getElementById("operations")
 
-result.addEventListener("click", function(){
+result.addEventListener("click", handleClickFunction)
+
+function handleClickFunction(){
     calc(number1, number2, operation)
-})
+}
 
 function calc(firstValue, secondValue, operation){
     let numberOne = Number(firstValue.value);
