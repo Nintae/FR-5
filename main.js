@@ -41,7 +41,7 @@ randomColorButton.addEventListener('click', () => {
 	} else {
 		intervalId = setInterval(() => {
 			currentColor = randomColorChange();
-			randomColorButton.textContent = `Остановить`;
+			randomColorButton.textContent = `<= название цвета там ;) / Остановить`;
 			isChanged = true;
 			changeColorButton.textContent = 'Вернуть white / Цвет фона: ' + currentColor;
 		}, 2000);
