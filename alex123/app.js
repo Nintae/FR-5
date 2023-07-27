@@ -2,11 +2,6 @@
 const inputOne = document.getElementById('inputOne');
 const inputTwo = document.getElementById('inputTwo');
 
-const add = document.getElementById('add');
-const subtract = document.getElementById('subtract');
-const multiply = document.getElementById('multiply');
-const divide = document.getElementById('divide');
-
 const signs = document.getElementById('signs');
 const equal = document.getElementById('equal');
 const result = document.getElementById('result');
@@ -16,9 +11,9 @@ const MESSAGES = {
   ERROR_EMPTY: 'Error: input is empty'
 }
 
-inputOne.addEventListener('input', changeInputOne)
-inputTwo.addEventListener('input', changeInputTwo)
-signs.addEventListener('change', changeSign)
+// inputOne.addEventListener('input', changeInputOne)
+// inputTwo.addEventListener('input', changeInputTwo)
+// signs.addEventListener('change', changeSign)
 
 equal.addEventListener('click', function () {
   calc();
@@ -44,27 +39,29 @@ function changeInputTwo() {
   return Number(val2)
 }
 
+resultFunc = (res) => {
+  result.textContent = res
+  console.log(res)
+}
 
 function calc() {
   sign = changeSign()
+  let a = changeInputOne()
+  let b = changeInputTwo()
 
-  if (sign === 'add' && changeInputTwo() != 'empty' && changeInputOne() != 'empty') {
-    let res = changeInputOne() + changeInputTwo()
-    result.textContent = res
-    console.log(res)
-  } else if (sign === 'subtract' && changeInputTwo() != 'empty' && changeInputOne() != 'empty') {
-    let res = changeInputOne() - changeInputTwo()
-    result.textContent = res
-    console.log(res)
-  } else if (sign === 'multiply' && changeInputTwo() != 'empty' && changeInputOne() != 'empty') {
-    let res = changeInputOne() * changeInputTwo()
-    result.textContent = res
-    console.log(res)
-  } else if (sign === 'divide' && changeInputTwo() != 0 && changeInputTwo() != 'empty' && changeInputOne() != 'empty') {
-    let res = changeInputOne() / changeInputTwo()
-    result.textContent = res
-    console.log(res)
-  } else if(changeInputOne() == 'empty' || changeInputTwo() == 'empty') {
+  if (sign == 'add' && b != 'empty' && a != 'empty') {
+    let res = a + b
+    resultFunc(res);
+  } else if (sign == 'subtract' && b != 'empty' && a != 'empty') {
+    let res = a - b
+    resultFunc(res);
+  } else if (sign == 'multiply' && b != 'empty' && a != 'empty') {
+    let res = a * b
+    resultFunc(res);
+  } else if (sign == 'divide' && b != 0 && b != 'empty' && a != 'empty') {
+    let res = a / b
+    resultFunc(res);
+  } else if(a == 'empty' || b == 'empty') {
     alert(MESSAGES.ERROR_EMPTY)
     console.log(MESSAGES.ERROR_EMPTY)
   } else {
