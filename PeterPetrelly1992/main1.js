@@ -7,31 +7,35 @@ let operation = document.getElementById("operations")
 result.addEventListener("click", handleClickFunction)
 
 function handleClickFunction(){
-    calc(number1, number2, operation)
+    let numberOne = Number(number1.value);
+    let numberTwo = Number(number2.value);
+    let operator = operation.value
+    let result = null;
+    console.log(numberOne)
+    console.log(numberTwo)
+    
+    calc(numberOne, numberTwo, operator)
 }
 
-function calc(firstValue, secondValue, operation){
-    let numberOne = Number(firstValue.value);
-    let numberTwo = Number(secondValue.value);
-    let operator = operation.value
-    console.log(operator)
-    let result;
-    switch(operator){
+function calc(firstValue, secondValue, operation, result){
+    switch(operation){
         case "add":
-            console.log(numberOne)
-            console.log(numberTwo)
-            result = numberOne + numberTwo;
+            result = firstValue + secondValue;
             console.log(result)
             break;
         case "subtract":
-            result = numberOne - numberTwo;
+            result = firstValue - secondValue;
             break;
         case "multi":
-            result = numberOne * numberTwo;
+            result = firstValue * secondValue;
             break;
         case "division":
-            result = numberOne / numberTwo;
+            result = firstValue / secondValue;
             break;
     }
+    showResult(result)
+}
+
+function showResult(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
