@@ -1,42 +1,30 @@
-const number1 = document.getElementById("number1").value;
-const number2 = document.getElementById("number2").value;
-const result = document.getElementById("resultId").value;
-console.log(number1)
+const result = document.getElementById("resultId");
+const showResult = document.getElementById("showResult")
+let number1 = document.getElementById("number1");
+let number2 = document.getElementById("number2");
+let operation = document.getElementById("operations")
 
 function calc(){
-    console.log(`number1: ${number1}`)   
-    console.log(`operatio: ${operation}`)
-    console.log(`number2: ${number2}`)
+    number1 = Number(number1.value)
+    number2 = Number(number2.value)
+    operation = operation.value
     let result;
     switch(operation){
-        case "+":
+        case "add":
             result = number1 + number2;
             break;
-        case "-":
+        case "subtract":
             result = number1 - number2;
             break;
-        case "*":
+        case "multi":
             result = number1 * number2;
             break;
-        case "/":
+        case "division":
             console.log(number2)
             result = number1 / number2;
             break;
     }
-    if (result === Infinity || result === -Infinity){
-        result = "Ошибка";
-    }
-    document.getElementById("screen-number1").textContent = result;
-    document.getElementById("screen-number2").textContent = "";
-    document.getElementById("screen-operation").textContent = "";
-    number1 = result;
-    number2 = null;
-    operation = null;
+    console.log("ответ: " + (showResult.textContent = result))
 }
 
-function showResult(){
-    console.log("number1:" + number1);
-    console.log("number2:" + number2);
-}
-
-result.addEventListener("click", showResult)
+result.addEventListener("click", calc)
