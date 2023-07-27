@@ -5,26 +5,29 @@ let number2 = document.getElementById("number2");
 let operation = document.getElementById("operations")
 
 
-function calc(operations){
+function calc(operations, a, b){
+    let numberOne = a.value;
+    let numberTwo = b.value;
     let operator = operations.value
     console.log(operator)
+    console.log(numberOne)
+    console.log(numberTwo)
     let result;
     switch(operation){
         case "add":
-            result = number1 + number2;
+            result = numberOne + numberTwo;
             break;
         case "subtract":
-            result = number1 - number2;
+            result = numberOne - numberTwo;
             break;
         case "multi":
-            result = number1 * number2;
+            result = numberOne * numberTwo;
             break;
         case "division":
-            console.log(number2)
-            result = number1 / number2;
+            result = numberOne / numberTwo;
             break;
     }
     console.log("ответ: " + (showResult.textContent = result))
 }
 
-result.addEventListener("click", calc(operation))
+result.addEventListener("click", calc(operation, number1, number2))
