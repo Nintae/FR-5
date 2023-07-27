@@ -12,7 +12,7 @@ function handleClickFunction(){
     let operator = operation.value
     let result = null;
 
-    calc(numberOne, numberTwo, operator)
+    calc(numberOne, numberTwo, operator, result)
 }
 
 function calc(firstValue, secondValue, operation, result){
