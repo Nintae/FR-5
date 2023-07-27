@@ -10,6 +10,7 @@ let isIntervalRunning = false;
 let currentColor;
 
 changeColorButton.textContent = 'Изменить фон на ' + BG_COLOR;
+randomColorButton.textContent = 'Рандомная смена фона каждые 2 сек';
 
 changeColorButton.addEventListener('click', () => {
 	if (!isChanged) {
@@ -41,7 +42,6 @@ randomColorButton.addEventListener('click', () => {
 		intervalId = setInterval(() => {
 			currentColor = randomColorChange();
 			randomColorButton.textContent = `Остановить`;
-			document.body.bgColor = currentColor;
 			isChanged = true;
 			changeColorButton.textContent = 'Вернуть white / Цвет фона: ' + currentColor;
 		}, 2000);
