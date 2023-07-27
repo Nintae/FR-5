@@ -8,16 +8,21 @@
 </head>
 <body>
     <div class="container">
-        <input type="number" class="input inputLeft">
-        <select name="" id="select">
-            <option value="+">+</option>
-            <option value="-">-</option>
-            <option value="*">*</option>
-            <option value="/">/</option>
-        </select>
-        <input type="number" class="input inputLeft">
-        <button class="button">=</button>
-        <span class="answer">10</span>
+        <div class="container-top">
+            <input type="number" class="input input-left">
+            <select name="" id="select">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" class="input input-right">
+            <button class="button">=</button>
+            <span class="answer">10</span>
+        </div>
+        <div class="container-bottom">
+            <div class="error"></div>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>

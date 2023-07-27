@@ -1,11 +1,17 @@
 .container {
     height: 100vh;
     width: 400px;
+    font-size: 24px;
     display: flex;
-    flex-direction: row;
+    text-align: center;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     margin: 0 auto;
+}
+.container-top {
+    display: flex;
+    flex-direction: row;
     gap: 5px
 }
 .input {
@@ -14,4 +20,15 @@
 }
 .span {
     display: inline-block;
+}
+.error   {
+    display: none;
+    color: red;
+
+}
+.error.active {
+    display: block;
+}
+.history {
+    cursor: pointer;
 }
