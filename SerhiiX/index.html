@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Calc</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <div class="calc">
+      <input
+        id="firstNumber"
+        type="text"
+        placeholder="First number"
+      />
+      <select
+        name="select-category"
+        id="select"
+      >
+        <option v2alue="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+      </select>
+      <input
+        id="secondNumber"
+        type="text"
+        placeholder="Second number"
+      />
+      <button
+        onclick="Calc()"
+        id="button"
+      >
+        =
+      </button>
+      <p>Calc =</p>
+      <p id="calc">0</p>
+    </div>
+
+    <button
+      onclick="changeBackground()"
+      id="change-bg"
+      data-color="#000000"
+    >
+      Изменить фон
+    </button>
+    <button
+      onclick="returnBackground()"
+      id="return-bg"
+      data-color="#ffffff"
+    >
+      Вернуть фон
+    </button>
+
+    <div class="my-class"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

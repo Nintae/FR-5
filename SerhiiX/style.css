@@ -1,0 +1,10 @@
+body {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.calc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
