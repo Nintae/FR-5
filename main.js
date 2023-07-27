@@ -10,14 +10,18 @@ let intervalId;
 let isIntervalRunning = false;
 let currentColor;
 
+changeColorButton.textContent = 'Изменить фон на ' + BG_COLOR;
+
 changeColorButton.addEventListener('click', () => {
 	if (!isChanged) {
 		document.body.bgColor = BG_COLOR;
-		changeColorButton.textContent = 'Цвет фона: ' + BG_COLOR;
+		changeColorButton.textContent = 'Вернуть white';
+		randomColorButton.textContent = `Рандомная смена фона каждые 2 сек / ${BG_COLOR} =>`;
 		isChanged = true;
 	} else {
 		document.body.bgColor = 'white';
-		changeColorButton.textContent = 'Изменить фон';
+		changeColorButton.textContent = 'Изменить фон на ' + BG_COLOR;
+		randomColorButton.textContent = `Рандомная смена фона каждые 2 сек / ${document.body.bgColor} =>`;
 		isChanged = false;
 	}
 })
@@ -37,7 +41,10 @@ randomColorButton.addEventListener('click', () => {
 	} else {
 		intervalId = setInterval(() => {
 			currentColor = randomColorChange();
-			randomColorButton.textContent = `Остановить / Текущий цвет фона: ${currentColor}`;
+			randomColorButton.textContent = `Остановить`;
+			document.body.bgColor = currentColor;
+			isChanged = true;
+			changeColorButton.textContent = 'Вернуть white / Цвет фона: ' + currentColor;
 		}, 2000);
 		isIntervalRunning = true;
 	}
