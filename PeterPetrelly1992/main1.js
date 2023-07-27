@@ -4,10 +4,10 @@ let number1 = document.getElementById("number1");
 let number2 = document.getElementById("number2");
 let operation = document.getElementById("operations")
 
-function calc(){
-    number1 = Number(number1.value)
-    number2 = Number(number2.value)
-    operation = operation.value
+
+function calc(operations){
+    let operator = operations.value
+    console.log(operator)
     let result;
     switch(operation){
         case "add":
@@ -27,4 +27,4 @@ function calc(){
     console.log("ответ: " + (showResult.textContent = result))
 }
 
-result.addEventListener("click", calc)
+result.addEventListener("click", calc(operation))
