@@ -11,8 +11,13 @@ function handleClickFunction(){
     let numberTwo = Number(number2.value);
     let operator = operation.value
     let result = null;
+<<<<<<< HEAD
 
     calc(numberOne, numberTwo, operator, result)
+=======
+    
+    calc(numberOne, numberTwo, operator)
+>>>>>>> 30a6f1a6a27f3618d5ec68addb695cb19a2aa093
 }
 
 function calc(firstValue, secondValue, operation, result){
@@ -36,4 +41,8 @@ function calc(firstValue, secondValue, operation, result){
 
 function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 30a6f1a6a27f3618d5ec68addb695cb19a2aa093
