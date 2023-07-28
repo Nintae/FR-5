@@ -1,8 +1,11 @@
 const result = document.getElementById("resultId");
 const showResult = document.getElementById("showResult")
-let number1 = document.getElementById("number1");
-let number2 = document.getElementById("number2");
-let operation = document.getElementById("operations")
+const number1 = document.getElementById("number1");
+const number2 = document.getElementById("number2");
+const operation = document.getElementById("operations")
+const wrapper = document.querySelector(".wrapper")
+const lastResult = document.querySelector(".last-result")
+const appendResult = document.querySelector(".append-result")
 
 result.addEventListener("click", handleClickFunction)
 
@@ -32,11 +35,32 @@ function calc(firstValue, secondValue, operation, result){
             break;
     }
     showResults(result)
+    createElement(result)
+    showResult.textContent = ""
 }
 
 function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
 
-const newDiv = document.createElement("div")
+function createElement(result){
+    const newDiv = document.createElement("div");
+    newDiv.className = "last-result"
+    newDiv.textContent = result
+    appendElement(newDiv)
+}
 
+function appendElement(element){
+    appendResult.insertAdjacentElement("afterBegin", element)
+    element.addEventListener("click", showTarget)
+}
+
+function deleteElement(element){
+    element.remove();
+}
+
+function showTarget(event){
+   event.target.remove()
+}
+
+lastResult.addEventListener("click", showTarget)
