@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>#10 Калькулятор (логика) | MaxLisyanskiy</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <form id="calcSubmit" class="calc">
+        <input
+          id="calcFirstInput"
+          class="calc__input"
+          type="number"
+          value="5"
+          required
+        />
+        <select id="calcSelect" class="calc__select">
+          <option value="addition" selected>+</option>
+          <option value="subtraction">-</option>
+          <option value="multiplication">*</option>
+          <option value="division">/</option>
+        </select>
+        <input
+          id="calcSecondInput"
+          class="calc__input"
+          type="number"
+          value="5"
+          required
+        />
+        <button id="calcBtn" class="calc__btn" type="submit">=</button>
+        <p id="calcResult" class="calc__result">10</p>
+      </form>
+      <ul id="calcResultList" class="list"></ul>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
