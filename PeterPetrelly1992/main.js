@@ -38,9 +38,5 @@ function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
 
-const wrapper = document.querySelector(".wrapper");
-const colorButton = document.getElementById("change-bg")
 
-colorButton.addEventListener('click', ()=>{
-    document.body.style.background = colorButton.dataset.color;
-})
+

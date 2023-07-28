@@ -23,6 +23,8 @@ body{
     padding-top: 150px;
     padding-bottom: 150px;
     padding-left: 50px;
-    padding-right: 50px;
+}
 
+.showResult{
+    width: 50px;
 }
