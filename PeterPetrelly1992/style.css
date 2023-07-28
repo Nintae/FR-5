@@ -1,0 +1,28 @@
+html {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Open Sans';
+}
+
+body{
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 150px;
+}
+
+.wrapper{
+    background-color: white;
+    border: 1px solid rgba(255, 255, 255, 0.01);
+    border-radius: 16px;
+    display: flex;
+    gap: 10px;
+    padding-top: 150px;
+    padding-bottom: 150px;
+    padding-left: 50px;
+    padding-right: 50px;
+
+}
