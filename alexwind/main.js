@@ -1,12 +1,33 @@
-const btn = document.getElementById('Background_Btn');
 
-const ChangeBackgroundColor = () => {
-    const colors = ['red', 'blue', 'green', 'orange'];
-    const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    const bodyElmtn = document.getElementById('Body_class');
-    bodyElmtn.style.backgroundColor = randomColor;    
+
+
+const GetDivs = document.querySelectorAll('div')
+console.log(GetDivs);
+const Btn = document.getElementById('Btns');
+const BtnPull = document.getElementById('Btn_pull');
+const ParentDiv = document.getElementById('parent');
+
+const addDiv = () => { 
+
+
+    const newElement = document.createElement('p');
+    console.log(newElement);
+    newElement.textContent = 'Hi hi ';
+    ParentDiv.appendChild(newElement);
+
 }
 
-btn.addEventListener('click', ChangeBackgroundColor)
+const delDiv = () => { 
+    
+    const newElement = document.querySelectorAll('p');
+    ParentDiv.removeChild(newElement);
 
-setInterval(ChangeBackgroundColor, 2000);
+}
+
+
+Btn.addEventListener('click', addDiv)
+
+
+BtnPull.addEventListener('click', delDiv)
+
+
