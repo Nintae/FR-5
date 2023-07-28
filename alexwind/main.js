@@ -15,6 +15,12 @@ const Handler = () => {
     const IsSecondNumber = Number(SecondNumber);
     const opera = Operations.value;
 
+    //задания 12
+
+    const createNewDiv = document.createElement('div');
+    const ResultList = document.getElementById('ResultList');
+
+
     if(FirstNumber === '' || SecondNumber === '') {
         alert(ERR_MSG_EMPTYLINE); 
     }
@@ -47,11 +53,20 @@ const Handler = () => {
             break;
         }
         Equal.innerHTML = result;
-        }
-        calc(opera, IsFirstNumber, IsSecondNumber)
+        createNewDiv.textContent = result;
+        ResultList.appendChild(createNewDiv);
+        
+    }
+    calc(opera, IsFirstNumber, IsSecondNumber)
 }
 
 EqualBtn.addEventListener('click', () => Handler());
+
+// удаление при клике на элемент задания 12
+
+document.getElementById('ResultList').onclick = (e) => {
+    e.target.remove();
+}
 
 
 
