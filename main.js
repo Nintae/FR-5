@@ -44,3 +44,21 @@ function func() {
 let button = document.getElementById("equal");
 
 button.addEventListener("click", func);
+
+const results = document.getElementById("results");
+
+function addResult() {
+  const value = Number(document.getElementById("result").innerHTML);
+
+  const resultItem = document.createElement("div");
+  resultItem.classList.add("result-item");
+
+  resultItem.textContent = value;
+
+  resultItem.addEventListener("click", function () {
+    results.removeChild(resultItem);
+  });
+
+  results.appendChild(resultItem);
+}
+button.addEventListener("click", addResult);
