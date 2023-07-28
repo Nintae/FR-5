@@ -89,7 +89,9 @@ function calc() {
 			newDiv.id = count;
 			document.getElementById(count).innerHTML = solution;
 			checkSolution = solution;
-			newDiv.addEventListener("click", () => newDiv.remove());
+			newDiv.addEventListener("click", function (event) {
+				this.remove();
+			});
 		}
 	}
 }
