@@ -1,11 +1,16 @@
 const buttonEqu = document.getElementById('equ');
-buttonEqu.addEventListener('click', calc);
+buttonEqu.addEventListener('click', buttonClickHandler);
 
-function calc() {
+function buttonClickHandler() {
     const firstOperand = +document.getElementById('number1').value;
     const operator = document.getElementById('operators').value;
     const secondOperand = +document.getElementById('number2').value;
     const resultShow = document.getElementById('result');
+    
+    resultShow.textContent = calc(firstOperand, secondOperand, operator);
+}
+
+function calc(firstOperand, secondOperand, operator) {
     let result;
 
     switch (operator) {
@@ -23,7 +28,7 @@ function calc() {
             break;
         case 'div':
             if(secondOperand != 0) {
-                result = (firstOperand / secondOperand).toFixed(3);
+                result = numberOfDecimalPlaces(firstOperand / secondOperand);
             } else {
                 result = 'error';
                 alert('На 0 делить нельзя!');
@@ -32,8 +37,7 @@ function calc() {
         default:
             break;
     }
-    
-    resultShow.textContent = result;
+    return result;
 }
 
 function numberOfDecimalPlaces(num) {
