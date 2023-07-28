@@ -11,12 +11,15 @@ function calc() {
     switch (operator) {
         case 'add':
             result = firstOperand + secondOperand;
+            result = numberOfDecimalPlaces(result);
             break;
         case 'sub':
             result = firstOperand - secondOperand;
+            result = numberOfDecimalPlaces(result);
             break;
         case 'mult':
             result = firstOperand * secondOperand;
+            result = numberOfDecimalPlaces(result);
             break;
         case 'div':
             if(secondOperand != 0) {
@@ -31,6 +34,15 @@ function calc() {
     }
     
     resultShow.textContent = result;
+}
+
+function numberOfDecimalPlaces(num) {
+    const str = String(num);
+    const indexPoint = str.indexOf('.');
+    if (indexPoint != -1 && (str.length - indexPoint) > 5) {
+        return num.toFixed(5);
+    }
+    return num;
 }
 
 
