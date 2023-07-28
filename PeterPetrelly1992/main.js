@@ -3,7 +3,6 @@ const showResult = document.getElementById("showResult")
 let number1 = document.getElementById("number1");
 let number2 = document.getElementById("number2");
 let operation = document.getElementById("operations")
-let wrapper = document.querySelector(".wrapper");
 
 result.addEventListener("click", handleClickFunction)
 
@@ -39,5 +38,9 @@ function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
 
+const wrapper = document.querySelector(".wrapper");
+const colorButton = document.getElementById("change-bg")
 
-console.log(wrapper.className)
+colorButton.addEventListener('click', ()=>{
+    document.body.style.background = colorButton.dataset.color;
+})
