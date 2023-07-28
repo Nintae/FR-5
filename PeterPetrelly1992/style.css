@@ -18,11 +18,17 @@ body{
     background-color: white;
     border: black;
     border-radius: 16px;
+    /* display: flex;
+    gap: 10px; */
+    padding-top: 150px;
+    padding-left: 50px;
+    padding-right: 50px;
+    height: 150px;
+}
+
+.wrapper1{
     display: flex;
     gap: 10px;
-    padding-top: 150px;
-    padding-bottom: 150px;
-    padding-left: 50px;
 }
 
 .showResult{

@@ -38,5 +38,5 @@ function showResults(result){
     console.log("ответ: " + (showResult.textContent = result))
 }
 
-
+const newDiv = document.createElement("div")
 
