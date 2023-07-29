@@ -32,7 +32,7 @@ function onOperationButtonClickPlus() {
 	newChild.textContent = result;
 
 	newChild.addEventListener('click', () => {
-		return newChild.remove();
+		newChild.remove();
 	});
 }
 
