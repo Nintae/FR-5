@@ -1,0 +1,23 @@
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    width: 500px;
+    border: 1px solid black;
+    margin: 25% auto;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.number {
+    width: 50px;
+}
+
+.calculator-results {
+    padding: 5px;
+    border: 1px solid black;
+    background-color: white;
+}

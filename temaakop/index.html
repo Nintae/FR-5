@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body style="background-color: rgb(100, 60, 0);">
+    <div class="container">
+            <input type="text" name="firstnumber" id="firstNumber" class="number">
+            <select name="mathoperation" id="mathOpperation">
+                <option value="multiplication">*</option>
+                <option value="division">/</option>
+                <option value="addition">+</option>
+                <option value="subtraction">-</option>
+            </select>
+            <input type="text" name="secondnumber" id="secondNumber" class="number">
+            <button type="submit" class="button" id="equally">=</button>
+            <div class="result" id="calculatorResult"></div>
+            <div class="calculator-results">
+                Результаты:
+            </div>
+    </div>
+
+    <div class="container">
+        <button type="submit" class="colorchangebutton" data-color="antiquewhite" id="changeColorButton"> Изменить цвет </button>
+        <button type="submit" class="randomcolorbutton" data-color="antiquewhite" id="randomColorButton"> Рандомный цвет </button>
+    </div>
+
+
+<script type ="module" src="main.js"> </script>
+ <script type="module" src="./calc.js"></script>
+</body>
+</html>
