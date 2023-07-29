@@ -1,11 +1,5 @@
 'use strict';
-import {
-	equalButton,
-	inputA,
-	inputB,
-	selectOperator,
-	result,
-} from './main.js';
+import {equalButton, inputA, inputB, selectOperator, result, memory, memoryText} from './main.js';
 export let count = 0;
 export let newDiv;
 export let checkSolution;
@@ -40,6 +34,24 @@ export function calc() {
 	inputA.value = numA;
 	inputB.value = numB;
 
+	memoryText.addEventListener('mousemove', () => {
+		memoryText.innerHTML = '<p id="memoryText" >Удалить все результаты?</p>';
+	});
+
+	memoryText.addEventListener('mouseleave', () => {
+		memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+	});
+
+	if (!memory.textContent) {
+		memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+		memory.title = 'Нажмите чтобы очистить результаты вычислений';
+		document.getElementById('memoryText').onclick = function () {
+			memoryText.innerHTML = '';
+			memory.innerHTML = '';
+			clear()
+		}
+	}
+
 	if (numB === 0 && selectOperator.value === '/') {
 		result.style.color = 'red';
 		result.textContent = 'Ошибка! Делить на ноль нельзя!';
@@ -49,15 +61,17 @@ export function calc() {
 		solution = solution.replace(',', '.').replace(',', '.');
 		result.style.color = 'black';
 		result.textContent = calcResult;
-		count++;
+
 		if (checkSolution !== solution) {
+			count++;
 			newDiv = document.createElement('div');
-			document.body.appendChild(newDiv);
 			newDiv.id = String(count);
+			memory.appendChild(newDiv);
 			newDiv.innerHTML = solution;
 			checkSolution = solution;
 			newDiv.addEventListener("click", function (event) {
 				this.remove();
+				clear();
 			});
 		}
 	}
