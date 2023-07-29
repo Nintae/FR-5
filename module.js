@@ -42,25 +42,24 @@ export function calc() {
 		memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
 	});
 
-	if (!memory.textContent) {
-		memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
-		memory.title = 'Нажмите чтобы очистить результаты вычислений';
-		document.getElementById('memoryText').onclick = function () {
-			memoryText.innerHTML = '';
-			memory.innerHTML = '';
-			clear()
-		}
-	}
-
 	if (numB === 0 && selectOperator.value === '/') {
 		result.style.color = 'red';
-		result.textContent = 'Ошибка! Делить на ноль нельзя!';
+		result.innerHTML = 'Ошибка! Делить на ноль нельзя!';
 	} else {
 		let solution = `${numA} ${operator} ${numB} = ${calcResult}`;
 		solution = solution.replace('*', 'x').replace('/', ':');
 		solution = solution.replace(',', '.').replace(',', '.');
 		result.style.color = 'black';
-		result.textContent = calcResult;
+		result.innerHTML = calcResult;
+
+		if (!memory.innerHTML) {
+			memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+			document.getElementById('memoryText').onclick = function () {
+				memoryText.innerHTML = '';
+				memory.innerHTML = '';
+				clear();
+			}
+		}
 
 		if (checkSolution !== solution) {
 			count++;
@@ -72,6 +71,9 @@ export function calc() {
 			newDiv.addEventListener("click", function (event) {
 				this.remove();
 				clear();
+				if (!memory.innerHTML) {
+					memoryText.innerHTML = '';
+				}
 			});
 		}
 	}
