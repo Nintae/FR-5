@@ -1,0 +1,10 @@
+.calc {
+position:absolute;
+width:100%;
+top:50%;
+text-align:center;
+}
+
+.result {
+	display: inline;
+}
