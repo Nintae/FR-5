@@ -12,7 +12,7 @@ let count = 0;
 let newDiv;
 let checkSolution;
 equalButton.style.display = 'none';
-memory.textContent = 'Результаты вычислений:';
+memory.textContent = '';
 
 clear();
 
@@ -65,6 +65,15 @@ function calc() {
 	inputA.value = numA;
 	inputB.value = numB;
 
+	if (!memory.textContent) {
+		memory.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+		memory.title = 'Нажмите чтобы очистить результаты вычислений';
+		document.getElementById('memoryText').onclick = function () {
+			memory.innerHTML = '';
+			clear()
+		}
+	}
+
 	if (numB === 0 && selectOperator.value === '/') {
 		result.style.color = 'red';
 		result.textContent = 'Ошибка! Делить на ноль нельзя!';
@@ -74,11 +83,11 @@ function calc() {
 		solution = solution.replace(',', '.').replace(',', '.');
 		result.style.color = 'black';
 		result.textContent = calcResult;
-		count++;
 		if (checkSolution !== solution) {
+			count++;
 			newDiv = document.createElement('div');
-			document.body.appendChild(newDiv);
-			newDiv.id = String(count);
+			newDiv.id = count;
+			memory.appendChild(newDiv);
 			newDiv.innerHTML = solution;
 			checkSolution = solution;
 			newDiv.addEventListener("click", function (event) {
