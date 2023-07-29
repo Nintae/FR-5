@@ -62,7 +62,6 @@ function calc() {
 	let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
 	calcResult = calculation(numA, numB);
 
-
 	inputA.value = numA;
 	inputB.value = numB;
 
