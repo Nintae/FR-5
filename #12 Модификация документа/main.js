@@ -2,7 +2,7 @@ let buttonEqual = document.getElementById("equal");
 let Operator = document.getElementById("operator-select");
 let input1 = document.getElementById("input1");
 let input2 = document.getElementById("input2");
-const container = document.getElementsByClassName("result-cont");
+const container = document.querySelector(".result-cont");
 let i = 0;
 
 function buttonClickHandler() {
@@ -34,42 +34,18 @@ function buttonClickHandler() {
 			default:
 				alert("Eror");
 		}
-		container[0].innerHTML += `<div class = "delete__div${i}" onclick="document.querySelector('.delete__div${i}').remove()"><h3 class = "result__name">${result}</h3></div>`;
-		i++
+
+		const newDiv = document.createElement("div");
+		newDiv.textContent = result;
+		newDiv.style.display = "flex";
+		container.appendChild(newDiv);
+
+		newDiv.addEventListener("click", function () {
+			newDiv.remove();
+		});
+
+		// container[0].innerHTML += `<div class = "delete__div${i}" onclick="document.querySelector('.delete__div${i}').remove()"><h3 class = "result__name">${result}</h3></div>`;
+		// i++
 	}
 }
 buttonEqual.addEventListener("click", buttonClickHandler);
-
-// const Famile = document.querySelector(".result-cont");
-
-// Famile.addEventListener("click", function () {
-// 	const deleteName = document.getElementsByClassName("delete__div");
-// 	deleteName[0].remove();
-// });
-
-// function DeleteResult () {
-// 	const deleteName = document.getElementsByClassName('delete__div');
-// 	deleteName[0].innerHTML = '';
-// }
-
-// var headers=document.querySelectorAll("thead tr th");
-//     for(var i=0;i<headers.length;i++)
-//     (function(i) {
-//             headers[i].addEventListener("click", function() {
-//             sortByField(i);
-//     })
-// })(i);
-
-// // function DeleteResult () {
-// // 	const deleteName = document.getElementsByClassName('delete__div');
-// // 	deleteName[this].remove();
-// // 	deleteName[this].addEventListener("click", DeleteResult)
-// // }
-
-// const deleteName = document.getElementsByClassName('delete__div');
-// for(let i=0; i < deleteName.length; i++) {
-// 	deleteName[i].addEventListener("click", function(){
-// 		const deleteName = document.getElementsByClassName('delete__div');
-// 		deleteName[this].remove();
-// 	})
-// }
