@@ -86,7 +86,7 @@ function calc() {
 		if (checkSolution !== solution) {
 			count++;
 			newDiv = document.createElement('div');
-			newDiv.id = count;
+			newDiv.id = String(count);
 			memory.appendChild(newDiv);
 			newDiv.innerHTML = solution;
 			checkSolution = solution;
