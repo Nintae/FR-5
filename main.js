@@ -1,3 +1,5 @@
+import { add, subtract, multiply, divide } from "./math.js";
+
 function changeBg(event) {
   let body = document.body;
   let colors = ["#e6e6e6", "#f5f5dc", "#ffcccc", "#ccffcc", "#ccccff"];
@@ -25,16 +27,16 @@ function func() {
   let result;
   switch (op) {
     case "+":
-      result = num1 + num2;
+      result = add(num1, num2);
       break;
     case "-":
-      result = num1 - num2;
+      result = subtract(num1, num2);
       break;
     case "*":
-      result = num1 * num2;
+      result = multiply(num1, num2);
       break;
     case "/":
-      result = num1 / num2;
+      result = divide(num1, num2);
       break;
   }
 
@@ -62,3 +64,4 @@ function addResult() {
   results.appendChild(resultItem);
 }
 button.addEventListener("click", addResult);
+console.log("module 1");
