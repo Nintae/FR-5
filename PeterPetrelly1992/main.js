@@ -7,9 +7,11 @@ const wrapper = document.querySelector(".wrapper")
 const lastResult = document.querySelector(".last-result")
 const appendResult = document.querySelector(".append-result")
 
+const sayIgor= "HI IGOR"
+
 import { sayHi } from "./modulVariables";
 
-sayHi()
+sayHi(sayIgor)
 
 result.addEventListener("click", handleClickFunction)
 

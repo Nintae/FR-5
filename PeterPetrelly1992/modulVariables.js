@@ -1,4 +1,3 @@
-export function sayHi(){
-    const word = "HI IGOR"
+export function sayHi(word){
     console.log(word)
 }
