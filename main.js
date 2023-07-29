@@ -5,7 +5,6 @@ const inputB = document.getElementById('inputB');
 const selectOperator = document.getElementById('selectOperator');
 const equalButton = document.getElementById('equalButton');
 const result = document.getElementById('result');
-const allClearButton = document.getElementById('allClearButton');
 const clearButton = document.getElementById('clearButton');
 const memory = document.getElementById('memory');
 
@@ -13,6 +12,7 @@ let count = 0;
 let newDiv;
 let checkSolution;
 equalButton.style.display = 'none';
+memory.textContent = 'Результаты вычислений:';
 
 clear();
 
@@ -26,13 +26,6 @@ inputB.addEventListener('input', () => {
 
 selectOperator.addEventListener('change', () => {
 	result.textContent = '';
-})
-
-allClearButton.addEventListener('click', () => {
-	deleteAllDivs()
-	clear();
-	memory.textContent = ''
-	count = 0;
 })
 
 clearButton.addEventListener('click', () => {
@@ -68,7 +61,7 @@ function calc() {
 	let calcResult;
 	let calculation = new Function('numA', 'numB', `return numA ${operator} numB`);
 	calcResult = calculation(numA, numB);
-	memory.textContent = 'Результаты вычислений: ';
+
 
 	inputA.value = numA;
 	inputB.value = numB;
@@ -82,33 +75,16 @@ function calc() {
 		solution = solution.replace(',', '.').replace(',', '.');
 		result.style.color = 'black';
 		result.textContent = calcResult;
+		count++;
 		if (checkSolution !== solution) {
-			count++;
 			newDiv = document.createElement('div');
 			document.body.appendChild(newDiv);
-			newDiv.id = count;
-			document.getElementById(count).innerHTML = solution;
+			newDiv.id = String(count);
+			newDiv.innerHTML = solution;
 			checkSolution = solution;
 			newDiv.addEventListener("click", function (event) {
 				this.remove();
 			});
 		}
-	}
-}
-
-function deleteAllDivs() {
-	let divs = document.getElementsByTagName("div");
-	let divsDelete = [];
-
-	for (let i = 0; i < divs.length; i++) {
-		let div = divs[i];
-
-		if (div.tagName === "DIV" && parseInt(div.id) > 0) {
-			divsDelete.push(div);
-		}
-	}
-
-	for (let i = 0; i < divsDelete.length; i++) {
-		divsDelete[i].remove();
 	}
 }
