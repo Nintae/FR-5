@@ -1,8 +1,8 @@
-import { sayHi } from "./modulVariables";
+import {a,b} from "./modulVariables.js"
+import { multi, divide} from "./modulFunctions.js";
 
-const sayIgor= "HI IGOR"
-
-sayHi(sayIgor)
+console.log(multi(a,b))
+console.log(divide(a,b))
 
 const result = document.getElementById("resultId");
 const showResult = document.getElementById("showResult")

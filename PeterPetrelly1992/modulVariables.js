@@ -1,3 +1,2 @@
-export function sayHi(word){
-    console.log(word)
-}
+export let a = 10;
+export let b = 2;
