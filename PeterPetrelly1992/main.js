@@ -1,3 +1,9 @@
+import { sayHi } from "./modulVariables";
+
+const sayIgor= "HI IGOR"
+
+sayHi(sayIgor)
+
 const result = document.getElementById("resultId");
 const showResult = document.getElementById("showResult")
 const number1 = document.getElementById("number1");
@@ -6,12 +12,6 @@ const operation = document.getElementById("operations")
 const wrapper = document.querySelector(".wrapper")
 const lastResult = document.querySelector(".last-result")
 const appendResult = document.querySelector(".append-result")
-
-const sayIgor= "HI IGOR"
-
-import { sayHi } from "./modulVariables";
-
-sayHi(sayIgor)
 
 result.addEventListener("click", handleClickFunction)
 
