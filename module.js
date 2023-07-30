@@ -38,16 +38,20 @@ export function calc() {
 		memoryText.innerHTML = '<p id="memoryText" >Удалить все результаты?</p>';
 		document.getElementById('memoryText').onclick = function () {
 			memoryText.innerHTML = '<p id="memoryText" >Вы уверены?</p>';
-			document.getElementById('memoryText').onclick = function () {
-				memoryText.innerHTML = '';
-				memory.innerHTML = '';
-				clear();
-			}
+			setTimeout(() => {
+				document.getElementById('memoryText').onclick = function () {
+					memoryText.innerHTML = '';
+					memory.innerHTML = '';
+					clear();
+				}
+			}, 1000);
 		}
 	});
 
 	memoryText.addEventListener('mouseleave', () => {
-		memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+		setTimeout(() => {
+			memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
+		}, 1000);
 	});
 
 	if (numB === 0 && selectOperator.value === '/') {
