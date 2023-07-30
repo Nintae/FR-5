@@ -36,6 +36,14 @@ export function calc() {
 
 	memoryText.addEventListener('mousemove', () => {
 		memoryText.innerHTML = '<p id="memoryText" >Удалить все результаты?</p>';
+		document.getElementById('memoryText').onclick = function () {
+			memoryText.innerHTML = '<p id="memoryText" >Вы уверены?</p>';
+			document.getElementById('memoryText').onclick = function () {
+				memoryText.innerHTML = '';
+				memory.innerHTML = '';
+				clear();
+			}
+		}
 	});
 
 	memoryText.addEventListener('mouseleave', () => {
@@ -54,11 +62,6 @@ export function calc() {
 
 		if (!memory.innerHTML) {
 			memoryText.innerHTML = '<p id="memoryText" >Результаты вычислений:</p>';
-			document.getElementById('memoryText').onclick = function () {
-				memoryText.innerHTML = '';
-				memory.innerHTML = '';
-				clear();
-			}
 		}
 
 		if (checkSolution !== solution) {
