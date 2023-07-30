@@ -1,0 +1,30 @@
+html {
+  background-color: black;
+}
+.main-fon {
+  margin: auto;
+  margin-top: 25dvh;
+  width: 40dvw;
+  height: 25dvw;
+  border-radius: 5dvw;
+  background-color: rgb(246, 247, 246);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.input, select, button, p {
+  margin-right: 1dvw;
+  display: block;
+  font-size:40px;
+  
+}
+button {
+  border-radius: 0.3dvw;
+  width: 2dvw;
+  background-color: #fff;
+
+}
+.input {
+  width: 6dvw;
+  border-radius: 0.3dvw;
+}
