@@ -44,7 +44,7 @@ export function calc() {
 					memory.innerHTML = '';
 					clear();
 				}
-			}, 1000);
+			}, 300);
 		}
 	});
 
