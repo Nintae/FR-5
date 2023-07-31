@@ -1,0 +1,100 @@
+.container {
+  /* display: flex; */
+  /* align-items: center; */
+  height: 100vh;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  width: 460px;
+}
+.title {
+  color: #000;
+  font-family: Roboto;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+}
+.todo {
+  width: 460px;
+  height: 45px;
+
+  border-radius: 6px;
+  border: 1px solid #989898;
+  background: #fff;
+  padding: 5px;
+}
+.label {
+  position: relative;
+  cursor: pointer;
+}
+.label::before {
+  position: absolute;
+  content: '';
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: url('./img/close-icon.svg');
+  background-repeat: no-repeat;
+}
+
+.label-low {
+  position: relative;
+  cursor: pointer;
+}
+.label-low::before {
+  position: absolute;
+  content: '';
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: url('./img/close-icon.svg');
+  background-repeat: no-repeat;
+}
+.todo-low {
+  width: 460px;
+  height: 45px;
+
+  border-radius: 6px;
+  border: 1px solid #989898;
+  background: #fff;
+  padding: 5px;
+}
+.todo-item {
+  width: 460px;
+  height: 130px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid #989898;
+  background: #fff;
+  padding: 5px;
+  margin-top: 8px;
+  display: flex;
+}
+
+.radio-label {
+  position: relative;
+  cursor: pointer;
+}
+.radio-label::before {
+  position: absolute;
+  content: '';
+  right: -2090%;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: url('./img/close-icon_2.svg');
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.text {
+  width: 370px;
+  display: inline;
+  margin: 0;
+  margin-left: 5px;
+}
+#radio-high {
+  align-items: center;
+}
