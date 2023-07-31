@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ToDo List</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="normalize.css" />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<section class="Todo">
+			<div class="Todo__container">
+				<h1 class="prior">HIGH</h1>
+				<div class="add__container">
+					<form class="add">
+						<input
+							id="adding__input"
+							class="adding__input"
+							type="text"
+							placeholder="Добавить важных дел"
+						/>
+						<button id="Add-task">
+							<p class="Add-task__text">+</p>
+						</button>
+					</form>
+				</div>
+				<div class="task__container">
+					<input
+						class="check-box"
+						type="checkbox"
+						name="delete"
+						id="delete"
+					/>
+					<p class="task__text">
+						Вот вам и супер интересная тема. Вы наверняка заметили
+						что ваши файлы с кодом становятся все объемнее, что
+						хочется вынести некоторые вещи куда-то за пределы
+						основной программы.
+					</p>
+					<button id="Add-task1">
+						<img src="close-icon.svg" alt="" />
+					</button>
+				</div>
+				<h1 class="prior">LOW</h1>
+				<div class="add__container">
+					<form class="add">
+						<input
+							id="adding__input"
+							class="adding__input"
+							type="text"
+							placeholder="Добавить"
+						/>
+						<button id="Add-task">
+							<p class="Add-task__text">+</p>
+						</button>
+					</form>
+				</div>
+				<div class="task__container">
+					<input
+						class="check-box"
+						type="checkbox"
+						name="delete"
+						id="delete"
+					/>
+					<p class="task__text">Посмотреть ютубчик</p>
+					<button id="Add-task1">
+						<img src="close-icon.svg" alt="" />
+					</button>
+				</div>
+			</div>
+		</section>
+		<script src="main.js"></script>
+	</body>
+</html>
