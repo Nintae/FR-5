@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="resetCss.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <title>ToDo</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="todo-container">
+            <div class="high-todo">
+                <h2 class="todo-headline">HIGH</h2>
+                <form class="form input-form">
+                    <input type="text" placeholder="Добавить важных дел" id="input-high" class="input">
+                    <button type="submit" class="form-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form>
+                <form class="form task-form">
+                    <label for="high-radio " for="input-radio">
+                        <input type="radio" class="input-radio" id="radio">
+                    </label>
+                    <p class="text-task">
+                        Вот вам и супер интересная тема.
+                        Вы наверняка заметили что ваши файлы с
+                        кодом становятся все объемнее, что
+                        хочется вынести некоторые вещи куда-то
+                        за пределы основной программы.
+                    </p>
+                    <button type="submit" class="form-btn close-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form>
+                <form class="form task-form">
+                    <label for="high-radio " for="input-radio">
+                        <input type="radio" class="input-radio" id="radio">
+                    </label>
+                    <p class="text-task">
+                        Сверстать этот TODO list
+                    </p>
+                    <button type="submit" class="form-btn close-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form>   
+                <form class="form task-form">
+                    <label for="high-radio " for="input-radio">
+                        <input type="radio" class="input-radio" id="radio" disabled>
+                    </label>
+                    <p class="text-task">
+                        Начать делать задачу
+                    </p>
+                    <button type="submit" class="form-btn close-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form>           
+            </div>
+            <div class="low-todo">
+                <h2 class="todo-headline">LOW</h2>
+                <form class="form input-form">
+                    <input type="text" placeholder="Добавить" id="input-low" class="input">
+                    <button type="submit" class="form-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form>
+                <form class="form task-form">
+                    <label for="high-radio " for="input-radio">
+                        <input type="radio" class="input-radio" id="radio">
+                    </label>
+                    <p class="text-task">
+                        Посмотреть ютубчик
+                    </p>
+                    <button type="submit" class="form-btn close-btn">
+                        <svg class="input-btn-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20" fill="none">
+                            <line y1="-0.5" x2="18.0096" y2="-0.5" transform="matrix(0.999988 -0.00481873 0.0748716 0.997193 1 10)" stroke="#998899"/>
+                            <line y1="-0.5" x2="18.0401" y2="-0.5" transform="matrix(-0.0192905 -0.999814 0.998699 0.0509976 10.5404 18.8444)" stroke="#998899"/>
+                            </svg>
+                    </button>
+                </form> 
+            </div>
+        </div>
+    </div>
+</body>
+</html>
